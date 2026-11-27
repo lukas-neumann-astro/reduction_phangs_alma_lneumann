@@ -406,4 +406,4 @@ ngc7496    2018.1.01171   all  tp   1  2018.1.01171.S/science_goal.uid___A001_X1
 # ---- not part of the ALMOND 7m+TP products, kept for reference ----
 # ngc4321 12m: 2017.1.00815.S [PI: Gallagher] member uid://A001/X128e/X382 (NGC_4321_a_03_TM1)
 # ngc2903 12m: 2021.1.00740.S [PI: Barnes] members uid://A001/X1590/X1ce8 (TM1), X1cea (TM2), and
-#   2018.1.01695.S [PI: Bigiel] members uid://A001/X133d/X4016 (TM1), X4018 (TM2); see ../../ngc2903/
+#   2018.1.01695.S [PI: Bigiel] members uid://A001/X133d/X4016 (TM1), X4018 (TM2); see ../../ngc2903_densegas/
