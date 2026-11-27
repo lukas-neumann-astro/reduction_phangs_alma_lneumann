@@ -71,8 +71,8 @@ Still to tune: clean scales (12m+7m uses [0, 2.5, 5, 10] arcsec), derived resolu
 ## Layout on scicomp1 and run
 
 Mirror this folder to `/nfs/home/lneumann/reduction/alma_data_reduction/imaging/bars_densegas/imaging_scripts/`;
-`ms_root` is the shared `calibration/` tree. Same environment as ALMOND (analysisUtils must be
-importable).
+`ms_root` is the shared `calibration/` tree. Same environment as ALMOND (`ANALYSIS_SCRIPTS`
+must point to the analysis_scripts folder).
 
 ```bash
 python check_inputs.py              # missing MSs / TP dirs / clean masks; exit 1 if anything is missing

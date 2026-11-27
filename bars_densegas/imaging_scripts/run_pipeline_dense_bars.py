@@ -2,15 +2,23 @@
 # run_pipeline_phangs-alma.py
 # for the current GitHub pipeline (Python 3.12, CASA >= 6.7.3). Same set-up as
 # ngc4254_densegas/imaging_scripts/run_pipeline_ngc4254.py; see README_dense_bars.md for the data.
+import os
 import sys
 
 from casatasks import casalog
 
-# analysisUtils is not copied here: it must already be importable in the
-# environment (phangsPipeline.utilsSingleDish does `import analysisUtils`, needed
-# for imaging and TP). Otherwise point au_path at a copy and uncomment:
-# au_path = "/path/to/analysis_scripts"
-# sys.path.append(au_path)
+# The ALMA analysis_scripts folder (analysisUtils.py, almahelpers_localcopy.py, ...)
+# must be on the Python path: phangsPipeline imports almahelpers_localcopy and
+# analysisUtils at start-up. Set it once in the shell, e.g.
+#   export ANALYSIS_SCRIPTS=/path/to/analysis_scripts
+# or replace the default below.
+au_path = os.environ.get("ANALYSIS_SCRIPTS", "")
+if not os.path.isfile(os.path.join(au_path, "almahelpers_localcopy.py")):
+    sys.exit(
+        "analysis_scripts not found (ANALYSIS_SCRIPTS=%r). Set ANALYSIS_SCRIPTS to the folder "
+        "that contains analysisUtils.py and almahelpers_localcopy.py." % au_path
+    )
+sys.path.append(au_path)
 
 import phangsPipeline as ppl
 from phangsPipeline.check_imports import is_casa_installed

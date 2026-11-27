@@ -102,11 +102,14 @@ calibration/               ms_root: <project>/science_goal.*/group.*/member.*/ (
 conda create -n phangs python=3.12 && conda activate phangs
 git clone https://github.com/akleroy/phangs_imaging_scripts.git
 pip install -e "phangs_imaging_scripts[casa]"   # pulls casatasks + the ALMA pipeline (needed for TP)
-python -c "import analysisUtils"                 # must work: the imaging and TP steps import it
+export ANALYSIS_SCRIPTS=/path/to/analysis_scripts   # folder with analysisUtils.py + almahelpers_localcopy.py
 ```
 
-analysisUtils is not copied into these folders; it has to be importable in the environment
-(installed, or on `PYTHONPATH`). Otherwise set `au_path` at the top of the run script.
+The ALMA `analysis_scripts` folder is not copied into these project folders. phangsPipeline
+imports `almahelpers_localcopy` and `analysisUtils` at start-up, so every run script adds
+`$ANALYSIS_SCRIPTS` to the Python path and stops with a clear message if the variable is not
+set or the folder lacks `almahelpers_localcopy.py`. Put the `export` line in your shell profile
+on scicomp1.
 
 ## 2. Data
 
