@@ -89,7 +89,8 @@ Mirror this folder to `/nfs/home/lneumann/reduction/alma_data_reduction/imaging/
 ```
 imaging/almond/
   imaging_scripts/
-    keys/                  master_key.txt + all keys, run_pipeline_almond.py
+    keys/                  master_key.txt + all keys
+    run_pipeline_almond.py current pipeline
     check_inputs.py        pre-flight check, no CASA needed
   products/{imaging,postprocess,derived,release,singledish}/   created by the pipeline
 calibration/               ms_root: <project>/science_goal.*/group.*/member.*/ (7m calibrated MSs + raw TP members)
@@ -128,7 +129,7 @@ CASA versions used for calibration (needed when restoring with scriptForPI.py):
 
 ```bash
 python check_inputs.py            # lists missing 7m MSs / TP member dirs / subdirs; exit 1 if anything is missing
-python keys/run_pipeline_almond.py
+python run_pipeline_almond.py
 ```
 
 The TP step skips targets whose cubes already exist (`overwrite=False`). Switch individual steps

@@ -1,4 +1,6 @@
-# ALMOND (7m+TP; HCN, HCO+, CS) version of run_pipeline_phangs-alma.py
+# ALMOND (7m+TP; HCN, HCO+, CS; 25 galaxies) version of run_pipeline_phangs-alma.py
+# for the current GitHub pipeline (Python 3.12, CASA >= 6.7.3); see README_almond.md
+# for the data.
 import sys
 
 from casatasks import casalog
@@ -21,46 +23,45 @@ master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/almo
 
 # Steps to run
 do_singledish = True  # ALMOND: run the PHANGS TP pipeline on the tp entries of ms_file_key
-do_staging = True
-do_imaging = True
-do_postprocess = True
-do_derived = True
+do_staging = False
+do_imaging = False
+do_postprocess = False
+do_derived = False
 do_release = False
 
 # Targets to process
 targets = [
     "ngc0628",
-    "ngc1097",
-    "ngc1365",
-    "ngc1385",
-    "ngc1511",
-    "ngc1546",
-    "ngc1566",
-    "ngc1672",
-    "ngc1792",
-    "ngc2566",
-    "ngc2903",
-    "ngc2997",
-    "ngc3059",
-    "ngc3521",
-    "ngc3621",
-    "ngc4303",
-    "ngc4321",
-    "ngc4535",
-    "ngc4536",
-    "ngc4569",
-    "ngc4826",
-    # "ngc5128",  # not in ALMOND; 7m QA2 not passed (see README)
-    "ngc5248",
-    "ngc5643",
-    "ngc6300",
-    "ngc7496",
+    # "ngc1097",
+    # "ngc1365",
+    # "ngc1385",
+    # "ngc1511",
+    # "ngc1546",
+    # "ngc1566",
+    # "ngc1672",
+    # "ngc1792",
+    # "ngc2566",
+    # "ngc2903",
+    # "ngc2997",
+    # "ngc3059",
+    # "ngc3521",
+    # "ngc3621",
+    # "ngc4303",
+    # "ngc4321",
+    # "ngc4535",
+    # "ngc4536",
+    # "ngc4569",
+    # "ngc4826",
+    # "ngc5248",
+    # "ngc5643",
+    # "ngc6300",
+    # "ngc7496",
 ]
 
 line_products = [
     "hcn10",
-    "hcop10",
-    "cs21",
+    # "hcop10",
+    # "cs21",
 ]
 interf_configs = [
     "7m",
