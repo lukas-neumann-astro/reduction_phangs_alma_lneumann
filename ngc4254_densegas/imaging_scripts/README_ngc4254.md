@@ -1,0 +1,79 @@
+# NGC 4254 (M99) imaging run (12m + TP; HCN, HCO+, CS)
+
+PHANGS imaging pipeline (github.com/akleroy/phangs_imaging_scripts) set up for NGC 4254,
+project **2024.1.01512.S** (SB names `M99_a_03_*`). The spectral setup is the same as for
+ALMOND: Band 3, 4 spectral windows with 976.56 kHz channels (~3.3 km/s), HCN + HCO+ at
+~86.9-88.8 GHz and CS(2-1) at ~96.9-98.8 GHz (sky frequencies at 2407 km/s).
+
+## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.csv`)
+
+Main project 2024.1.01512.S, PI Lukas Neumann ("A Deep, Full-Galaxy Dense Gas Map of M99").
+Also used: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fraction Control SF/H2?").
+
+| Array | Member OUS | QA2 | Data rights | CASA / pipeline | Used |
+|---|---|---|---|---|---|
+| 12m TM1 | uid://A001/X37c7/Xb3 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, 12 EBs |
+| 12m TM2 | uid://A001/X37c7/Xb5 | Not passed | Proprietary | – | no, nothing delivered yet |
+| 7m | uid://A001/X37c7/Xb7 | Not passed | Proprietary until 2026-12-02 | – | no, 2 EBs listed but commented out |
+| TP | uid://A001/X37c7/Xb9 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, re-reduced with the PHANGS TP pipeline |
+| 12m TE `_a_` (2013.1.00634.S) | uid://A001/X144/X96 | Pass | Public | manual (version not read) | yes, 1 EB; HCN/HCO+/CS, single pointing (~2') |
+| 12m TE `_b_` (2013.1.00634.S) | uid://A001/X144/Xa6 | Pass | Public | manual (version not read) | yes, 1 EB; CS only, single pointing (~2') |
+
+All 2024.1.01512.S members share group uid://A001/X37c7/Xb2. The science-goal folders (`Xb1`,
+and `X94`/`Xa4` for 2013.1.00634.S) in `keys/ms_file_key.txt` are inferred as group UID − 1,
+as for ALMOND. The 12 listed 12m EBs match the archive's QA0-pass EB list for member Xb3. The
+Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
+
+## Default run
+
+- Targets: `ngc4254` (position, velocity 2407 km/s and width 700 km/s, distance 13.1 Mpc,
+  window 60 km/s, all from the PHANGS-ALMA keys).
+- Line products: `hcn` (HCN 1-0), `hcop` (HCO+ 1-0), `cs` (CS 2-1), 10 km/s channels.
+  HCN and HCO+ flag each other and HNCO for continuum fitting; CS flags CS and H40α (~98.2 GHz sky,
+  same spectral window).
+- Interferometric config `12m` (clean scales 0, 2.5, 5, 10 arcsec); feather config `12m+tp`.
+- Imaging uses the PHANGS-ALMA CO(2-1) clean mask `ngc4254_7m+tp_co21_strictmask.fits`
+  (`keys/cleanmask_key.txt`, must be in `cleanmasks/`), with no single-scale mask, as in the
+  Dec 2025 run. `keys/cube_mosaic.clean` keeps the earlier tuning (pblimit 0.2, cyclefactor 1).
+- Derived products for `12m` and `12m+tp` at 150 pc, 1 kpc and 2.1 kpc (ALMOND comparison
+  scale); moments strictmom0, strictmom1, broadmom0, broadtpeak.
+
+Still to tune: clean scales, derived resolutions. Feathering 12m directly with TP leaves the
+7m spatial scales unconstrained.
+
+### Adding the 7m data once they pass QA2
+
+1. Uncomment the two `7m` lines in `keys/ms_file_key.txt`.
+2. Uncomment the `7m`, `12m+7m` and `12m+7m+tp` configs in `keys/configs.txt`.
+3. In `run_pipeline_ngc4254.py` switch to `12m+7m` / `12m+7m+tp`, and add those configs to
+   `keys/derived_key.txt`.
+
+## Layout on scicomp1
+
+Mirror this folder to `/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/imaging_scripts/`:
+
+```
+imaging/ngc4254_densegas/
+  imaging_scripts/
+    keys/                   master_key.txt + all keys
+    run_pipeline_ngc4254.py current pipeline (use this)
+    run_casa_pipeline.py    legacy script of the Dec 2025 alcina run (old pipeline copy, CASA 6.7.2)
+    check_inputs.py         pre-flight check, no CASA needed
+  products/{imaging,postprocess,derived,release,singledish}/   created by the pipeline
+calibration/                ms_root: 2024.1.01512.S/science_goal.*/group.*/member.*/
+cleanmasks/                 ngc4254_7m+tp_co21_strictmask.fits
+```
+
+## Run
+
+Same environment as ALMOND (Python 3.12, `pip install -e "phangs_imaging_scripts[casa]"`).
+The 12m data must be restored with scriptForPI.py (calibrated with CASA 6.6.1.17); the TP member
+must be untarred in full, including the auxiliary tar (`raw/`, `calibration/`, `script/`, `qa/`).
+
+```bash
+python check_inputs.py            # missing MSs / TP dirs / clean mask; exit 1 if anything is missing
+python run_pipeline_ngc4254.py
+```
+
+Product names differ from the ALMOND keys (`hcn`/`hcop`/`cs` here, `hcn10`/`hcop10`/`cs21` there),
+following the earlier NGC 4254 run.

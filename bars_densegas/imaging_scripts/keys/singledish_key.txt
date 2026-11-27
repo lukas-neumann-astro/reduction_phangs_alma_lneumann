@@ -1,0 +1,44 @@
+##########################################################################
+# SINGLEDISH KEY
+##########################################################################
+
+# Key to define files of user-supplied single dish FITS files.
+
+# Currently (and for the foreseeable future) single dish FITS files
+# are created by an independent total power pipeline. The pipeline
+# requires that any single dish data used for feathering be provided
+# by the user. This file defines the locations of those data and maps
+# them to a target and product.
+ 
+# The syntax for the key is space or tab delimited:
+
+# Column 1: target name
+# Column 2: spectral product for this single dish image cube.
+# Column 3: file name (to be searched under 'singledish_root' directory)
+
+# PHANGS-ALMA examples:
+
+#ic1954      cycle5_data/ALMA_TP.IC1954.CO21.processed.fits        co21
+#ngc3621_1   cycle5_data/ALMA_TP.NGC3621.CO21.a.image.VLSRK.fits   co21
+#ngc3621_2   cycle5_data/ALMA_TP.NGC3621.CO21.b.image.VLSRK.fits   co21
+
+##########################################################################
+
+# DENSE_BARS: output cubes of the PHANGS TP pipeline (SingleDishHandler), which
+# processes all active 'tp' entries of ms_file_key.txt per galaxy together.
+# Paths are relative to singledish_root.
+ngc1097    hcn     ngc1097/ngc1097_tp_hcn.fits
+ngc1097    hcop    ngc1097/ngc1097_tp_hcop.fits
+ngc1097    cs      ngc1097/ngc1097_tp_cs.fits
+ngc1365    hcn     ngc1365/ngc1365_tp_hcn.fits
+ngc1365    hcop    ngc1365/ngc1365_tp_hcop.fits
+ngc1365    cs      ngc1365/ngc1365_tp_cs.fits
+ngc1672    hcn     ngc1672/ngc1672_tp_hcn.fits
+ngc1672    hcop    ngc1672/ngc1672_tp_hcop.fits
+ngc1672    cs      ngc1672/ngc1672_tp_cs.fits
+ngc4303    hcn     ngc4303/ngc4303_tp_hcn.fits
+ngc4303    hcop    ngc4303/ngc4303_tp_hcop.fits
+ngc4303    cs      ngc4303/ngc4303_tp_cs.fits
+ngc4321    hcn     ngc4321/ngc4321_tp_hcn.fits
+ngc4321    hcop    ngc4321/ngc4321_tp_hcop.fits
+ngc4321    cs      ngc4321/ngc4321_tp_cs.fits

@@ -1,0 +1,65 @@
+# NGC 2903 imaging run (12m + 7m + TP; HCN, HCO+, CS)
+
+PHANGS imaging pipeline (github.com/akleroy/phangs_imaging_scripts) set up like
+`ngc4254_densegas/imaging_scripts`, for the two dedicated programmes for high-resolution dense-gas
+tracers in NGC 2903, **2021.1.00740.S** and the earlier **2018.1.01695.S** (identical tuning).
+These are not part of ALMOND. They are combined with the ALMOND 7m/TP data of
+**2017.1.00230.S**; the 2021.1.00740.S 7m/TP data are also used in the ALMOND keys. All use
+the same Band 3 setup family as ALMOND and NGC 4254 (4 spectral windows, 976.56 kHz channels),
+with HCN, HCO+ and CS(2-1) covered in all arrays.
+
+## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.csv`)
+
+PIs: 2021.1.00740.S Ashley Barnes; 2018.1.01695.S Frank Bigiel (same programme title,
+"Extragalactic Cloud Scale Observations of High Critical Density Tracers"); 2017.1.00230.S
+(ALMOND) Adam Leroy.
+
+| Project | Array | Member OUS | QA2 | CASA | EBs | Used |
+|---|---|---|---|---|---|---|
+| 2021.1.00740.S | 12m TM1 | uid://A001/X1590/X1ce8 | Pass | 6.2.1.7 | 10 | yes |
+| 2021.1.00740.S | 12m TM2 | uid://A001/X1590/X1cea | Pass | 6.5.4.9 (selfcal recipe) | 5 | yes |
+| 2021.1.00740.S | 7m | uid://A001/X1590/X1cec | Pass | 6.2.1.7 | 27 | yes (also in ALMOND keys) |
+| 2021.1.00740.S | TP | uid://A001/X1590/X1cee | Pass | 6.2.1.7 | – | yes (also in ALMOND keys) |
+| 2018.1.01695.S | 12m TM1 | uid://A001/X133d/X4016 | Pass | 5.4.0-70 | 3 | yes |
+| 2018.1.01695.S | 12m TM2 | uid://A001/X133d/X4018 | Pass | 5.4.0-70 | 2 | yes |
+| 2017.1.00230.S | 7m | uid://A001/X12ce/X7c | Pass | 5.4.0-70 | 9 | yes (as ALMOND) |
+| 2017.1.00230.S | TP | uid://A001/X12ce/X7e | Pass | 5.4.0-68 | – | yes (as ALMOND) |
+
+Totals: 20 12m and 36 7m measurement sets, 2 TP data sets.
+
+- All 12m EB lists match the archive QA0-pass lists. File names and science-goal folders follow
+  Ashley Barnes' NGC 2903 key, which ran on the restored data on alcina (the 2021 TM2 data were
+  restored as `*.ms.split.cal`).
+- 2018.1.01695.S was used in Ashley's NGC 2903 run and has
+  exactly the same spectral tuning as 2021.1.00740.S (same programme title,
+  resubmitted: PI Bigiel in 2018, PI Barnes in 2021).
+- The 2021 TM2 data were calibrated with the self-calibration recipe (`hifa_calimage_selfcal`);
+  check whether the restored MSs carry the self-calibration before combining.
+- TP: the 2017 data are shallower than the 2021 data; in 2021.1.00740.S HCN/HCO+ are in spw19
+  (spw17 in the other projects). Both are processed together by the TP pipeline.
+
+## Default run
+
+- Target `ngc2903`: 09h32m10.1s +21d30m03s, 550 km/s, width 1000 km/s, 10.0 Mpc, window 50 km/s
+  (PHANGS-ALMA keys).
+- Line products `hcn`, `hcop`, `cs`, 10 km/s channels.
+- `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`. The keys also define `12m`,
+  `12m+tp` (to compare with NGC 4254) and `7m`, `7m+tp` (reproduces ALMOND); switch them on in
+  `run_pipeline_ngc2903.py`.
+- Imaging with the PHANGS-ALMA CO(2-1) clean mask `ngc2903_7m+tp_co21_strictmask.fits` and no
+  single-scale mask, as for NGC 4254.
+- Derived products: 150 pc, 1 kpc, 2.1 kpc for 12m+7m(+tp); 2.1 kpc and 23" for 7m(+tp).
+
+Still to tune: clean scales (12m+7m uses [0, 2.5, 5, 10] arcsec as NGC 4254; Ashley used
+[0, 1, 2.5, 5, 10]), derived resolutions.
+
+## Layout on scicomp1 and run
+
+Mirror this folder to `/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc2903_densegas/imaging_scripts/`;
+`ms_root` is the shared `calibration/` tree (same as ALMOND), the clean mask goes to `cleanmasks/`.
+Same environment as ALMOND and NGC 4254.
+
+```bash
+python check_inputs.py            # missing MSs / TP dirs / clean mask; exit 1 if anything is missing
+python run_pipeline_ngc2903.py
+```

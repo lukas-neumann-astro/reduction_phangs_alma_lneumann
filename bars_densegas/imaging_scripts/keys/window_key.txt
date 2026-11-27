@@ -1,0 +1,7 @@
+# target,window,vfield_file  (header commented: the reader only skips a header named "galaxy")
+# Velocity window from the PHANGS-ALMA keys; only used for shuffling / flat maps.
+ngc1097,60.0,ngc1097_combined_velocity_field.fits
+ngc1365,200.0,ngc1365_combined_velocity_field.fits
+ngc1672,40.0,ngc1672_combined_velocity_field.fits
+ngc4303,60.0,ngc4303_combined_velocity_field.fits
+ngc4321,50.0,ngc4321_combined_velocity_field.fits

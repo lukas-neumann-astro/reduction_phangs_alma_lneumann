@@ -1,0 +1,38 @@
+##########################################################################
+# DERIVED PRODUCT DEFINITION KEY -- NGC 2903
+##########################################################################
+
+# Same format and defaults as the ALMOND derived_key.txt (see the comments
+# there or in the PHANGS-ALMA keys). Main products: 12m+7m and 12m+7m+tp;
+# 7m and 7m+tp reproduce the ALMOND products.
+
+# Native 12m resolution at 3 mm is ~1.2" (~58 pc at 10.00 Mpc). 2.1 kpc matches
+# the ALMOND comparison scale. All resolutions are choices to tune.
+
+##########################################################################
+
+all       all     convolve_kw     {}
+all       all     noise_kw        {'spec_box':5,'iterations':3}
+all       all     shuffle_kw      {}
+all       all     strictmask_kw   {'hi_thresh':4.0,'hi_nchan':2,'lo_thresh':2.0,'lo_nchan':2}
+all       all     strictmask_kw   {'grow_xy':0,'grow_v':0}
+all       all     strictmask_kw   {'min_pix':None,'min_area':None}
+all       all     broadmask_kw    {}
+
+12m+7m    all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
+12m+7m    all     mask_configs    ['12m+7m+tp']
+12m+7m    all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+12m+7m+tp all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
+12m+7m+tp all     mask_configs    []
+12m+7m+tp all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+7m        all     phys_res        {'2p1kpc':2100.0}
+7m        all     ang_res         {'23as':23.0}
+7m        all     mask_configs    ['7m+tp']
+7m        all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+7m+tp     all     phys_res        {'2p1kpc':2100.0}
+7m+tp     all     ang_res         {'23as':23.0}
+7m+tp     all     mask_configs    []
+7m+tp     all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']

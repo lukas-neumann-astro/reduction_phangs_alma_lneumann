@@ -1,0 +1,91 @@
+##########################################################################
+# MEASUREMENT SET FILE/INPUT KEY
+##########################################################################
+
+# Key to define the location of input visibility data be staged,
+# processed, and imaged by the pipeline.
+
+# The pipeline begins with calibrated visibility data, which are
+# located in this file.
+
+# In this key, each measurement set is mapped to a target, project,
+# array tag, and numerical tag. These are used to group the
+# measurement sets together and stage them for iaging.
+ 
+# The syntax for the key is space or tab delimited:
+ 
+# Column 1: target name associated with the measurement set - should
+# be defined in the target definition key.
+
+# Column 2: project tag associated with the measurement set -
+# suggested convention is the numeric code associated with the project
+# by the observatory.
+
+# Column 3: science field name - "all" is fine, in which case all
+# science targets will be selected. If the field is not all, then this
+# value is selected on during the staging of the data. Therefefore it
+# should map to the field names in the measurement set.
+
+# Column 4: array tag (7m, C, etc.). This is a tag that indicates the
+# interferometric configuration associated with the measurement
+# set. This is set by the user - that is, this is not a formal
+# definition based on baseline lengths, it's a tag. We might change
+# this in the future, but for now this adds flexibility for ALMA at
+# the expense of someonus on the user.
+
+# Column 5: observation number. This is just a nuemric flag indicating
+# the number of the observation among other observations of the same
+# target, project, and array tag.
+
+# Column 6: the file name of a calibrated measurement set. The paths
+# are relative to ANY ms_root directory defined in the master key.
+
+# The targets need to map to the target definitions, and the array
+# tags need to mesh with the config definitions.
+
+#
+##########################################################################
+
+# Projects in this key (PI and title from the ALMA archive, 2026-11-27):
+#   2013.1.00634.S  PI Leroy, Adam: Does the Dense Gas Fraction Control SF/H2?
+#   2024.1.01512.S  PI Neumann, Lukas: A Deep, Full-Galaxy Dense Gas Map of M99
+
+# NGC 4254 (M99): project 2024.1.01512.S [PI: Neumann], group uid://A001/X37c7/Xb2, Band 3.
+# Members (archive status on 2026-11-27, see ../../../phangs_imaging_bookkeeping.csv):
+#   12m TM1  X37c7/Xb3  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
+#   12m TM2  X37c7/Xb5  QA2 not passed, no products delivered yet            -> not listed
+#   7m       X37c7/Xb7  QA2 not passed, proprietary until 2026-12-02         -> commented out
+#   TP       X37c7/Xb9  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
+# Also used: 2013.1.00634.S 12m TE '_a_' (X144/X96) and '_b_' (X144/Xa6), QA2 Pass, public.
+# The science_goal UIDs are inferred as group UID - 1, as for ALMOND.
+
+#### 12m data for ngc4254
+ngc4254		2024.1.01512.S	all	12m	1	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X124f393_X53aa.ms
+ngc4254		2024.1.01512.S	all	12m	2	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X124f393_Xd630.ms
+ngc4254		2024.1.01512.S	all	12m	3	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X1114a.ms
+ngc4254		2024.1.01512.S	all	12m	4	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X11d32.ms
+ngc4254		2024.1.01512.S	all	12m	5	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X128f0.ms
+ngc4254		2024.1.01512.S	all	12m	6	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X214a2.ms
+ngc4254		2024.1.01512.S	all	12m	7	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X221ca.ms
+ngc4254		2024.1.01512.S	all	12m	8	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X4ba5.ms
+ngc4254		2024.1.01512.S	all	12m	9	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X8a0e.ms
+ngc4254		2024.1.01512.S	all	12m	10	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_X96ea.ms
+ngc4254		2024.1.01512.S	all	12m	11	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_Xa399.ms
+ngc4254		2024.1.01512.S	all	12m	12	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_Xaef9.ms
+
+#### 12m 2013.1.00634.S (Cycle 2, single 12m pointings of ~2 arcmin, QA2 Pass, public; [PI: Leroy]
+#### *.ms.split.cal and science_goal = group - 1 assumed). '_a_' covers HCN/HCO+/CS (3.8 km/s),
+#### '_b_' CS only.
+# NGC_4254_a_03_TE member uid://A001/X144/X96
+ngc4254		2013.1.00634.S	NGC_4254	12m	1	2013.1.00634.S/science_goal.uid___A001_X144_X94/group.uid___A001_X144_X95/member.uid___A001_X144_X96/calibrated/uid___A002_X9998b8_X2db4.ms.split.cal
+# NGC_4254_b_03_TE member uid://A001/X144/Xa6
+ngc4254		2013.1.00634.S	NGC_4254	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa4/group.uid___A001_X144_Xa5/member.uid___A001_X144_Xa6/calibrated/uid___A002_X9a172e_X18b.ms.split.cal
+
+#### 7m data for ngc4254: QA2 not passed in the archive -- excluded by default.
+#### Uncomment (and the 7m / 12m+7m configs in configs.txt) once they pass.
+# ngc4254		2024.1.01512.S	all	7m	1	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X12e95ca_X178be.ms
+# ngc4254		2024.1.01512.S	all	7m	2	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X12ef0b9_X2938.ms
+
+#### TP data for ngc4254 (last column = untarred member directory, not an MS;
+#### the PHANGS TP pipeline calibrates the raw ASDMs itself)
+ngc4254		2024.1.01512.S	all	tp	1	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb9

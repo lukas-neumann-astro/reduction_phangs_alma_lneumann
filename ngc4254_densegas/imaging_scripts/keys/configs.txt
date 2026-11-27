@@ -1,0 +1,70 @@
+##########################################################################
+# CONFIG_DEFINITIONS KEY
+##########################################################################
+
+# NGC 4254 (M99), 2024.1.01512.S. Same Band 3 setup as ALMOND (4 spws,
+# 976.56 kHz): HCN/HCO+ at ~86.9-88.8 GHz, CS(2-1) at ~96.9-98.8 GHz (sky).
+
+line_product    hcn     {'line_tag':'hcn10','channel_kms':10.0,'statwt_edge_kms':50.0}
+line_product    hcn     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco']}
+
+line_product    hcop   {'line_tag':'hcop10','channel_kms':10.0,'statwt_edge_kms':50.0} 
+line_product    hcop   {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco']}
+
+line_product    cs     {'line_tag':'cs21','channel_kms':10.0,'statwt_edge_kms':50.0}
+# 'so' is not a known line/family in phangsPipeline/utilsLines.py (would raise),
+# so only CS and H40alpha (~98.2 GHz sky, same spw) are flagged.
+line_product    cs     {'fitorder':0,'combinespw':False,'lines_to_flag':['cs','halpha']}
+
+#line_product    hn13c     {'line_tag':'hn13c10','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    hn13c     {'fitorder':0,'combinespw':False,'lines_to_flag':['hn13c','h13cop','cch','sio']}
+
+#line_product    h13cop     {'line_tag':'h13cop10','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    h13cop     {'fitorder':0,'combinespw':False,'lines_to_flag':['hn13c','h13cop','cch','sio']}
+
+#line_product    cch     {'line_tag':'cch10_21','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    cch     {'fitorder':0,'combinespw':False,'lines_to_flag':['hn13c','h13cop','cch','sio']}
+
+#line_product    sio     {'line_tag':'sio21','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    sio     {'fitorder':0,'combinespw':False,'lines_to_flag':['hn13c','h13cop','cch','sio']}
+
+#line_product    hnco     {'line_tag':'hnco43','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    hnco     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco']}
+
+#line_product    so     {'line_tag':'so10_32','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    so     {'fitorder':0,'combinespw':False,'lines_to_flag':['cs','halpha','so']}
+
+#line_product    halpha     {'line_tag':'h40alpha','channel_kms':10.0,'statwt_edge_kms':50.0}
+#line_product    halpha     {'fitorder':0,'combinespw':False,'lines_to_flag':['cs','halpha','so']}
+
+#cont_product    cont    {'lines_to_flag':['hcn','hcop','hn13c','h13cop','cch','sio','hnco','so','halpha']}
+
+######
+
+# 7m (and hence 12m+7m) configs stay off while the 7m member is QA2 not-passed
+# (see ms_file_key.txt).
+#interf_config   7m      {'array_tags':['7m']}
+#interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
+
+#feather_config  7m+tp   {'interf_config':'7m'}
+
+interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m    {'array_tags':['12m']}
+
+#interf_config   12m+7m    {'array_tags':['12m','7m']}
+#interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+
+#feather_config  12m+7m+tp   {'interf_config':'12m+7m'}
+
+# 12m feathered directly with TP (no 7m yet). Switch to 12m+7m+tp once the
+# 7m data pass QA2.
+feather_config  12m+tp   {'interf_config':'12m'}
+
+# Total power: processed from the raw member directory by the PHANGS TP
+# pipeline (array tag 'tp' in ms_file_key). Baseline order 1 as for PHANGS.
+singledish_config  tp     {'bl_order':1,'doplots':False}                                                         
+
+
+#########################################################################
+#########################################################################
+

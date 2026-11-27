@@ -1,0 +1,304 @@
+##########################################################################
+# MEASUREMENT SET FILE/INPUT KEY
+##########################################################################
+
+# Key to define the location of input visibility data be staged,
+# processed, and imaged by the pipeline.
+
+# The pipeline begins with calibrated visibility data, which are
+# located in this file.
+
+# In this key, each measurement set is mapped to a target, project,
+# array tag, and numerical tag. These are used to group the
+# measurement sets together and stage them for iaging.
+ 
+# The syntax for the key is space or tab delimited:
+ 
+# Column 1: target name associated with the measurement set - should
+# be defined in the target definition key.
+
+# Column 2: project tag associated with the measurement set -
+# suggested convention is the numeric code associated with the project
+# by the observatory.
+
+# Column 3: science field name - "all" is fine, in which case all
+# science targets will be selected. If the field is not all, then this
+# value is selected on during the staging of the data. Therefefore it
+# should map to the field names in the measurement set.
+
+# Column 4: array tag (7m, C, etc.). This is a tag that indicates the
+# interferometric configuration associated with the measurement
+# set. This is set by the user - that is, this is not a formal
+# definition based on baseline lengths, it's a tag. We might change
+# this in the future, but for now this adds flexibility for ALMA at
+# the expense of someonus on the user.
+
+# Column 5: observation number. This is just a nuemric flag indicating
+# the number of the observation among other observations of the same
+# target, project, and array tag.
+
+# Column 6: the file name of a calibrated measurement set. The paths
+# are relative to ANY ms_root directory defined in the master key.
+
+# The targets need to map to the target definitions, and the array
+# tags need to mesh with the config definitions.
+
+#
+##########################################################################
+
+# Projects in this key (PI and title from the ALMA archive, 2026-11-27):
+#   2012.1.00001.S  PI Sheth, Kartik: The Molecular Medium in the Prototypical
+#       Barred Spiral NGC 1097
+#   2013.1.00634.S  PI Leroy, Adam: Does the Dense Gas Fraction Control SF/H2?
+#   2017.1.00230.S  PI Leroy, Adam: Dense Gas Tracers, Star Formation, Cloud
+#       Properties, and Galaxy Structure in Five Nearby Spiral Galaxies
+#   2017.1.00815.S  PI Gallagher, Molly: A Wide, Deep Dense Gas Map of M100 to
+#       Connect Extragalactic and Galactic Dense Gas Results
+#   2018.1.01171.S  PI Leroy, Adam: An ACA Survey of Dense Gas Across, the Nearest,
+#       Brightest Southern Galaxy Disks
+#   2019.2.00134.S  PI Usero, Antonio: An ACA Survey of Dense Gas in Nearby Galaxies
+#   2025.1.01648.S  PI Neumann, Lukas: Dense gas and star formation in galactic bars
+
+# DENSE_BARS: HCN(1-0), HCO+(1-0), CS(2-1) in NGC 1097, 1365, 1672, 4303, 4321 from 12m + 7m + TP.
+# Main data: 2025.1.01648.S (groups X3833/X20b NGC 1365, X3833/X215 NGC 1672,
+# X3833/X21f NGC 4303 '_a_', X3873/X65d NGC 4303 '_b_', X3833/X229 NGC 4321). NGC 1097 has
+# not been observed in 2025.1.01648.S yet (2026-11-27); add its members once delivered.
+# Added for sensitivity: ALMOND 7m/TP (2017.1.00230.S, 2017.1.00815.S, 2018.1.01171.S,
+# 2019.2.00134.S), 2017.1.00815.S 12m and 2013.1.00634.S 12m (NGC 4321). [PI: Usero]
+# The Cycle 1 data 2012.1.00001.S (NGC 1097) are listed but commented out: their small
+# mosaics may not match the field of view of the other data.
+# EB lists = QA0-pass 'progenitor' ASDMs from the archive datalink service.
+# Also commented out ('# ngc...'): QA2 not passed / SemiPass data.
+# Not listed (no data delivered, QA2 not passed): 2025.1.01648.S NGC_1672_a_03_TM1
+# (X3833/X216) and NGC_4321_a_03_TM1 (X3833/X22a).
+# Science-goal UIDs of the new entries are inferred as group UID - 1 (hex);
+# Cycle 1-2 data (2012.1.00001.S, 2013.1.00634.S) are assumed to restore as
+# *.ms.split.cal, as in the PHANGS-ALMA keys for those cycles. Verify both with
+# check_inputs.py after restoring.
+# Staging uses require_full_line_coverage=True, so data sets that cover only some
+# of the lines are used only for those lines.
+
+# ======================================================================
+# NGC1097
+# ======================================================================
+
+# 2012.1.00001.S 12m: NGC1097_89_12m_C32-5 (Cycle 1), QA2 Pass, public; HCN/HCO+ only (0.8 km/s), 1.3" [uid://A002/X5ce05d/X1d6] (2 EBs) [PI: Sheth]
+# ngc1097	2012.1.00001.S	all	12m	1	2012.1.00001.S/science_goal.uid___A002_X5ce05d_X1d4/group.uid___A002_X5ce05d_X1d5/member.uid___A002_X5ce05d_X1d6/calibrated/uid___A002_X839000_X80.ms.split.cal
+# ngc1097	2012.1.00001.S	all	12m	2	2012.1.00001.S/science_goal.uid___A002_X5ce05d_X1d4/group.uid___A002_X5ce05d_X1d5/member.uid___A002_X5ce05d_X1d6/calibrated/uid___A002_X85b7b2_X663.ms.split.cal
+
+# 2012.1.00001.S 12m: NGC1097_110_12m_C32-5 (Cycle 1), QA2 Pass, public; CS only (0.8 km/s), 0.9" [uid://A002/X5a9a13/X7b7] (3 EBs) [PI: Sheth]
+# ngc1097	2012.1.00001.S	all	12m	3	2012.1.00001.S/science_goal.uid___A002_X5a9a13_X7b5/group.uid___A002_X5a9a13_X7b6/member.uid___A002_X5a9a13_X7b7/calibrated/uid___A002_X877956_X12bd.ms.split.cal
+# ngc1097	2012.1.00001.S	all	12m	4	2012.1.00001.S/science_goal.uid___A002_X5a9a13_X7b5/group.uid___A002_X5a9a13_X7b6/member.uid___A002_X5a9a13_X7b7/calibrated/uid___A002_Xa0b40d_X1197.ms.split.cal
+# ngc1097	2012.1.00001.S	all	12m	5	2012.1.00001.S/science_goal.uid___A002_X5a9a13_X7b5/group.uid___A002_X5a9a13_X7b6/member.uid___A002_X5a9a13_X7b7/calibrated/uid___A002_Xa13953_X28f9.ms.split.cal
+
+# 2018.1.01171.S 7m: ALMOND 7m (12 EBs) [PI: Leroy]
+ngc1097	2018.1.01171.S	all	7m	1	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd69abb_Xe2e4.ms
+ngc1097	2018.1.01171.S	all	7m	2	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd69abb_Xeb76.ms
+ngc1097	2018.1.01171.S	all	7m	3	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd6cd80_X11ec.ms
+ngc1097	2018.1.01171.S	all	7m	4	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd6cd80_Xa98.ms
+ngc1097	2018.1.01171.S	all	7m	5	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd74c3f_X1c8.ms
+ngc1097	2018.1.01171.S	all	7m	6	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd74c3f_X8ac4.ms
+ngc1097	2018.1.01171.S	all	7m	7	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd74c3f_X9179.ms
+ngc1097	2018.1.01171.S	all	7m	8	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd74c3f_X9db.ms
+ngc1097	2018.1.01171.S	all	7m	9	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd7aa27_X1c9.ms
+ngc1097	2018.1.01171.S	all	7m	10	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd7aa27_X9210.ms
+ngc1097	2018.1.01171.S	all	7m	11	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd7aa27_X9da4.ms
+ngc1097	2018.1.01171.S	all	7m	12	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4094/calibrated/uid___A002_Xd7aa27_Xcc5.ms
+
+# 2018.1.01171.S tp: ALMOND TP (1 member dir) [PI: Leroy]
+ngc1097	2018.1.01171.S	all	tp	1	2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4096
+
+# ======================================================================
+# NGC1365
+# ======================================================================
+
+# 2025.1.01648.S 12m: NGC_1365_a_03_TM2, QA2 Pass [uid://A001/X3833/X20e] (2 EBs) [PI: Neumann]
+ngc1365	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X20e/calibrated/uid___A002_X135387b_X11fe1.ms
+ngc1365	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X20e/calibrated/uid___A002_X1363b1e_X2e1.ms
+
+# 2019.2.00134.S 7m: ALMOND 7m (5 EBs) [PI: Usero]
+ngc1365	2019.2.00134.S	all	7m	1	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1041/calibrated/uid___A002_Xe5e068_X17af.ms
+ngc1365	2019.2.00134.S	all	7m	2	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1041/calibrated/uid___A002_Xe5ed76_X13d2f.ms
+ngc1365	2019.2.00134.S	all	7m	3	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1041/calibrated/uid___A002_Xe5ed76_X245cc.ms
+ngc1365	2019.2.00134.S	all	7m	4	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1041/calibrated/uid___A002_Xe5ed76_X25b5d.ms
+ngc1365	2019.2.00134.S	all	7m	5	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1041/calibrated/uid___A002_Xe5ed76_X2662a.ms
+
+# 2025.1.01648.S 7m: NGC_1365_a_03_7M, QA2 Pass [uid://A001/X3833/X210] (4 EBs) [PI: Neumann]
+ngc1365	2025.1.01648.S	all	7m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X210/calibrated/uid___A002_X133b089_X157ec.ms
+ngc1365	2025.1.01648.S	all	7m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X210/calibrated/uid___A002_X133b089_X16f2b.ms
+ngc1365	2025.1.01648.S	all	7m	3	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X210/calibrated/uid___A002_X133b089_X1779c.ms
+ngc1365	2025.1.01648.S	all	7m	4	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X210/calibrated/uid___A002_X133b089_Xe68b.ms
+
+# 2019.2.00134.S tp: ALMOND TP (1 member dir) [PI: Usero]
+ngc1365	2019.2.00134.S	all	tp	1	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1043
+
+# 2025.1.01648.S tp: NGC_1365_a_03_TP, QA2 Pass [uid://A001/X3833/X212] [PI: Neumann]
+ngc1365	2025.1.01648.S	all	tp	2	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X212
+
+# ======================================================================
+# NGC1672
+# ======================================================================
+
+# 2025.1.01648.S 12m: NGC_1672_a_03_TM2, QA2 Pass [uid://A001/X3833/X218] (2 EBs) [PI: Neumann]
+ngc1672	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X218/calibrated/uid___A002_X136804d_X3348.ms
+ngc1672	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X218/calibrated/uid___A002_X136804d_X393d.ms
+
+# 2017.1.00230.S 7m: ALMOND 7m (9 EBs) [PI: Leroy]
+ngc1672	2017.1.00230.S	all	7m	1	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xca6c94_X1251.ms
+ngc1672	2017.1.00230.S	all	7m	2	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xca9e6b_X15b.ms
+ngc1672	2017.1.00230.S	all	7m	3	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcb339b_X6edb.ms
+ngc1672	2017.1.00230.S	all	7m	4	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcb339b_X783c.ms
+ngc1672	2017.1.00230.S	all	7m	5	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcbf591_X6e54.ms
+ngc1672	2017.1.00230.S	all	7m	6	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcc626d_X40b4.ms
+ngc1672	2017.1.00230.S	all	7m	7	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcc8b19_X5daf.ms
+ngc1672	2017.1.00230.S	all	7m	8	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcf3a9c_X568f.ms
+ngc1672	2017.1.00230.S	all	7m	9	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xcfe75c_X75b1.ms
+
+# 2018.1.01171.S 7m: ALMOND 7m (4 EBs) [PI: Leroy]
+ngc1672	2018.1.01171.S	all	7m	1	2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ac/calibrated/uid___A002_Xd86f11_X649e.ms
+ngc1672	2018.1.01171.S	all	7m	2	2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ac/calibrated/uid___A002_Xd86f11_X67a9.ms
+ngc1672	2018.1.01171.S	all	7m	3	2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ac/calibrated/uid___A002_Xd88143_Xb1b.ms
+ngc1672	2018.1.01171.S	all	7m	4	2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ac/calibrated/uid___A002_Xd88143_Xee5.ms
+
+# 2025.1.01648.S 7m: NGC_1672_a_03_7M, QA2 Pass [uid://A001/X3833/X21a] (6 EBs) [PI: Neumann]
+ngc1672	2025.1.01648.S	all	7m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21a/calibrated/uid___A002_X132e57d_X17551.ms
+ngc1672	2025.1.01648.S	all	7m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21a/calibrated/uid___A002_X132e57d_X18336.ms
+ngc1672	2025.1.01648.S	all	7m	3	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21a/calibrated/uid___A002_X132e57d_X3054.ms
+ngc1672	2025.1.01648.S	all	7m	4	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21a/calibrated/uid___A002_X132e57d_Xddd7.ms
+ngc1672	2025.1.01648.S	all	7m	5	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21a/calibrated/uid___A002_X132e57d_Xe89f.ms
+ngc1672	2025.1.01648.S	all	7m	6	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21a/calibrated/uid___A002_X133b089_Xd318.ms
+
+# 2017.1.00230.S tp: ALMOND TP, QA2 SemiPass -- off as in ALMOND (1 member dir) [PI: Leroy]
+# ngc1672	2017.1.00230.S	all	tp	1	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X78
+
+# 2018.1.01171.S tp: ALMOND TP (1 member dir) [PI: Leroy]
+ngc1672	2018.1.01171.S	all	tp	2	2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ae
+
+# 2025.1.01648.S tp: NGC_1672_a_03_TP, QA2 Pass [uid://A001/X3833/X21c] [PI: Neumann]
+ngc1672	2025.1.01648.S	all	tp	3	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X21c
+
+# ======================================================================
+# NGC4303
+# ======================================================================
+
+# 2025.1.01648.S 12m: NGC_4303_b_03_TM1, QA2 Pass [uid://A001/X3873/X65e] (2 EBs) [PI: Neumann]
+ngc4303	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X65e/calibrated/uid___A002_X13ab10e_X7094.ms
+ngc4303	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X65e/calibrated/uid___A002_X13ad65d_Xf4b5.ms
+
+# 2019.2.00134.S 7m: ALMOND 7m (2 EBs) [PI: Usero]
+ngc4303	2019.2.00134.S	all	7m	1	2019.2.00134.S/science_goal.uid___A001_X14c3_X1057/group.uid___A001_X14c3_X1058/member.uid___A001_X14c3_X1059/calibrated/uid___A002_Xe7fc4b_X77e3.ms
+ngc4303	2019.2.00134.S	all	7m	2	2019.2.00134.S/science_goal.uid___A001_X14c3_X1057/group.uid___A001_X14c3_X1058/member.uid___A001_X14c3_X1059/calibrated/uid___A002_Xe7fc4b_X7bce.ms
+
+# 2025.1.01648.S 7m: NGC_4303_b_03_7M, QA2 Pass [uid://A001/X3873/X662] (3 EBs) [PI: Neumann]
+ngc4303	2025.1.01648.S	all	7m	1	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X662/calibrated/uid___A002_X13605e2_X1a68.ms
+ngc4303	2025.1.01648.S	all	7m	2	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X662/calibrated/uid___A002_X1373298_Xae7a.ms
+ngc4303	2025.1.01648.S	all	7m	3	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X662/calibrated/uid___A002_X137effa_X977e.ms
+
+# 2025.1.01648.S 7m: NGC_4303_a_03_7M, QA2 NOT passed [uid://A001/X3833/X224] (1 EBs) [PI: Neumann]
+# ngc4303	2025.1.01648.S	all	7m	4	2025.1.01648.S/science_goal.uid___A001_X3833_X21e/group.uid___A001_X3833_X21f/member.uid___A001_X3833_X224/calibrated/uid___A002_X133b089_X1a80d.ms
+
+# 2017.1.00230.S tp: ALMOND TP, QA2 SemiPass -- off as in ALMOND (1 member dir) [PI: Leroy]
+# ngc4303	2017.1.00230.S	all	tp	1	2017.1.00230.S/science_goal.uid___A001_X12ce_X80/group.uid___A001_X12ce_X81/member.uid___A001_X12ce_X84
+
+# 2019.2.00134.S tp: ALMOND TP (1 member dir) [PI: Usero]
+ngc4303	2019.2.00134.S	all	tp	2	2019.2.00134.S/science_goal.uid___A001_X14c3_X1057/group.uid___A001_X14c3_X1058/member.uid___A001_X14c3_X105b
+
+# 2025.1.01648.S tp: NGC_4303_b_03_TP, QA2 Pass [uid://A001/X3873/X664] [PI: Neumann]
+ngc4303	2025.1.01648.S	all	tp	3	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X664
+
+# 2025.1.01648.S tp: NGC_4303_a_03_TP, QA2 NOT passed [uid://A001/X3833/X226] [PI: Neumann]
+# ngc4303	2025.1.01648.S	all	tp	4	2025.1.01648.S/science_goal.uid___A001_X3833_X21e/group.uid___A001_X3833_X21f/member.uid___A001_X3833_X226
+
+# ======================================================================
+# NGC4321
+# ======================================================================
+
+# 2013.1.00634.S 12m: NGC_4321_a_03_TE (Cycle 2), QA2 Pass, public; HCN/HCO+/CS (3.8 km/s) [uid://A001/X144/X9a] (1 EBs) [PI: Leroy]
+ngc4321	2013.1.00634.S	NGC_4321	12m	1	2013.1.00634.S/science_goal.uid___A001_X144_X98/group.uid___A001_X144_X99/member.uid___A001_X144_X9a/calibrated/uid___A002_X9a03fb_X10ae.ms.split.cal
+
+# 2013.1.00634.S 12m: NGC_4321_b_03_TE (Cycle 2), QA2 Pass, public; CS only [uid://A001/X144/Xaa] (1 EBs) [PI: Leroy]
+ngc4321	2013.1.00634.S	NGC_4321	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa8/group.uid___A001_X144_Xa9/member.uid___A001_X144_Xaa/calibrated/uid___A002_X9a3e71_X2b2c.ms.split.cal
+
+# 2017.1.00815.S 12m: 2017.1.00815.S 12m TM1 (as ngc4321) (9 EBs) [PI: Gallagher]
+ngc4321	2017.1.00815.S	all	12m	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X454b.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	2	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X4d82.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	3	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce574d_X453.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	4	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd81670_X13fce.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	5	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd81670_X1482c.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	6	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X12059.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	7	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X17ac.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	8	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X2063.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m	9	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_Xa7bd.ms.split.cal
+
+# 2025.1.01648.S 12m: NGC_4321_a_03_TM2, QA2 Pass [uid://A001/X3833/X22c] (2 EBs) [PI: Neumann]
+ngc4321	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22c/calibrated/uid___A002_X142afa3_X19eae.ms
+ngc4321	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22c/calibrated/uid___A002_X1430c9d_X7bd1.ms
+
+# 2017.1.00815.S 7m: ALMOND 7m (54 EBs) [PI: Gallagher]
+ngc4321	2017.1.00815.S	all	7m	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc5a30f_X35dd.ms
+ngc4321	2017.1.00815.S	all	7m	2	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc5a30f_X3a5f.ms
+ngc4321	2017.1.00815.S	all	7m	3	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc5b7d7_X360a.ms
+ngc4321	2017.1.00815.S	all	7m	4	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc5c71f_X31c1.ms
+ngc4321	2017.1.00815.S	all	7m	5	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc694dd_X5b44.ms
+ngc4321	2017.1.00815.S	all	7m	6	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc6c0d5_X3a17.ms
+ngc4321	2017.1.00815.S	all	7m	7	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc6d2f9_X3a6a.ms
+ngc4321	2017.1.00815.S	all	7m	8	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc7e4e4_X2975.ms
+ngc4321	2017.1.00815.S	all	7m	9	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc7e4e4_X2cbf.ms
+ngc4321	2017.1.00815.S	all	7m	10	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc7e4e4_X6cb6.ms
+ngc4321	2017.1.00815.S	all	7m	11	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc81b3e_X1ca.ms
+ngc4321	2017.1.00815.S	all	7m	12	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc81b3e_X4fb.ms
+ngc4321	2017.1.00815.S	all	7m	13	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc81f73_X2d05.ms
+ngc4321	2017.1.00815.S	all	7m	14	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc81f73_X3173.ms
+ngc4321	2017.1.00815.S	all	7m	15	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc82bb8_X21cb.ms
+ngc4321	2017.1.00815.S	all	7m	16	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc82bb8_X2760.ms
+ngc4321	2017.1.00815.S	all	7m	17	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc82bb8_X6d09.ms
+ngc4321	2017.1.00815.S	all	7m	18	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc8592e_Xe2b5.ms
+ngc4321	2017.1.00815.S	all	7m	19	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc8592e_Xedc3.ms
+ngc4321	2017.1.00815.S	all	7m	20	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc86fe5_Xdb83.ms
+ngc4321	2017.1.00815.S	all	7m	21	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc86fe5_Xe32c.ms
+ngc4321	2017.1.00815.S	all	7m	22	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc889b6_X3872.ms
+ngc4321	2017.1.00815.S	all	7m	23	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc889b6_X4052.ms
+ngc4321	2017.1.00815.S	all	7m	24	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc8b2b0_X48f1.ms
+ngc4321	2017.1.00815.S	all	7m	25	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc8b2b0_X5738.ms
+ngc4321	2017.1.00815.S	all	7m	26	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc8ed16_X3bbb.ms
+ngc4321	2017.1.00815.S	all	7m	27	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc9020b_Xbae0.ms
+ngc4321	2017.1.00815.S	all	7m	28	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc9020b_Xc6be.ms
+ngc4321	2017.1.00815.S	all	7m	29	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc9020b_Xce59.ms
+ngc4321	2017.1.00815.S	all	7m	30	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc91189_X185f.ms
+ngc4321	2017.1.00815.S	all	7m	31	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc92fe3_X5276.ms
+ngc4321	2017.1.00815.S	all	7m	32	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc92fe3_X5932.ms
+ngc4321	2017.1.00815.S	all	7m	33	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc92fe3_Xb995.ms
+ngc4321	2017.1.00815.S	all	7m	34	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc96463_X3a77.ms
+ngc4321	2017.1.00815.S	all	7m	35	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc99ad7_X2578.ms
+ngc4321	2017.1.00815.S	all	7m	36	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc99ad7_X2d2a.ms
+ngc4321	2017.1.00815.S	all	7m	37	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc99ad7_X3489.ms
+ngc4321	2017.1.00815.S	all	7m	38	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc99ad7_X8e5d.ms
+ngc4321	2017.1.00815.S	all	7m	39	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc99ad7_X9706.ms
+ngc4321	2017.1.00815.S	all	7m	40	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc99ad7_X9b22.ms
+ngc4321	2017.1.00815.S	all	7m	41	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca0a7b_X27a0.ms
+ngc4321	2017.1.00815.S	all	7m	42	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca3549_Xfc7.ms
+ngc4321	2017.1.00815.S	all	7m	43	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca3f23_X6ba.ms
+ngc4321	2017.1.00815.S	all	7m	44	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca525b_X72b.ms
+ngc4321	2017.1.00815.S	all	7m	45	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca525b_Xd10.ms
+ngc4321	2017.1.00815.S	all	7m	46	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca5b1c_X4c48.ms
+ngc4321	2017.1.00815.S	all	7m	47	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca5b1c_X53dc.ms
+ngc4321	2017.1.00815.S	all	7m	48	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca6c94_X29c5.ms
+ngc4321	2017.1.00815.S	all	7m	49	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca6c94_X318d.ms
+ngc4321	2017.1.00815.S	all	7m	50	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca795f_X1d76.ms
+ngc4321	2017.1.00815.S	all	7m	51	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca795f_X2539.ms
+ngc4321	2017.1.00815.S	all	7m	52	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xca795f_Xa400.ms
+ngc4321	2017.1.00815.S	all	7m	53	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xcaca82_X14f2.ms
+ngc4321	2017.1.00815.S	all	7m	54	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xcb1740_X1c82.ms
+
+# 2025.1.01648.S 7m: NGC_4321_a_03_7M, QA2 Pass [uid://A001/X3833/X22e] (5 EBs) [PI: Neumann]
+ngc4321	2025.1.01648.S	all	7m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22e/calibrated/uid___A002_X137effa_X1dc0f.ms
+ngc4321	2025.1.01648.S	all	7m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22e/calibrated/uid___A002_X137effa_X1dead.ms
+ngc4321	2025.1.01648.S	all	7m	3	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22e/calibrated/uid___A002_X137effa_X1e397.ms
+ngc4321	2025.1.01648.S	all	7m	4	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22e/calibrated/uid___A002_X138316e_X507c.ms
+ngc4321	2025.1.01648.S	all	7m	5	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22e/calibrated/uid___A002_X138316e_X58d0.ms
+
+# 2017.1.00815.S tp: ALMOND TP (1 member dir) [PI: Gallagher]
+ngc4321	2017.1.00815.S	all	tp	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X388
+
+# 2025.1.01648.S tp: NGC_4321_a_03_TP, QA2 Pass [uid://A001/X3833/X230] [PI: Neumann]
+ngc4321	2025.1.01648.S	all	tp	2	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X230
