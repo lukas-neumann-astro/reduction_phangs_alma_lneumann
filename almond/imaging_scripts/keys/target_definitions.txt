@@ -1,0 +1,63 @@
+##########################################################################
+# TARGET DEFINITION KEY
+##########################################################################
+
+# Key to define the targets in a project.
+
+# In the ms_key each measurement set is mapped to a "target", which
+# has an associated position, velocity, and velocity width. These are
+# defined in this file. In cases where linear mosaicking is desired,
+# this file should also define targets for the combined linear
+# mosaics.
+
+# The syntax for the key is space or tab delimited:
+
+# Column 1: target name. This can be anything but needs to be used
+# consistently across all of the key files.
+
+# Column 2: phase center r.a. string. Used in imaging.
+
+# Column 3: phase center dec string. Used in imaging.
+
+# Column 4: source velocity [km/s] currently assumes LSRK radio
+# convention.
+
+# Column 5: velocity width [km/s] used for imaging and continuum
+# subtraction and u-v data staging.
+
+# Note that the phase center isn't the same as the object center. This
+# is an importnat distinction mainly in the case of mosaics that cover
+# only part of the object (e.g., the PHANGS-ALMA linear mosaic cases).
+
+##########################################################################
+
+
+# ALMOND: 25 targets, one 7m mosaic each. Centres/velocities from PHANGS-ALMA.
+# NGC 5128 (not in Neumann+2023, 7m QA2 not passed) is kept commented out.
+
+ngc0628    01h36m41.7s    +15d47m01s        657    254
+ngc1097    02h46m19.1s    -30d16m30s       1271   1000
+ngc1365    03h33m36.4s    -36d08m25s       1636    800
+ngc1385    03h37m28.8s    -24d30m01s       1499    700
+ngc1511    03h59m37.0s    -67d38m03s       1341    700
+ngc1546    04h14m36.5s    -56d03m39s       1284   1000
+ngc1566    04h20m00.4s    -54d56m16s       1504    700
+ngc1672    04h45m42.5s    -59d14m50s       1331   1000
+ngc1792    05h05m14.5s    -37d58m51s       1211   1000
+ngc2566    08h18m45.6s    -25d29m58s       1637    700
+ngc2903    09h32m10.1s    +21d30m03s        550   1000
+ngc2997    09h45m38.8s    -31d11m28s       1089    700
+ngc3059    09h50m08.1s    -73d55m20s       1257    700
+ngc3521    11h05m48.6s    -00d02m09s        801   1000
+ngc3621    11h18m16.5s    -32d48m51s        730    700
+ngc4303    12h21m54.9s    +04d28m25s       1566    700
+ngc4321    12h22m54.8s    +15d49m19s       1571    700
+ngc4535    12h34m20.3s    +08d11m52s       1970    700
+ngc4536    12h34m27.1s    +02d11m17s       1808   1000
+ngc4569    12h36m49.8s    +13d09m47s       -235   1000
+ngc4826    12h56m43.6s    +21d40m59s        408   1000
+# ngc5128    13h25m27.6s    -43d01m09s        547   1000
+ngc5248    13h37m32.0s    +08d53m07s       1151   1000
+ngc5643    14h32m40.7s    -44d10m28s       1199    700
+ngc6300    17h16m59.5s    -62d49m14s       1109   1000
+ngc7496    23h09m47.3s    -43d25m41s       1649    700

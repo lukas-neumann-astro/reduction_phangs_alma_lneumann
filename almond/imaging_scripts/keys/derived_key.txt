@@ -1,0 +1,83 @@
+##########################################################################
+# DERIVED PRODUCT DEFINITION KEY
+##########################################################################
+
+# This key defines the derived science-ready data products produced by
+# the by the pipeline. The general format is
+
+# configuration spectral_product field values
+
+# Column 1: configuration name (e.g., 12m+7m, 7m+tp, etc.). This needs
+# to refer to a configuration defined in the config_definition.
+
+# "all" is an acceptable wildcard.
+
+# Column 2: spectral product name.  This needs to refer to a
+# configuration defined in the config_definition.
+
+# "all" is an acceptable wildcard.
+
+# Column 3: derived product field being defined. These come from a
+# list of possible fields, see below.
+
+# Column 4: values input for that field. This is read as a literal
+# dictionary, avoid spaces. Multiple lines for a single field + config
+# + spectral product combination are fine. In general, later lines
+# overwrite previous ones.
+
+# FIELDS
+
+# phys_res - target physical resolutions in parsecs. Format is a a set
+# of 'tag':value pairs in which the value is the parsec target and the
+# tag is the tag to insert into filenames. Galaxies need defined
+# distances in order to be convolved to fixed physical resolutions.
+
+# ang_res - target angular resolutions in arcseconds. Format is a a
+# set of 'tag':value pairs in which the value is the arcsecond target
+# and the tag is the tag to insert into filenames.
+
+# convolve_kw - keywords for convolution.
+
+# shuffle_kw - keywords for velocity shuffling.
+
+# noise_kw - keywords for noise estimation.
+
+# strictmask_kw - keywords for generation of stict masks.
+
+# broadmask_kw - keywords for generation of broad masks.
+
+# flatstrictmask_kw - keywords for generation of flat stict masks.
+# flatbroadmask_kw - keywords for generation of flat broad masks.
+
+# mask_configs - the names of other configurations to link when
+# creating broad masks. All masks for all linked configurations will
+# be combined to create the broad masks.
+
+# moments - the list of moments (defined in the moment key) to
+# calculate for that that config and spectral product pair.
+
+##########################################################################
+
+
+# ALMOND: 7m and 7m+tp only. 2.1 kpc matches the ALMOND/PHANGS comparison
+# scale; 23 arcsec is just above the coarsest native HCN beam (NGC 4535, 22.9").
+
+all       all     convolve_kw     {}
+all       all     noise_kw        {'spec_box':5,'iterations':3}
+all       all     shuffle_kw      {}
+all       all     strictmask_kw   {'hi_thresh':4.0,'hi_nchan':2,'lo_thresh':2.0,'lo_nchan':2}
+all       all     strictmask_kw   {'grow_xy':0,'grow_v':0}
+all       all     strictmask_kw   {'min_pix':None,'min_area':None}
+all       all     broadmask_kw    {}
+
+7m        all     phys_res        {'2p1kpc':2100.0}
+7m        all     ang_res         {'23as':23.0}
+7m        all     mask_configs    ['7m+tp']
+7m        all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+# 7m      all     moments         ['flatstrictmom0','flatbroadmom0']   # needs CO vfields (window_key)
+
+7m+tp     all     phys_res        {'2p1kpc':2100.0}
+7m+tp     all     ang_res         {'23as':23.0}
+7m+tp     all     mask_configs    []
+7m+tp     all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+# 7m+tp   all     moments         ['flatstrictmom0','flatbroadmom0']   # needs CO vfields (window_key)

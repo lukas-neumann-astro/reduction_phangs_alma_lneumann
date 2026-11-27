@@ -1,0 +1,191 @@
+##########################################################################
+# SINGLEDISH KEY
+##########################################################################
+
+# Key to define files holding user-supplied single dish FITS files.
+
+# Currently (and for the foreseeable future) single dish FITS files
+# are created by an independent total power pipeline (see link in
+# pipeline paper and global pipeline README). The pipeline requires
+# that any single dish data used for feathering be provided by the
+# user. This file defines the locations of those data and maps them to
+# a target and product.
+ 
+# The syntax for the key is space or tab delimited:
+
+# Column 1: target name
+# Column 2: spectral product for this single dish image cube.
+# Column 3: file name 
+
+# The filename is searched for under the 'singledish_root' parent
+# directory defined in the master_key.
+
+##########################################################################
+
+# Cycle 3
+
+
+# ALMOND: output cubes of the PHANGS TP pipeline (SingleDishHandler), which
+# processes the 'tp' entries of ms_file_key. Paths are relative to
+# singledish_root; the handler writes them there (<target>/ subdirectory).
+# Already-imaged ALMA archive TP cubes can be used instead (skip the TP
+# pipeline): their paths are listed commented out under each galaxy.
+# The archive cubes are relative to the data root (ms_root), not singledish_root,
+# so add that directory as a second singledish_root if you switch to them.
+# spw<->line mapping of the archive cubes was checked in each FITS header.
+
+ngc0628    hcn10   ngc0628/ngc0628_tp_hcn10.fits
+ngc0628    hcop10  ngc0628/ngc0628_tp_hcop10.fits
+ngc0628    cs21    ngc0628/ngc0628_tp_cs21.fits
+#   archive product (2017.1.00230.S): 2017.1.00230.S/science_goal.uid___A001_X12ce_X6e/group.uid___A001_X12ce_X6f/member.uid___A001_X12ce_X72/product/member.uid___A001_X12ce_X72.NGC_0628.spw17.I.sd.im.fits
+#   archive product (2017.1.00230.S): 2017.1.00230.S/science_goal.uid___A001_X12ce_X6e/group.uid___A001_X12ce_X6f/member.uid___A001_X12ce_X72/product/member.uid___A001_X12ce_X72.NGC_0628.spw21.I.sd.im.fits
+
+ngc1097    hcn10   ngc1097/ngc1097_tp_hcn10.fits
+ngc1097    hcop10  ngc1097/ngc1097_tp_hcop10.fits
+ngc1097    cs21    ngc1097/ngc1097_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4096/product/member.uid___A001_X133d_X4096.NGC_1097.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X4092/group.uid___A001_X133d_X4093/member.uid___A001_X133d_X4096/product/member.uid___A001_X133d_X4096.NGC_1097.spw21.I.sd.im.fits
+
+ngc1365    hcn10   ngc1365/ngc1365_tp_hcn10.fits
+ngc1365    hcop10  ngc1365/ngc1365_tp_hcop10.fits
+ngc1365    cs21    ngc1365/ngc1365_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1043/product/member.uid___A001_X14c3_X1043.NGC1365_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1043/product/member.uid___A001_X14c3_X1043.NGC1365_sci.spw21.cube.I.sd.fits
+
+ngc1385    hcn10   ngc1385/ngc1385_tp_hcn10.fits
+ngc1385    hcop10  ngc1385/ngc1385_tp_hcop10.fits
+ngc1385    cs21    ngc1385/ngc1385_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X4098/group.uid___A001_X133d_X4099/member.uid___A001_X133d_X409c/product/member.uid___A001_X133d_X409c.NGC_1385.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X4098/group.uid___A001_X133d_X4099/member.uid___A001_X133d_X409c/product/member.uid___A001_X133d_X409c.NGC_1385.spw21.I.sd.im.fits
+
+ngc1511    hcn10   ngc1511/ngc1511_tp_hcn10.fits
+ngc1511    hcop10  ngc1511/ngc1511_tp_hcop10.fits
+ngc1511    cs21    ngc1511/ngc1511_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X409e/group.uid___A001_X133d_X409f/member.uid___A001_X133d_X40a2/product/member.uid___A001_X133d_X40a2.NGC_1511.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X409e/group.uid___A001_X133d_X409f/member.uid___A001_X133d_X40a2/product/member.uid___A001_X133d_X40a2.NGC_1511.spw21.I.sd.im.fits
+
+ngc1546    hcn10   ngc1546/ngc1546_tp_hcn10.fits
+ngc1546    hcop10  ngc1546/ngc1546_tp_hcop10.fits
+ngc1546    cs21    ngc1546/ngc1546_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1075/group.uid___A001_X14c3_X1076/member.uid___A001_X14c3_X1079/product/member.uid___A001_X14c3_X1079.NGC_1546_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1075/group.uid___A001_X14c3_X1076/member.uid___A001_X14c3_X1079/product/member.uid___A001_X14c3_X1079.NGC_1546_sci.spw21.cube.I.sd.fits
+
+ngc1566    hcn10   ngc1566/ngc1566_tp_hcn10.fits
+ngc1566    hcop10  ngc1566/ngc1566_tp_hcop10.fits
+ngc1566    cs21    ngc1566/ngc1566_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40a4/group.uid___A001_X133d_X40a5/member.uid___A001_X133d_X40a8/product/member.uid___A001_X133d_X40a8.NGC_1566.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40a4/group.uid___A001_X133d_X40a5/member.uid___A001_X133d_X40a8/product/member.uid___A001_X133d_X40a8.NGC_1566.spw21.I.sd.im.fits
+
+ngc1672    hcn10   ngc1672/ngc1672_tp_hcn10.fits
+ngc1672    hcop10  ngc1672/ngc1672_tp_hcop10.fits
+ngc1672    cs21    ngc1672/ngc1672_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ae/product/member.uid___A001_X133d_X40ae.NGC_1672.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40aa/group.uid___A001_X133d_X40ab/member.uid___A001_X133d_X40ae/product/member.uid___A001_X133d_X40ae.NGC_1672.spw21.I.sd.im.fits
+
+ngc1792    hcn10   ngc1792/ngc1792_tp_hcn10.fits
+ngc1792    hcop10  ngc1792/ngc1792_tp_hcop10.fits
+ngc1792    cs21    ngc1792/ngc1792_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40b0/group.uid___A001_X133d_X40b1/member.uid___A001_X133d_X40b4/product/member.uid___A001_X133d_X40b4.NGC_1792.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40b0/group.uid___A001_X133d_X40b1/member.uid___A001_X133d_X40b4/product/member.uid___A001_X133d_X40b4.NGC_1792.spw21.I.sd.im.fits
+
+ngc2566    hcn10   ngc2566/ngc2566_tp_hcn10.fits
+ngc2566    hcop10  ngc2566/ngc2566_tp_hcop10.fits
+ngc2566    cs21    ngc2566/ngc2566_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40b6/group.uid___A001_X133d_X40b7/member.uid___A001_X133d_X40ba/product/member.uid___A001_X133d_X40ba.NGC_2566.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40b6/group.uid___A001_X133d_X40b7/member.uid___A001_X133d_X40ba/product/member.uid___A001_X133d_X40ba.NGC_2566.spw21.I.sd.im.fits
+
+ngc2903    hcn10   ngc2903/ngc2903_tp_hcn10.fits
+ngc2903    hcop10  ngc2903/ngc2903_tp_hcop10.fits
+ngc2903    cs21    ngc2903/ngc2903_tp_cs21.fits
+#   archive product (2021.1.00740.S): 2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cee/product/member.uid___A001_X1590_X1cee.NGC2903_sci.spw19.cube.I.sd.fits
+#   archive product (2021.1.00740.S): 2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cee/product/member.uid___A001_X1590_X1cee.NGC2903_sci.spw21.cube.I.sd.fits
+
+ngc2997    hcn10   ngc2997/ngc2997_tp_hcn10.fits
+ngc2997    hcop10  ngc2997/ngc2997_tp_hcop10.fits
+ngc2997    cs21    ngc2997/ngc2997_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1045/group.uid___A001_X14c3_X1046/member.uid___A001_X14c3_X1049/product/member.uid___A001_X14c3_X1049.NGC_2997_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1045/group.uid___A001_X14c3_X1046/member.uid___A001_X14c3_X1049/product/member.uid___A001_X14c3_X1049.NGC_2997_sci.spw21.cube.I.sd.fits
+
+ngc3059    hcn10   ngc3059/ngc3059_tp_hcn10.fits
+ngc3059    hcop10  ngc3059/ngc3059_tp_hcop10.fits
+ngc3059    cs21    ngc3059/ngc3059_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40bc/group.uid___A001_X133d_X40bd/member.uid___A001_X133d_X40c0/product/member.uid___A001_X133d_X40c0.NGC_3059.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40bc/group.uid___A001_X133d_X40bd/member.uid___A001_X133d_X40c0/product/member.uid___A001_X133d_X40c0.NGC_3059.spw21.I.sd.im.fits
+
+ngc3521    hcn10   ngc3521/ngc3521_tp_hcn10.fits
+ngc3521    hcop10  ngc3521/ngc3521_tp_hcop10.fits
+ngc3521    cs21    ngc3521/ngc3521_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X104b/group.uid___A001_X14c3_X104c/member.uid___A001_X14c3_X104f/product/member.uid___A001_X14c3_X104f.NGC_3521_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X104b/group.uid___A001_X14c3_X104c/member.uid___A001_X14c3_X104f/product/member.uid___A001_X14c3_X104f.NGC_3521_sci.spw21.cube.I.sd.fits
+
+ngc3621    hcn10   ngc3621/ngc3621_tp_hcn10.fits
+ngc3621    hcop10  ngc3621/ngc3621_tp_hcop10.fits
+ngc3621    cs21    ngc3621/ngc3621_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1051/group.uid___A001_X14c3_X1052/member.uid___A001_X14c3_X1055/product/member.uid___A001_X14c3_X1055.NGC_3621_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1051/group.uid___A001_X14c3_X1052/member.uid___A001_X14c3_X1055/product/member.uid___A001_X14c3_X1055.NGC_3621_sci.spw21.cube.I.sd.fits
+
+ngc4303    hcn10   ngc4303/ngc4303_tp_hcn10.fits
+ngc4303    hcop10  ngc4303/ngc4303_tp_hcop10.fits
+ngc4303    cs21    ngc4303/ngc4303_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1057/group.uid___A001_X14c3_X1058/member.uid___A001_X14c3_X105b/product/member.uid___A001_X14c3_X105b.NGC_4303_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1057/group.uid___A001_X14c3_X1058/member.uid___A001_X14c3_X105b/product/member.uid___A001_X14c3_X105b.NGC_4303_sci.spw21.cube.I.sd.fits
+
+ngc4321    hcn10   ngc4321/ngc4321_tp_hcn10.fits
+ngc4321    hcop10  ngc4321/ngc4321_tp_hcop10.fits
+ngc4321    cs21    ngc4321/ngc4321_tp_cs21.fits
+#   archive product (2017.1.00815.S): 2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X388/product/member.uid___A001_X128e_X388.NGC_4321.spw17.I.sd.im.fits
+#   archive product (2017.1.00815.S): 2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X388/product/member.uid___A001_X128e_X388.NGC_4321.spw21.I.sd.im.fits
+
+ngc4535    hcn10   ngc4535/ngc4535_tp_hcn10.fits
+ngc4535    hcop10  ngc4535/ngc4535_tp_hcop10.fits
+ngc4535    cs21    ngc4535/ngc4535_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X106f/group.uid___A001_X14c3_X1070/member.uid___A001_X14c3_X1073/product/member.uid___A001_X14c3_X1073.NGC_4535_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X106f/group.uid___A001_X14c3_X1070/member.uid___A001_X14c3_X1073/product/member.uid___A001_X14c3_X1073.NGC_4535_sci.spw21.cube.I.sd.fits
+
+ngc4536    hcn10   ngc4536/ngc4536_tp_hcn10.fits
+ngc4536    hcop10  ngc4536/ngc4536_tp_hcop10.fits
+ngc4536    cs21    ngc4536/ngc4536_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X107b/group.uid___A001_X14c3_X107c/member.uid___A001_X14c3_X107f/product/member.uid___A001_X14c3_X107f.NGC_4536_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X107b/group.uid___A001_X14c3_X107c/member.uid___A001_X14c3_X107f/product/member.uid___A001_X14c3_X107f.NGC_4536_sci.spw21.cube.I.sd.fits
+
+ngc4569    hcn10   ngc4569/ngc4569_tp_hcn10.fits
+ngc4569    hcop10  ngc4569/ngc4569_tp_hcop10.fits
+ngc4569    cs21    ngc4569/ngc4569_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X105d/group.uid___A001_X14c3_X105e/member.uid___A001_X14c3_X1061/product/member.uid___A001_X14c3_X1061.NGC_4569_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X105d/group.uid___A001_X14c3_X105e/member.uid___A001_X14c3_X1061/product/member.uid___A001_X14c3_X1061.NGC_4569_sci.spw21.cube.I.sd.fits
+
+ngc4826    hcn10   ngc4826/ngc4826_tp_hcn10.fits
+ngc4826    hcop10  ngc4826/ngc4826_tp_hcop10.fits
+ngc4826    cs21    ngc4826/ngc4826_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1063/group.uid___A001_X14c3_X1064/member.uid___A001_X14c3_X1067/product/member.uid___A001_X14c3_X1067.NGC_4826_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1063/group.uid___A001_X14c3_X1064/member.uid___A001_X14c3_X1067/product/member.uid___A001_X14c3_X1067.NGC_4826_sci.spw21.cube.I.sd.fits
+
+# ngc5128    hcn10   ngc5128/ngc5128_tp_hcn10.fits
+# ngc5128    hcop10  ngc5128/ngc5128_tp_hcop10.fits
+# ngc5128    cs21    ngc5128/ngc5128_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1081/group.uid___A001_X14c3_X1082/member.uid___A001_X14c3_X1085/product/ (spw17 = HCN+HCO+, spw21 = CS assumed as for the other 2019.2 galaxies; not checked)
+
+ngc5248    hcn10   ngc5248/ngc5248_tp_hcn10.fits
+ngc5248    hcop10  ngc5248/ngc5248_tp_hcop10.fits
+ngc5248    cs21    ngc5248/ngc5248_tp_cs21.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1069/group.uid___A001_X14c3_X106a/member.uid___A001_X14c3_X106d/product/member.uid___A001_X14c3_X106d.NGC_5248_sci.spw17.cube.I.sd.fits
+#   archive product (2019.2.00134.S): 2019.2.00134.S/science_goal.uid___A001_X14c3_X1069/group.uid___A001_X14c3_X106a/member.uid___A001_X14c3_X106d/product/member.uid___A001_X14c3_X106d.NGC_5248_sci.spw21.cube.I.sd.fits
+
+ngc5643    hcn10   ngc5643/ngc5643_tp_hcn10.fits
+ngc5643    hcop10  ngc5643/ngc5643_tp_hcop10.fits
+ngc5643    cs21    ngc5643/ngc5643_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40c2/group.uid___A001_X133d_X40c3/member.uid___A001_X133d_X40c6/product/member.uid___A001_X133d_X40c6.NGC_5643.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40c2/group.uid___A001_X133d_X40c3/member.uid___A001_X133d_X40c6/product/member.uid___A001_X133d_X40c6.NGC_5643.spw21.I.sd.im.fits
+
+ngc6300    hcn10   ngc6300/ngc6300_tp_hcn10.fits
+ngc6300    hcop10  ngc6300/ngc6300_tp_hcop10.fits
+ngc6300    cs21    ngc6300/ngc6300_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40c8/group.uid___A001_X133d_X40c9/member.uid___A001_X133d_X40cc/product/member.uid___A001_X133d_X40cc.NGC_6300.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40c8/group.uid___A001_X133d_X40c9/member.uid___A001_X133d_X40cc/product/member.uid___A001_X133d_X40cc.NGC_6300.spw21.I.sd.im.fits
+
+ngc7496    hcn10   ngc7496/ngc7496_tp_hcn10.fits
+ngc7496    hcop10  ngc7496/ngc7496_tp_hcop10.fits
+ngc7496    cs21    ngc7496/ngc7496_tp_cs21.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40ce/group.uid___A001_X133d_X40cf/member.uid___A001_X133d_X40d2/product/member.uid___A001_X133d_X40d2.NGC_7496.spw17.I.sd.im.fits
+#   archive product (2018.1.01171.S): 2018.1.01171.S/science_goal.uid___A001_X133d_X40ce/group.uid___A001_X133d_X40cf/member.uid___A001_X133d_X40d2/product/member.uid___A001_X133d_X40d2.NGC_7496.spw21.I.sd.im.fits
+
