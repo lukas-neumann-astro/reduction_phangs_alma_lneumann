@@ -1,0 +1,50 @@
+diff --git a/phangsPipeline/utilsSingleDish.py b/phangsPipeline/utilsSingleDish.py
+index 5aea694..dcb1f3e 100644
+--- a/phangsPipeline/utilsSingleDish.py
++++ b/phangsPipeline/utilsSingleDish.py
+@@ -10,6 +10,15 @@ import numpy as np
+ import pylab as pb
+ from analysisUtils import mjdSecondsListToDateTime, mjdsecToUT
+ 
++
++def _getRADecForFieldScalar(*args, **kwargs):
++    """au.getRADecForField returns the direction as a (2, 1) array when
++    usemstool=True, so RA and Dec come back as one-element arrays. NumPy >= 2
++    no longer converts those to scalars implicitly (e.g. in '%.1f' % value),
++    so return plain floats instead."""
++    ra, dec = au.getRADecForField(*args, **kwargs)
++    return float(np.ravel(ra)[0]), float(np.ravel(dec)[0])
++
+ from . import casaStuff
+ from .casaStuff import (
+     casa_version,
+@@ -629,7 +638,7 @@ def getTPSampling(vis, obsid=0, showplot=False, plotfile='', debug=False,
+         if (debug):
+             print("Median coordinates = ", rightAscension, declination)
+     else:
+-        rightAscension, declination = au.getRADecForField(vis, field, forcePositiveRA=True, usemstool=True)
++        rightAscension, declination = _getRADecForFieldScalar(vis, field, forcePositiveRA=True, usemstool=True)
+         if (debug):
+             print("field coordinates in radians = %f, %f = %s" % (rightAscension, declination,
+                                                                   au.rad2radec(rightAscension, declination)))
+@@ -758,16 +767,16 @@ def getTPSampling(vis, obsid=0, showplot=False, plotfile='', debug=False,
+                             rightAscensionCalAtm, declinationCalAtm = au.planet(fieldName,mjd=firstCalAtmScanMeanMJD, useJPL=False)['directionRadians']
+                     else:
+                         print("Failed to contact JPL, reverting to showing apparent position (from the ms).")
+-                        rightAscension, declination = au.getRADecForField(vis, field, forcePositiveRA=True, usemstool=True)
++                        rightAscension, declination = _getRADecForFieldScalar(vis, field, forcePositiveRA=True, usemstool=True)
+                         apparentCoordinates = True
+                         if (firstCalAtmScan != -1):
+-                            rightAscensionCalAtm, declinationCalAtm = au.getRADecForField(vis, calAtmField, forcePositiveRA=True, usemstool=True)
++                            rightAscensionCalAtm, declinationCalAtm = _getRADecForFieldScalar(vis, calAtmField, forcePositiveRA=True, usemstool=True)
+             else:
+-                rightAscension, declination = au.getRADecForField(vis, field, forcePositiveRA=True, usemstool=True)
++                rightAscension, declination = _getRADecForFieldScalar(vis, field, forcePositiveRA=True, usemstool=True)
+                 if fieldName.upper() in au.majorPlanets:
+                     apparentCoordinates = True
+                 if (firstCalAtmScan != -1):
+-                    rightAscensionCalAtm, declinationCalAtm = au.getRADecForField(vis, calAtmField, forcePositiveRA=True, usemstool=True)
++                    rightAscensionCalAtm, declinationCalAtm = _getRADecForFieldScalar(vis, calAtmField, forcePositiveRA=True, usemstool=True)
+         if (len(offSourceRA) > 0):
+             separation, deltaRaRadians, deltaDecRadians, deltaRaRadiansCosdec = au.angularSeparationRadians(xOffSource, yOffSource,
+                                                                                        rightAscension, declination,
