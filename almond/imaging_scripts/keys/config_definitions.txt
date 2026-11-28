@@ -146,14 +146,43 @@
 # ~10 km/s channels (Neumann et al. 2023). HCN and HCO+ share a spectral
 # window, so each flags the other when fitting the continuum.
 
+# Lines (product names follow the line tags, without '_'). Continuum fitting flags every known
+# line in the same spectral window: lower (~85-89 GHz) HCN, HCO+, HNCO, SiO, H13CN, H13CO+, HN13C,
+# CCH, SO 2_2-1_1; upper (~97-101 GHz) CS, H40alpha, SO 2_3-1_2. 'so' needs
+# patches/utilsLines_add_so.patch in phangsPipeline.
+
 line_product    hcn10     {'line_tag':'hcn10','channel_kms':10.0,'statwt_edge_kms':100.0}
-line_product    hcn10     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn10','hcop10']}
+line_product    hcn10     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
 
 line_product    hcop10    {'line_tag':'hcop10','channel_kms':10.0,'statwt_edge_kms':100.0}
-line_product    hcop10    {'fitorder':0,'combinespw':False,'lines_to_flag':['hcop10','hcn10']}
+line_product    hcop10    {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
 
 line_product    cs21      {'line_tag':'cs21','channel_kms':10.0,'statwt_edge_kms':100.0}
-line_product    cs21      {'fitorder':0,'combinespw':False,'lines_to_flag':['cs21']}
+line_product    cs21      {'fitorder':0,'combinespw':False,'lines_to_flag':['cs','halpha','so']}
+
+line_product    hnco43    {'line_tag':'hnco43','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    hnco43    {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
+
+line_product    sio21     {'line_tag':'sio21','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    sio21     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
+
+line_product    h13cn10   {'line_tag':'h13cn10','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    h13cn10   {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
+
+line_product    h13cop10  {'line_tag':'h13cop10','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    h13cop10  {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
+
+line_product    cch10     {'line_tag':'cch10_21','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    cch10     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
+
+line_product    so32      {'line_tag':'so3sigma32','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    so32      {'fitorder':0,'combinespw':False,'lines_to_flag':['cs','halpha','so']}
+
+line_product    h40alpha  {'line_tag':'h40alpha','channel_kms':10.0,'statwt_edge_kms':100.0}
+line_product    h40alpha  {'fitorder':0,'combinespw':False,'lines_to_flag':['cs','halpha','so']}
+
+# Continuum: both sidebands of the Band 3 setup, all lines above flagged.
+cont_product    cont      {'freq_ranges_ghz':[[85.0,89.4],[96.9,101.3]],'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','cs','halpha','so']}
 
 # 7m beam at 3 mm is ~16-23 arcsec, so the multiscale scales are ~2.5x the
 # PHANGS 1.3 mm 7m values ([0,5,10]).

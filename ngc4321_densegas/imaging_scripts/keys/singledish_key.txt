@@ -30,3 +30,10 @@
 ngc4321    hcn     ngc4321/ngc4321_tp_hcn.fits
 ngc4321    hcop    ngc4321/ngc4321_tp_hcop.fits
 ngc4321    cs      ngc4321/ngc4321_tp_cs.fits
+ngc4321    hnco    ngc4321/ngc4321_tp_hnco.fits
+ngc4321    sio     ngc4321/ngc4321_tp_sio.fits
+ngc4321    h13cn   ngc4321/ngc4321_tp_h13cn.fits
+ngc4321    h13cop  ngc4321/ngc4321_tp_h13cop.fits
+ngc4321    cch     ngc4321/ngc4321_tp_cch.fits
+ngc4321    so      ngc4321/ngc4321_tp_so.fits
+ngc4321    halpha  ngc4321/ngc4321_tp_halpha.fits

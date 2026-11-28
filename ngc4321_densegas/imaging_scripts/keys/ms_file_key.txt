@@ -54,7 +54,7 @@
 
 # NGC 4321 (M100). Dedicated project 2017.1.00815.S (group uid://A001/X128e/X381);
 # its 7m and TP members are the ALMOND NGC 4321 data. Archive status on 2026-11-27
-# (see ../../../phangs_imaging_bookkeeping.csv):
+# (see ../../../phangs_imaging_bookkeeping.xlsx):
 #   12m TM1  X128e/X382  QA2 Pass, public, CASA 5.4.0-70, PL calibration + manual imaging  -> used (9 EBs)
 #   7m       X128e/X384  QA2 Pass, public, CASA 5.4.0-70                               -> used (54 EBs, as ALMOND)
 #   TP       X128e/X388  QA2 Pass, public, CASA 5.4.0-68                               -> used (as ALMOND)

@@ -6,7 +6,19 @@ members are also the ALMOND NGC 4321 data, so the 12m data combine directly with
 Same Band 3 setup as ALMOND and NGC 4254 (4 spectral windows, 976.56 kHz channels), with
 HCN, HCO+ and CS(2-1) covered in all arrays.
 
-## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.csv`)
+
+## Progress
+
+Reduction status is tracked in the `ngc4321_densegas` tab of `../../phangs_imaging_progress.xlsx`
+(open it in Google Sheets or Excel): one row per galaxy and array
+configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
+(Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
+for single arrays; Imaging per line, which is the TP pipeline for singledish rows and the
+feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`, `running`, `done`,
+`failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
+data for every array in the configuration.
+
+## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.xlsx`)
 
 PIs: 2017.1.00815.S Molly Gallagher; 2013.1.00634.S Adam Leroy; 2025.1.01648.S Lukas Neumann.
 
@@ -32,8 +44,13 @@ PIs: 2017.1.00815.S Molly Gallagher; 2013.1.00634.S Adam Leroy; 2025.1.01648.S L
 
 - Target `ngc4321`: 12h22m54.8s +15d49m19s, 1571 km/s, width 700 km/s, 15.21 Mpc, window 50 km/s
   (PHANGS-ALMA keys).
-- Line products `hcn`, `hcop`, `cs`, 10 km/s channels (Ashley's earlier NGC 4321 run used 5 km/s
-  for HCN/HCO+).
+- Line products (10 km/s channels): `hcn`, `hcop`, `cs`, plus `hnco` (HNCO 4-3), `sio` (SiO 2-1),
+  `h13cn`, `h13cop`, `cch` (CCH 1-0), `so` (SO 2_3-1_2, 99.3 GHz) and `halpha` (H40α). Continuum
+  fitting flags all known lines in the same spectral window. `so` needs
+  `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
+- Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
+  post-processed, but not used by the single-dish and derived steps.
+  (Ashley's earlier NGC 4321 run used 5 km/s for HCN/HCO+.)
 - `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`. The keys also define `12m`,
   `12m+tp` (to compare with NGC 4254) and `7m`, `7m+tp` (reproduces ALMOND); switch them on in
   `run_pipeline_ngc4321.py`.

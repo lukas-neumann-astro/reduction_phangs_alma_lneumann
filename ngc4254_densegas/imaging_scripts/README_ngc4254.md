@@ -5,7 +5,19 @@ project **2024.1.01512.S** (SB names `M99_a_03_*`). The spectral setup is the sa
 ALMOND: Band 3, 4 spectral windows with 976.56 kHz channels (~3.3 km/s), HCN + HCO+ at
 ~86.9-88.8 GHz and CS(2-1) at ~96.9-98.8 GHz (sky frequencies at 2407 km/s).
 
-## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.csv`)
+
+## Progress
+
+Reduction status is tracked in the `ngc4254_densegas` tab of `../../phangs_imaging_progress.xlsx`
+(open it in Google Sheets or Excel): one row per galaxy and array
+configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
+(Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
+for single arrays; Imaging per line, which is the TP pipeline for singledish rows and the
+feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`, `running`, `done`,
+`failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
+data for every array in the configuration.
+
+## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.xlsx`)
 
 Main project 2024.1.01512.S, PI Lukas Neumann ("A Deep, Full-Galaxy Dense Gas Map of M99").
 Also used: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fraction Control SF/H2?").
@@ -28,9 +40,12 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
 
 - Targets: `ngc4254` (position, velocity 2407 km/s and width 700 km/s, distance 13.1 Mpc,
   window 60 km/s, all from the PHANGS-ALMA keys).
-- Line products: `hcn` (HCN 1-0), `hcop` (HCO+ 1-0), `cs` (CS 2-1), 10 km/s channels.
-  HCN and HCO+ flag each other and HNCO for continuum fitting; CS flags CS and H40α (~98.2 GHz sky,
-  same spectral window).
+- Line products (10 km/s channels): `hcn`, `hcop`, `cs`, plus `hnco` (HNCO 4-3), `sio` (SiO 2-1),
+  `h13cn`, `h13cop`, `cch` (CCH 1-0), `so` (SO 2_3-1_2, 99.3 GHz) and `halpha` (H40α). Continuum
+  fitting flags all known lines in the same spectral window. `so` needs
+  `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
+- Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
+  post-processed, but not used by the single-dish and derived steps.
 - Interferometric config `12m` (clean scales 0, 2.5, 5, 10 arcsec); feather config `12m+tp`.
 - Imaging uses the PHANGS-ALMA CO(2-1) clean mask `ngc4254_7m+tp_co21_strictmask.fits`
   (`keys/cleanmask_key.txt`, must be in `cleanmasks/`), with no single-scale mask, as in the

@@ -51,7 +51,7 @@
 #   2024.1.01512.S  PI Neumann, Lukas: A Deep, Full-Galaxy Dense Gas Map of M99
 
 # NGC 4254 (M99): project 2024.1.01512.S [PI: Neumann], group uid://A001/X37c7/Xb2, Band 3.
-# Members (archive status on 2026-11-27, see ../../../phangs_imaging_bookkeeping.csv):
+# Members (archive status on 2026-11-27, see ../../../phangs_imaging_bookkeeping.xlsx):
 #   12m TM1  X37c7/Xb3  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
 #   12m TM2  X37c7/Xb5  QA2 not passed, no products delivered yet            -> not listed
 #   7m       X37c7/Xb7  QA2 not passed, proprietary until 2026-12-02         -> commented out

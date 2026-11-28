@@ -70,6 +70,13 @@ line_products = [
     "hcn10",
     # "hcop10",
     # "cs21",
+    # "hnco43",
+    # "sio21",
+    # "h13cn10",
+    # "h13cop10",
+    # "cch10",
+    # "so32",
+    # "h40alpha",
 ]
 interf_configs = [
     "7m",
@@ -78,7 +85,10 @@ feather_configs = [
     "7m+tp",
 ]
 
-no_cont = True
+# Continuum product 'cont' (config_definitions.txt). Set no_cont_imaging = False to stage, image
+# and post-process it; the single-dish, derived and release steps never use it.
+no_cont = True  # single-dish, derived and release handlers
+no_cont_imaging = True  # staging, imaging and post-processing handlers
 
 imaging_method = "tclean"
 
@@ -126,20 +136,20 @@ if casa_enabled:
         uv_handler.set_targets(only=targets)
         uv_handler.set_interf_configs(only=interf_configs)
         uv_handler.set_line_products(only=line_products)
-        uv_handler.set_no_cont_products(no_cont)
+        uv_handler.set_no_cont_products(no_cont_imaging)
     if do_imaging:
         im_handler = ppl.ImagingHandler(key_handler=key_handler)
         im_handler.set_targets(only=targets)
         im_handler.set_interf_configs(only=interf_configs)
         im_handler.set_line_products(only=line_products)
-        im_handler.set_no_cont_products(no_cont)
+        im_handler.set_no_cont_products(no_cont_imaging)
     if do_postprocess:
         pp_handler = ppl.PostProcessHandler(key_handler=key_handler)
         pp_handler.set_targets(only=targets)
         pp_handler.set_interf_configs(only=interf_configs)
         pp_handler.set_line_products(only=line_products)
         pp_handler.set_feather_configs(only=feather_configs)
-        pp_handler.set_no_cont_products(no_cont)
+        pp_handler.set_no_cont_products(no_cont_imaging)
 if do_derived:
     derived_handler = ppl.DerivedHandler(key_handler=key_handler)
     derived_handler.set_targets(only=targets)

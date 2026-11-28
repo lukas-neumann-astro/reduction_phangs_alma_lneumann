@@ -30,3 +30,10 @@
 ngc2903    hcn     ngc2903/ngc2903_tp_hcn.fits
 ngc2903    hcop    ngc2903/ngc2903_tp_hcop.fits
 ngc2903    cs      ngc2903/ngc2903_tp_cs.fits
+ngc2903    hnco    ngc2903/ngc2903_tp_hnco.fits
+ngc2903    sio     ngc2903/ngc2903_tp_sio.fits
+ngc2903    h13cn   ngc2903/ngc2903_tp_h13cn.fits
+ngc2903    h13cop  ngc2903/ngc2903_tp_h13cop.fits
+ngc2903    cch     ngc2903/ngc2903_tp_cch.fits
+ngc2903    so      ngc2903/ngc2903_tp_so.fits
+ngc2903    halpha  ngc2903/ngc2903_tp_halpha.fits

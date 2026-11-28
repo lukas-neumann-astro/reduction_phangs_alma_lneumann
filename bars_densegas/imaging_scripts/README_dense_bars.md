@@ -11,6 +11,18 @@ the 2017.1.00815.S 12m data and the 2013.1.00634.S 12m data (NGC 4321) are added
 channels). Some added data sets cover only HCN/HCO+ or only CS. Staging runs with
 `require_full_line_coverage=True`, so each data set is only used for the lines it covers.
 
+
+## Progress
+
+Reduction status is tracked in the `bars_densegas` tab of `../../phangs_imaging_progress.xlsx`
+(open it in Google Sheets or Excel): one row per galaxy and array
+configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
+(Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
+for single arrays; Imaging per line, which is the TP pipeline for singledish rows and the
+feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`, `running`, `done`,
+`failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
+data for every array in the configuration.
+
 ## Data used by default
 
 PIs: 2025.1.01648.S Lukas Neumann; 2017.1.00230.S, 2018.1.01171.S, 2013.1.00634.S Adam Leroy;
@@ -58,7 +70,12 @@ QA2 not passed with no data delivered.
 ## Default run
 
 - Targets: centres, velocities, widths, distances and windows from the PHANGS-ALMA keys.
-- Line products `hcn`, `hcop`, `cs`, 10 km/s channels.
+- Line products (10 km/s channels): `hcn`, `hcop`, `cs`, plus `hnco` (HNCO 4-3), `sio` (SiO 2-1),
+  `h13cn`, `h13cop`, `cch` (CCH 1-0), `so` (SO 2_3-1_2, 99.3 GHz) and `halpha` (H40α). Continuum
+  fitting flags all known lines in the same spectral window. `so` needs
+  `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
+- Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
+  post-processed, but not used by the single-dish and derived steps.
 - `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`; `12m`, `12m+tp`, `7m` and
   `7m+tp` are also defined.
 - Imaging with the PHANGS-ALMA CO(2-1) clean masks `<galaxy>_7m+tp_co21_strictmask.fits` (all five

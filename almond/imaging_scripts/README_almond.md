@@ -4,6 +4,18 @@ PHANGS imaging pipeline (github.com/akleroy/phangs_imaging_scripts) set up for t
 sample: ALMA ACA 7m + total power (TP) data, lines HCN(1-0), HCO+(1-0) and CS(2-1), for the
 25 galaxies of Neumann et al. 2023, MNRAS 521, 3348 (Table 1).
 
+
+## Progress
+
+Reduction status is tracked in the `almond` tab of `../../phangs_imaging_progress.xlsx`
+(open it in Google Sheets or Excel): one row per galaxy and array
+configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
+(Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
+for single arrays; Imaging per line, which is the TP pipeline for singledish rows and the
+feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`, `running`, `done`,
+`failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
+data for every array in the configuration.
+
 ## Sample and data
 
 All projects share the same Band 3 setup: 4 spectral windows with 976.56 kHz channels
@@ -69,8 +81,12 @@ are the QA0-pass "progenitor" ASDMs from the archive).
 
 - One 7m mosaic per galaxy; centres, systemic velocities, velocity widths, distances and
   velocity windows are copied from the PHANGS-ALMA keys.
-- Line products `hcn10`, `hcop10`, `cs21` with 10 km/s channels. HCN and HCO+ share a
-  spectral window, so each flags the other when fitting the continuum.
+- Line products (10 km/s channels): `hcn10`, `hcop10`, `cs21`, plus `hnco43`, `sio21`, `h13cn10`,
+  `h13cop10`, `cch10` (CCH 1-0), `so32` (SO 2_3-1_2, 99.3 GHz) and `h40alpha`. Continuum fitting flags
+  all known lines in the same spectral window. `so32` needs `patches/utilsLines_add_so.patch`.
+  `run_pipeline_almond.py` lists all lines; the extra ones start commented out.
+- Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged). Off by default
+  (`no_cont_imaging = True` in the run script); never used by the single-dish and derived steps.
 - 7m multiscale clean scales [0, 15, 30] arcsec (~2.5x the PHANGS 1.3 mm 7m scales).
 - Derived products for `7m` and `7m+tp` at 2.1 kpc and 23"; moments strictmom0, strictmom1,
   broadmom0, broadtpeak. Shuffling and flat maps are off until CO(2-1) velocity fields are

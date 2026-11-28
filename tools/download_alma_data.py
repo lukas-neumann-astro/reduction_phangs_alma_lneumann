@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Download the ALMA data of one or more projects into the ms_root tree used by the keys.
 
-Only members listed in ../phangs_imaging_bookkeeping.csv are considered. By default a
+Only members listed in ../phangs_imaging_bookkeeping.xlsx ('All data' tab) are considered. By default a
 member is downloaded when
   - its QA2 status in the bookkeeping file is 'Pass', and
   - it appears as an active (not commented-out) row in at least one
@@ -38,7 +38,7 @@ import tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT_BOOKKEEPING = os.path.join(ROOT, "phangs_imaging_bookkeeping.csv")
+DEFAULT_BOOKKEEPING = os.path.join(ROOT, "phangs_imaging_bookkeeping.xlsx")
 DEFAULT_KEYS = os.path.join(ROOT, "*", "imaging_scripts", "keys", "ms_file_key.txt")
 MIRRORS = {
     "eso": "https://almascience.eso.org",
@@ -84,8 +84,22 @@ def key_usage(pattern):
     return usage
 
 
+def read_bookkeeping(path):
+    """Rows of the bookkeeping table as dicts (from the 'All data' tab of the .xlsx, or a .csv)."""
+    if path.endswith(".csv"):
+        return list(csv.DictReader(open(path, encoding="utf-8-sig")))
+    try:
+        from openpyxl import load_workbook
+    except ImportError:
+        sys.exit("Reading %s needs openpyxl (pip install openpyxl)." % path)
+    ws = load_workbook(path, read_only=True, data_only=True)["All data"]
+    it = ws.iter_rows(values_only=True)
+    hdr = [str(h) for h in next(it)]
+    return [dict(zip(hdr, ["" if v is None else str(v) for v in row])) for row in it if row and row[0]]
+
+
 def select_members(args):
-    rows = list(csv.DictReader(open(args.bookkeeping, encoding="utf-8-sig")))
+    rows = read_bookkeeping(args.bookkeeping)
     usage = key_usage(args.keys)
     projects = None if args.projects == ["all"] else set(args.projects)
     unknown = (projects or set()) - {r["Project ID"] for r in rows}
@@ -182,7 +196,7 @@ def main():
     p.add_argument("--username", help="ALMA archive user, needed for proprietary data")
     p.add_argument("--store-password", action="store_true", help="let astroquery keep the password in the keyring")
     p.add_argument("--mirror", choices=sorted(MIRRORS), default="eso", help="archive mirror (default: eso)")
-    p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING)
+    p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
     args = p.parse_args()
 

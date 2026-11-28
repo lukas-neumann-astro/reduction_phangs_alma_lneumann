@@ -4,11 +4,12 @@
 
 Downloads the ALMA data of one or more projects into the `calibration/` tree (`ms_root`) that the
 `ms_file_key.txt` paths point to. Run it in the pipeline's Python environment (astroquery is a
-phangsPipeline dependency).
+phangsPipeline dependency; reading the bookkeeping `.xlsx` needs `openpyxl`, `pip install openpyxl`
+if missing).
 
 What it downloads:
 
-- Only members listed in `../phangs_imaging_bookkeeping.csv`.
+- Only members listed in `../phangs_imaging_bookkeeping.xlsx` (`All data` tab).
 - By default only members with QA2 `Pass` that appear as an active row in at least one
   `*/imaging_scripts/keys/ms_file_key.txt`. Data you commented out in the keys, SemiPass and
   not-passed data are skipped and listed with the reason. Use `--include-commented`,

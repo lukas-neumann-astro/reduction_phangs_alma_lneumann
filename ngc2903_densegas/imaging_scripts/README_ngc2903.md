@@ -8,7 +8,19 @@ These are not part of ALMOND. They are combined with the ALMOND 7m/TP data of
 the same Band 3 setup family as ALMOND and NGC 4254 (4 spectral windows, 976.56 kHz channels),
 with HCN, HCO+ and CS(2-1) covered in all arrays.
 
-## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.csv`)
+
+## Progress
+
+Reduction status is tracked in the `ngc2903_densegas` tab of `../../phangs_imaging_progress.xlsx`
+(open it in Google Sheets or Excel): one row per galaxy and array
+configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
+(Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
+for single arrays; Imaging per line, which is the TP pipeline for singledish rows and the
+feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`, `running`, `done`,
+`failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
+data for every array in the configuration.
+
+## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.xlsx`)
 
 PIs: 2021.1.00740.S Ashley Barnes; 2018.1.01695.S Frank Bigiel (same programme title,
 "Extragalactic Cloud Scale Observations of High Critical Density Tracers"); 2017.1.00230.S
@@ -42,7 +54,12 @@ Totals: 20 12m and 36 7m measurement sets, 2 TP data sets.
 
 - Target `ngc2903`: 09h32m10.1s +21d30m03s, 550 km/s, width 1000 km/s, 10.0 Mpc, window 50 km/s
   (PHANGS-ALMA keys).
-- Line products `hcn`, `hcop`, `cs`, 10 km/s channels.
+- Line products (10 km/s channels): `hcn`, `hcop`, `cs`, plus `hnco` (HNCO 4-3), `sio` (SiO 2-1),
+  `h13cn`, `h13cop`, `cch` (CCH 1-0), `so` (SO 2_3-1_2, 99.3 GHz) and `halpha` (H40α). Continuum
+  fitting flags all known lines in the same spectral window. `so` needs
+  `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
+- Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
+  post-processed, but not used by the single-dish and derived steps.
 - `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`. The keys also define `12m`,
   `12m+tp` (to compare with NGC 4254) and `7m`, `7m+tp` (reproduces ALMOND); switch them on in
   `run_pipeline_ngc2903.py`.

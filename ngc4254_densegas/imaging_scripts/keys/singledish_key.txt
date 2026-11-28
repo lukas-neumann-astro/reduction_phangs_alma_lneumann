@@ -36,3 +36,10 @@
 ngc4254    hcn     ngc4254/ngc4254_tp_hcn.fits
 ngc4254    hcop    ngc4254/ngc4254_tp_hcop.fits
 ngc4254    cs      ngc4254/ngc4254_tp_cs.fits
+ngc4254    hnco    ngc4254/ngc4254_tp_hnco.fits
+ngc4254    sio     ngc4254/ngc4254_tp_sio.fits
+ngc4254    h13cn   ngc4254/ngc4254_tp_h13cn.fits
+ngc4254    h13cop  ngc4254/ngc4254_tp_h13cop.fits
+ngc4254    cch     ngc4254/ngc4254_tp_cch.fits
+ngc4254    so      ngc4254/ngc4254_tp_so.fits
+ngc4254    halpha  ngc4254/ngc4254_tp_halpha.fits
