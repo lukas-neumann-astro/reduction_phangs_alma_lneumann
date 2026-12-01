@@ -4,7 +4,7 @@
 For every selected 12m / 7m member under <dest>/<project>/science_goal.*/group.*/member.*/
 this runs, in the member's script/ folder,
 
-    <casa of the delivery> [--pipeline] --nogui --nologger -c member.uid___..._scriptForPI.py
+    <casa of the delivery> [--pipeline] --nogui --nologger --log2term -c member.uid___..._scriptForPI.py
 
 which writes the member's calibrated/ folder from raw/. TP data are skipped (the PHANGS TP
 pipeline works from raw/ and calibration/ directly).
@@ -199,6 +199,30 @@ def plan_member(r, args, casas, expected):
     return item
 
 
+PY_ENV_VARS = ("VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONNOUSERSITE",
+               "CONDA_PREFIX", "CONDA_DEFAULT_ENV", "CONDA_PYTHON_EXE", "CONDA_SHLVL", "CONDA_EXE", "PIPELINE_HOME",
+               "CASAPATH", "LD_LIBRARY_PATH", "MPLBACKEND", "MPLCONFIGDIR")
+
+
+def casa_env():
+    """Environment for CASA without the Python environment this script runs in.
+
+    CASA brings its own Python (2.7 for CASA 5); a virtualenv / conda env or PYTHONPATH inherited
+    from the calling shell can make it fail at start-up. Their bin/ folders are also removed from PATH.
+    """
+    env = dict(os.environ)
+    prefixes = [os.path.realpath(env[v]) for v in ("VIRTUAL_ENV", "CONDA_PREFIX") if env.get(v)]
+    if sys.prefix != sys.base_prefix:      # also when the venv's python is called without activating it
+        prefixes.append(os.path.realpath(sys.prefix))
+    removed = [v for v in PY_ENV_VARS if v in env]
+    for v in removed:
+        del env[v]
+    path = [d for d in env.get("PATH", "").split(os.pathsep)
+            if d and not any(os.path.realpath(d).startswith(pre + os.sep) for pre in prefixes)]
+    env["PATH"] = os.pathsep.join(path)
+    return env, removed
+
+
 def run_member(item, args):
     r = item["row"]
     label = "%s %s %s %s" % (r["Project ID"], r["Target"], r["Array"], item["uid"])
@@ -209,12 +233,14 @@ def run_member(item, args):
     log = os.path.join(item["script_dir"], LOG_NAME)
     print("  start %s" % label, flush=True)
     start = datetime.datetime.now()
+    env, removed = casa_env()
     with open(log, "w") as fh:
-        fh.write("# %s\n# cwd: %s\n# %s\n\n" % (start.isoformat(timespec="seconds"), item["script_dir"],
-                                               " ".join(shlex.quote(c) for c in item["cmd"])))
+        fh.write("# %s\n# cwd: %s\n# %s\n# environment: removed %s; PATH=%s\n\n" % (
+            start.isoformat(timespec="seconds"), item["script_dir"], " ".join(shlex.quote(c) for c in item["cmd"]),
+            ", ".join(removed) or "nothing", env["PATH"]))
         fh.flush()
         code = subprocess.call(item["cmd"], cwd=item["script_dir"], stdout=fh, stderr=subprocess.STDOUT,
-                               stdin=subprocess.DEVNULL)
+                               stdin=subprocess.DEVNULL, env=env)
     took = str(datetime.datetime.now() - start).split(".")[0]
     missing = [p for p in item["expected"] if not os.path.isdir(os.path.join(args.dest, p))]
     if code != 0:
@@ -250,7 +276,8 @@ def main():
     p.add_argument("--include-unused", action="store_true", help="also members not in any ms_file_key")
     p.add_argument("--jobs", type=int, default=1, help="members restored at the same time (default 1)")
     p.add_argument("--redo", action="store_true", help="rename an existing incomplete calibrated/ and run again")
-    p.add_argument("--casa-args", default="--nogui --nologger", help="extra CASA options (default: '%(default)s')")
+    p.add_argument("--casa-args", default="--nogui --nologger --log2term",
+                   help="extra CASA options (default: '%(default)s')")
     p.add_argument("--xvfb", action="store_true", help="run CASA under xvfb-run (servers without a display)")
     p.add_argument("--dry-run", action="store_true", help="only show what would run")
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")

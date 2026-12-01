@@ -62,9 +62,14 @@ key); TP members are skipped, members that are not downloaded yet are listed.
   - `--casa-exe /path/bin/casa` uses that executable for all selected members, with a warning
     where it does not match the delivery's version.
   - `--casa 5.4.0-70=/path/bin/casa` sets the executable for one version only.
-- **How it runs:** pipeline-calibrated data run as `casa --pipeline --nogui --nologger -c <scriptForPI>`,
-  manually calibrated data without `--pipeline`. Change the options with `--casa-args`, and use
-  `--xvfb` on a server without a display.
+- **How it runs:** pipeline-calibrated data run as
+  `casa --pipeline --nogui --nologger --log2term -c <scriptForPI>`, manually calibrated data
+  without `--pipeline`. Change the options with `--casa-args`, and use `--xvfb` on a server
+  without a display.
+- **Environment:** CASA is started without the Python environment the script runs in. The
+  script removes `VIRTUAL_ENV`, `PYTHONPATH`, the conda variables and `LD_LIBRARY_PATH`, and
+  takes the venv/conda `bin/` folders out of `PATH`, because CASA 5's own Python 2.7 fails at
+  start-up with them. The log header lists what was removed.
 - **Output:** each run writes `<member>/script/restore_scriptForPI.log`. The result is checked
   against the `calibrated/*.ms` paths the keys expect.
 - **Reruns:** members whose MSs all exist are skipped, so the script can simply be rerun. If
