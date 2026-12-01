@@ -42,3 +42,22 @@ After downloading, the script lists the next step per member: 12m and 7m data ne
 `check_inputs.py`.
 
 Sizes are large: the 2024.1.01512.S 12m data alone are about 0.9 TB.
+
+## `xlsx_to_markdown.py`
+
+Writes a Markdown quick view of a workbook (one `.md` next to each `.xlsx`, one section per tab),
+so GitHub can show the bookkeeping and progress tables directly:
+
+```bash
+python tools/xlsx_to_markdown.py densegas_imaging_progress.xlsx densegas_imaging_bookkeeping.xlsx
+```
+
+Progress statuses are shown as ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable. Formula
+results are taken from the file when Excel or Google Sheets saved them, otherwise computed by the
+script. The `.md` files are generated: edit the spreadsheets, not the `.md` files.
+
+The GitHub Action `.github/workflows/xlsx_to_markdown.yml` reruns the script whenever a
+workbook (or the script) changes on `main` and commits the updated `.md` files back as
+`github-actions[bot]`. Run `git pull` before your next push. It can also be started by hand from
+the repository's Actions tab ("Run workflow"). Running the script locally is still fine; the
+output depends only on the workbook, so the Action then finds nothing to commit.

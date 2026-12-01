@@ -56,7 +56,8 @@
 #   12m TM2  X37c7/Xb5  QA2 not passed, no products delivered yet            -> not listed
 #   7m       X37c7/Xb7  QA2 not passed, proprietary until 2026-12-02         -> commented out
 #   TP       X37c7/Xb9  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
-# Also used: 2013.1.00634.S 12m TE '_a_' (X144/X96) and '_b_' (X144/Xa6), QA2 Pass, public.
+# Listed but commented out: 2013.1.00634.S 12m TE '_a_' (X144/X96) and '_b_' (X144/Xa6), QA2 Pass,
+# public -- they add little to the imaging.
 # The science_goal UIDs are inferred as group UID - 1, as for ALMOND.
 
 #### 12m data for ngc4254
@@ -75,11 +76,11 @@ ngc4254		2024.1.01512.S	all	12m	12	2024.1.01512.S/science_goal.uid___A001_X37c7_
 
 #### 12m 2013.1.00634.S (Cycle 2, single 12m pointings of ~2 arcmin, QA2 Pass, public; [PI: Leroy]
 #### *.ms.split.cal and science_goal = group - 1 assumed). '_a_' covers HCN/HCO+/CS (3.8 km/s),
-#### '_b_' CS only.
+#### '_b_' CS only. Commented out: these single pointings add little to the imaging.
 # NGC_4254_a_03_TE member uid://A001/X144/X96
-ngc4254		2013.1.00634.S	NGC_4254	12m	1	2013.1.00634.S/science_goal.uid___A001_X144_X94/group.uid___A001_X144_X95/member.uid___A001_X144_X96/calibrated/uid___A002_X9998b8_X2db4.ms.split.cal
+# ngc4254		2013.1.00634.S	NGC_4254	12m	1	2013.1.00634.S/science_goal.uid___A001_X144_X94/group.uid___A001_X144_X95/member.uid___A001_X144_X96/calibrated/uid___A002_X9998b8_X2db4.ms.split.cal
 # NGC_4254_b_03_TE member uid://A001/X144/Xa6
-ngc4254		2013.1.00634.S	NGC_4254	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa4/group.uid___A001_X144_Xa5/member.uid___A001_X144_Xa6/calibrated/uid___A002_X9a172e_X18b.ms.split.cal
+# ngc4254		2013.1.00634.S	NGC_4254	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa4/group.uid___A001_X144_Xa5/member.uid___A001_X144_Xa6/calibrated/uid___A002_X9a172e_X18b.ms.split.cal
 
 #### 7m data for ngc4254: QA2 not passed in the archive -- excluded by default.
 #### Uncomment (and the 7m / 12m+7m configs in configs.txt) once they pass.

@@ -20,7 +20,7 @@ data for every array in the configuration.
 ## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.xlsx`)
 
 Main project 2024.1.01512.S, PI Lukas Neumann ("A Deep, Full-Galaxy Dense Gas Map of M99").
-Also used: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fraction Control SF/H2?").
+Listed but commented out: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fraction Control SF/H2?").
 
 | Array | Member OUS | QA2 | Data rights | CASA / pipeline | Used |
 |---|---|---|---|---|---|
@@ -28,8 +28,8 @@ Also used: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fraction Control S
 | 12m TM2 | uid://A001/X37c7/Xb5 | Not passed | Proprietary | – | no, nothing delivered yet |
 | 7m | uid://A001/X37c7/Xb7 | Not passed | Proprietary until 2026-12-02 | – | no, 2 EBs listed but commented out |
 | TP | uid://A001/X37c7/Xb9 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, re-reduced with the PHANGS TP pipeline |
-| 12m TE `_a_` (2013.1.00634.S) | uid://A001/X144/X96 | Pass | Public | manual (version not read) | yes, 1 EB; HCN/HCO+/CS, single pointing (~2') |
-| 12m TE `_b_` (2013.1.00634.S) | uid://A001/X144/Xa6 | Pass | Public | manual (version not read) | yes, 1 EB; CS only, single pointing (~2') |
+| 12m TE `_a_` (2013.1.00634.S) | uid://A001/X144/X96 | Pass | Public | manual (version not read) | no (commented out: adds little to the imaging), 1 EB; HCN/HCO+/CS, single pointing (~2') |
+| 12m TE `_b_` (2013.1.00634.S) | uid://A001/X144/Xa6 | Pass | Public | manual (version not read) | no (commented out: adds little to the imaging), 1 EB; CS only, single pointing (~2') |
 
 All 2024.1.01512.S members share group uid://A001/X37c7/Xb2. The science-goal folders (`Xb1`,
 and `X94`/`Xa4` for 2013.1.00634.S) in `keys/ms_file_key.txt` are inferred as group UID − 1,
