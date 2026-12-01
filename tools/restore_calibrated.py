@@ -18,10 +18,12 @@ CASA version per member, first match wins:
   2. 'CASA version' column of the bookkeeping file (from the QA2 report)
   3. manual calibration: the version check in the delivered script/*.py
      (re.search('^4.2.2', casadef.casa_version))
-The matching CASA is looked up in the folders given with --casa-root (or $CASA_ROOT): any
-subfolder whose name holds that version (e.g. casa-pipeline-release-5.4.0-70.el7,
-casa-6.6.1-17-pipeline-2024.1.0.8) and has bin/casa. Use --casa VERSION=/path/to/bin/casa
-to set one explicitly. Pipeline-calibrated data (manifest or *piperestorescript.py present)
+The matching CASA is looked up in /nfs/home/lneumann/software/casa (change with --casa-root or
+$CASA_ROOT): any subfolder (one or two levels down) whose name holds that version (e.g.
+casa-pipeline-release-5.4.0-70.el7, casa-6.6.1-17-pipeline-2024.1.0.8) and has bin/casa.
+Use --casa VERSION=/path/to/bin/casa to set one version explicitly, or --casa-exe
+/path/to/bin/casa to use one executable for all selected members (a warning is printed where
+it does not match the delivery's version). Pipeline-calibrated data (manifest or *piperestorescript.py present)
 are restored with --pipeline, manually calibrated data without it.
 
 A member counts as restored when all calibrated/*.ms paths that the ms_file_keys expect for it
@@ -33,11 +35,13 @@ The output of each run goes to <member>/script/restore_scriptForPI.log.
 
 Examples:
   # what would run, with which CASA
-  python restore_calibrated.py 2018.1.01171.S --dest /path/to/calibration \\
-      --casa-root /path/to/casa_installs --dry-run
+  python restore_calibrated.py 2018.1.01171.S --dest /path/to/calibration --dry-run
   # restore all ALMOND 7m data, two members at a time
   python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \\
-      --array 7m --dest /path/to/calibration --casa-root /path/to/casa_installs --jobs 2
+      --array 7m --dest /path/to/calibration --jobs 2
+  # one member with a CASA of your choice
+  python restore_calibrated.py 2018.1.01171.S --target NGC_1097 --dest /path/to/calibration \\
+      --casa-exe /nfs/home/lneumann/software/casa/casa-pipeline-release-5.4.0-70.el7/bin/casa
 """
 
 import argparse
@@ -55,6 +59,7 @@ from download_alma_data import (DEFAULT_BOOKKEEPING, DEFAULT_KEYS, MEMBER_RE, di
                                 select_members, uid_from_dir)
 
 LOG_NAME = "restore_scriptForPI.log"
+DEFAULT_CASA_ROOT = "/nfs/home/lneumann/software/casa"   # CASA installations on scicomp
 VERSION_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:[-.](\d+))?")
 
 
@@ -87,7 +92,7 @@ def find_casas(roots, explicit):
             sys.exit("--casa expects VERSION=/path/to/bin/casa, got %r" % spec)
         found.append((version_tuple(ver), exe, "--casa " + ver))
     for root in roots:
-        for d in sorted(glob.glob(os.path.join(root, "*"))):
+        for d in sorted(glob.glob(os.path.join(root, "*")) + glob.glob(os.path.join(root, "*", "*"))):
             exe = os.path.join(d, "bin", "casa")
             vt = version_tuple(os.path.basename(d))
             if vt and os.access(exe, os.X_OK):
@@ -175,10 +180,17 @@ def plan_member(r, args, casas, expected):
         item["action"] = "problem"
         item["why"] = "CASA version unknown (no manifest, bookkeeping or script check): use --casa"
         return item
-    casa = pick_casa(casas, version, pipeline)
+    if args.casa_exe:
+        casa = (version_tuple(args.casa_exe), args.casa_exe, "--casa-exe")
+        if casa[0] and casa[0][:len(version_tuple(version))] != version_tuple(version):
+            item["warn"] = (item.get("warn", "") + "; " if item.get("warn") else "") + \
+                "delivery needs CASA %s, but --casa-exe is %s" % (version, args.casa_exe)
+    else:
+        casa = pick_casa(casas, version, pipeline)
     if not casa:
         item["action"] = "problem"
-        item["why"] = "no CASA %s found under --casa-root (add --casa %s=/path/to/bin/casa)" % (version, version)
+        item["why"] = "no CASA %s found in %s (give it with --casa-exe /path/bin/casa or --casa %s=/path/bin/casa)" % (
+            version, ", ".join(args.casa_root) or "--casa-root", version)
         return item
     cmd = (["xvfb-run", "-a"] if args.xvfb else []) + [casa[1]] + (["--pipeline"] if pipeline else []) \
         + shlex.split(args.casa_args) + ["-c", os.path.basename(scripts[0])]
@@ -222,8 +234,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("projects", nargs="+", help="project ID(s), e.g. 2018.1.01171.S, or 'all'")
     p.add_argument("--dest", required=True, help="ms_root: folder that holds the <project>/ trees")
-    p.add_argument("--casa-root", nargs="+", default=[d for d in os.environ.get("CASA_ROOT", "").split(":") if d],
-                   help="folder(s) holding the CASA installations (default: $CASA_ROOT, ':'-separated)")
+    p.add_argument("--casa-root", nargs="+",
+                   default=[d for d in os.environ.get("CASA_ROOT", DEFAULT_CASA_ROOT).split(":") if d],
+                   help="folder(s) holding the CASA installations (default: $CASA_ROOT if set, else %s)"
+                   % DEFAULT_CASA_ROOT)
+    p.add_argument("--casa-exe", metavar="PATH", help="use this CASA executable for all selected members, "
+                   "whatever their version (e.g. /path/casa-6.6.1-17-pipeline-2024.1.0.8/bin/casa)")
     p.add_argument("--casa", nargs="+", metavar="VERSION=PATH", help="explicit CASA per version, e.g. "
                    "5.4.0-70=/opt/casa-pipeline-release-5.4.0-70.el7/bin/casa")
     p.add_argument("--target", nargs="+", help="only these targets (bookkeeping names, e.g. NGC_1097)")
@@ -240,6 +256,8 @@ def main():
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
     args = p.parse_args()
+    if args.casa_exe and not os.access(args.casa_exe, os.X_OK):
+        sys.exit("--casa-exe %s is not an executable file" % args.casa_exe)
     args.array = [a for a in args.array if a.lower() != "tp"]
     if not args.array:
         sys.exit("TP data need no restore.")

@@ -55,10 +55,13 @@ key); TP members are skipped, members that are not downloaded yet are listed.
   bookkeeping `CASA version` column (QA2 report). For manually calibrated data it is read
   from the version check in the delivered scripts. A warning is printed when manifest and
   bookkeeping disagree.
-- **Finding CASA:** the script looks in the folders given with `--casa-root` (or `$CASA_ROOT`)
-  for a subfolder whose name contains the version and has `bin/casa`, for example
-  `casa-pipeline-release-5.4.0-70.el7`. Pipeline builds are preferred for pipeline data.
-  `--casa 5.4.0-70=/path/bin/casa` sets one by hand.
+- **Finding CASA:** by default the script looks in `/nfs/home/lneumann/software/casa` (change
+  with `--casa-root` or `$CASA_ROOT`) for a subfolder, one or two levels down, whose name
+  contains the version and has `bin/casa`, for example `casa-pipeline-release-5.4.0-70.el7`.
+  Pipeline builds are preferred for pipeline data.
+  - `--casa-exe /path/bin/casa` uses that executable for all selected members, with a warning
+    where it does not match the delivery's version.
+  - `--casa 5.4.0-70=/path/bin/casa` sets the executable for one version only.
 - **How it runs:** pipeline-calibrated data run as `casa --pipeline --nogui --nologger -c <scriptForPI>`,
   manually calibrated data without `--pipeline`. Change the options with `--casa-args`, and use
   `--xvfb` on a server without a display.
@@ -71,12 +74,12 @@ key); TP members are skipped, members that are not downloaded yet are listed.
 ```bash
 # what would run, with which CASA
 python restore_calibrated.py 2018.1.01171.S --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration \
-    --casa-root /path/to/casa_installs --dry-run
+    --dry-run
 
 # all ALMOND interferometer data, two members at a time, in the background
 nohup python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \
     --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration \
-    --casa-root /path/to/casa_installs --jobs 2 > restore.log 2>&1 &
+    --jobs 2 > restore.log 2>&1 &
 ```
 
 Other options: `--target`, `--array 7m`, `--member`, `--include-*` as in the download script.
