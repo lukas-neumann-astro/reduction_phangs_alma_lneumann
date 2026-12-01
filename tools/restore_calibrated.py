@@ -1,0 +1,285 @@
+#!/usr/bin/env python
+"""Restore the calibrated measurement sets of downloaded ALMA data with the delivered scriptForPI.
+
+For every selected 12m / 7m member under <dest>/<project>/science_goal.*/group.*/member.*/
+this runs, in the member's script/ folder,
+
+    <casa of the delivery> [--pipeline] --nogui --nologger -c member.uid___..._scriptForPI.py
+
+which writes the member's calibrated/ folder from raw/. TP data are skipped (the PHANGS TP
+pipeline works from raw/ and calibration/ directly).
+
+Members are selected like in download_alma_data.py: listed in the bookkeeping file, QA2 Pass,
+and an active row in at least one */imaging_scripts/keys/ms_file_key.txt (override with the
+--include-* options). Members that are not downloaded yet are listed and skipped.
+
+CASA version per member, first match wins:
+  1. <casaversion name=...> in the delivery's *pipeline_manifest.xml
+  2. 'CASA version' column of the bookkeeping file (from the QA2 report)
+  3. manual calibration: the version check in the delivered script/*.py
+     (re.search('^4.2.2', casadef.casa_version))
+The matching CASA is looked up in the folders given with --casa-root (or $CASA_ROOT): any
+subfolder whose name holds that version (e.g. casa-pipeline-release-5.4.0-70.el7,
+casa-6.6.1-17-pipeline-2024.1.0.8) and has bin/casa. Use --casa VERSION=/path/to/bin/casa
+to set one explicitly. Pipeline-calibrated data (manifest or *piperestorescript.py present)
+are restored with --pipeline, manually calibrated data without it.
+
+A member counts as restored when all calibrated/*.ms paths that the ms_file_keys expect for it
+exist; such members are skipped. scriptForPI refuses to run when calibrated/ already exists,
+so a half-finished restore is reported; --redo renames that calibrated/ folder to
+calibrated.old.<time> and runs again (nothing is deleted).
+
+The output of each run goes to <member>/script/restore_scriptForPI.log.
+
+Examples:
+  # what would run, with which CASA
+  python restore_calibrated.py 2018.1.01171.S --dest /path/to/calibration \\
+      --casa-root /path/to/casa_installs --dry-run
+  # restore all ALMOND 7m data, two members at a time
+  python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \\
+      --array 7m --dest /path/to/calibration --casa-root /path/to/casa_installs --jobs 2
+"""
+
+import argparse
+import datetime
+import glob
+import os
+import re
+import shlex
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from download_alma_data import (DEFAULT_BOOKKEEPING, DEFAULT_KEYS, MEMBER_RE, dir_from_uid,  # noqa: E402
+                                select_members, uid_from_dir)
+
+LOG_NAME = "restore_scriptForPI.log"
+VERSION_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:[-.](\d+))?")
+
+
+def version_tuple(text):
+    """'5.4.0-70', '6.6.1.17', 'casa-6.6.1-17-pipeline-2024.1.0.8' -> (5, 4, 0, 70) etc."""
+    m = VERSION_RE.search(text or "")
+    return tuple(int(g) for g in m.groups() if g is not None) if m else None
+
+
+def expected_paths(pattern):
+    """member uid -> set of ms paths (relative to ms_root) in active ms_file_key rows."""
+    paths = {}
+    for fn in sorted(glob.glob(pattern)):
+        for line in open(fn):
+            fields = line.split()
+            if len(fields) < 6 or fields[0].startswith("#") or not re.match(r"^(ngc|ic)\d", fields[0]):
+                continue
+            m = MEMBER_RE.search(fields[5])
+            if m and "/calibrated/" in fields[5]:
+                paths.setdefault(uid_from_dir(m.group(1)), set()).add(fields[5])
+    return paths
+
+
+def find_casas(roots, explicit):
+    """List of (version tuple, path to bin/casa, folder name)."""
+    found = []
+    for spec in explicit or []:
+        ver, _, exe = spec.partition("=")
+        if not exe or not version_tuple(ver):
+            sys.exit("--casa expects VERSION=/path/to/bin/casa, got %r" % spec)
+        found.append((version_tuple(ver), exe, "--casa " + ver))
+    for root in roots:
+        for d in sorted(glob.glob(os.path.join(root, "*"))):
+            exe = os.path.join(d, "bin", "casa")
+            vt = version_tuple(os.path.basename(d))
+            if vt and os.access(exe, os.X_OK):
+                found.append((vt, exe, os.path.basename(d)))
+    return found
+
+
+def pick_casa(casas, version, pipeline):
+    """CASA for the version; a version without build number (manual, e.g. 4.2.2) matches any build."""
+    vt = version_tuple(version)
+    hits = [c for c in casas if vt and c[0][:len(vt)] == vt]
+    if not hits:
+        return None
+    explicit = [c for c in hits if c[2].startswith("--casa")]
+    if explicit:
+        return explicit[0]
+    # pipeline data: prefer a pipeline build; manual data: prefer a plain release
+    hits.sort(key=lambda c: (("pipeline" in c[2].lower()) != pipeline, c[2]))
+    return hits[0]
+
+
+def manifest_version(member_dir):
+    for fn in glob.glob(os.path.join(member_dir, "*", "*pipeline_manifest.xml")):
+        m = re.search(r'<casaversion\s+name="([^"]+)"', open(fn, errors="replace").read())
+        if m:
+            return m.group(1), os.path.relpath(fn, member_dir)
+    return None, None
+
+
+def script_version(script_dir):
+    """Version required by manually calibrated deliveries (checked inside their scripts)."""
+    for fn in sorted(glob.glob(os.path.join(script_dir, "*.py"))):
+        m = re.search(r"""re\.search\(\s*['"]\^?([\d.]+)['"]\s*,\s*casadef\.casa_version""",
+                      open(fn, errors="replace").read())
+        if m:
+            return m.group(1).rstrip("."), os.path.basename(fn)
+    return None, None
+
+
+def plan_member(r, args, casas, expected):
+    """Return a dict describing what to do for one bookkeeping row."""
+    uid = r["Member OUS UID"]
+    item = {"row": r, "uid": uid, "action": "skip", "why": "", "cmd": None}
+    dirs = glob.glob(os.path.join(args.dest, r["Project ID"], "science_goal.*", "group.*",
+                                  "member." + dir_from_uid(uid)))
+    if not dirs:
+        item["why"] = "not downloaded (no member folder)"
+        return item
+    mdir = item["member_dir"] = dirs[0]
+    script_dir = os.path.join(mdir, "script")
+    cal_dir = os.path.join(mdir, "calibrated")
+    want = sorted(expected.get(uid, ()))
+    item["expected"] = want
+    have = [p for p in want if os.path.isdir(os.path.join(args.dest, p))]
+    if want and len(have) == len(want):
+        item["why"] = "already restored (%d MS)" % len(want)
+        return item
+    if os.path.exists(cal_dir) and not args.redo:
+        item["action"] = "problem"
+        item["why"] = "calibrated/ exists but only %d of %d expected MS: check %s, or rerun with --redo" % (
+            len(have), len(want), os.path.join(script_dir, LOG_NAME))
+        return item
+    if not os.path.isdir(os.path.join(mdir, "raw")) or not glob.glob(os.path.join(mdir, "raw", "*")):
+        item["action"] = "problem"
+        item["why"] = "raw/ missing or empty"
+        return item
+    scripts = [s for s in glob.glob(os.path.join(script_dir, "*")) if s.lower().endswith("scriptforpi.py")]
+    if len(scripts) != 1:
+        item["action"] = "problem"
+        item["why"] = "%d *scriptForPI.py in script/" % len(scripts)
+        return item
+
+    pipeline = bool(glob.glob(os.path.join(mdir, "*", "*pipeline_manifest.xml"))
+                    or glob.glob(os.path.join(script_dir, "*piperestorescript.py"))
+                    or re.search(r"pipeline|\bPL\b|hifa", r.get("Reduction mode", ""), re.I))
+    version, source = manifest_version(mdir)
+    book = r.get("CASA version", "")
+    if version and book and version_tuple(book) != version_tuple(version):
+        item["warn"] = "bookkeeping says CASA %s, %s says %s (using the latter)" % (book, source, version)
+    if not version and book:
+        version, source = book, "bookkeeping"
+    if not version:
+        version, source = script_version(script_dir)
+    if not version:
+        item["action"] = "problem"
+        item["why"] = "CASA version unknown (no manifest, bookkeeping or script check): use --casa"
+        return item
+    casa = pick_casa(casas, version, pipeline)
+    if not casa:
+        item["action"] = "problem"
+        item["why"] = "no CASA %s found under --casa-root (add --casa %s=/path/to/bin/casa)" % (version, version)
+        return item
+    cmd = (["xvfb-run", "-a"] if args.xvfb else []) + [casa[1]] + (["--pipeline"] if pipeline else []) \
+        + shlex.split(args.casa_args) + ["-c", os.path.basename(scripts[0])]
+    item.update(action="run", cmd=cmd, script_dir=script_dir, cal_dir=cal_dir,
+                why="CASA %s (%s) -> %s%s" % (version, source, casa[2], ", pipeline" if pipeline else ", manual"))
+    return item
+
+
+def run_member(item, args):
+    r = item["row"]
+    label = "%s %s %s %s" % (r["Project ID"], r["Target"], r["Array"], item["uid"])
+    if os.path.exists(item["cal_dir"]):   # only with --redo
+        old = item["cal_dir"] + ".old." + datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        os.rename(item["cal_dir"], old)
+        print("  %s: moved calibrated/ to %s" % (label, os.path.basename(old)), flush=True)
+    log = os.path.join(item["script_dir"], LOG_NAME)
+    print("  start %s" % label, flush=True)
+    start = datetime.datetime.now()
+    with open(log, "w") as fh:
+        fh.write("# %s\n# cwd: %s\n# %s\n\n" % (start.isoformat(timespec="seconds"), item["script_dir"],
+                                               " ".join(shlex.quote(c) for c in item["cmd"])))
+        fh.flush()
+        code = subprocess.call(item["cmd"], cwd=item["script_dir"], stdout=fh, stderr=subprocess.STDOUT,
+                               stdin=subprocess.DEVNULL)
+    took = str(datetime.datetime.now() - start).split(".")[0]
+    missing = [p for p in item["expected"] if not os.path.isdir(os.path.join(args.dest, p))]
+    if code != 0:
+        result = "FAILED (exit code %d)" % code
+    elif missing:
+        result = "FAILED (%d of %d expected MS missing, e.g. %s)" % (len(missing), len(item["expected"]),
+                                                                     os.path.basename(missing[0]))
+    elif not item["expected"] and not glob.glob(os.path.join(item["cal_dir"], "*.ms*")):
+        result = "FAILED (no MS in calibrated/)"
+    else:
+        result = "ok"
+    print("  %-4s %s after %s  (log: %s)" % ("done" if result == "ok" else "FAIL", label, took, log), flush=True)
+    return item, result
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("projects", nargs="+", help="project ID(s), e.g. 2018.1.01171.S, or 'all'")
+    p.add_argument("--dest", required=True, help="ms_root: folder that holds the <project>/ trees")
+    p.add_argument("--casa-root", nargs="+", default=[d for d in os.environ.get("CASA_ROOT", "").split(":") if d],
+                   help="folder(s) holding the CASA installations (default: $CASA_ROOT, ':'-separated)")
+    p.add_argument("--casa", nargs="+", metavar="VERSION=PATH", help="explicit CASA per version, e.g. "
+                   "5.4.0-70=/opt/casa-pipeline-release-5.4.0-70.el7/bin/casa")
+    p.add_argument("--target", nargs="+", help="only these targets (bookkeeping names, e.g. NGC_1097)")
+    p.add_argument("--array", nargs="+", default=["12m", "7m"], help="arrays (default: 12m 7m; TP is never restored)")
+    p.add_argument("--member", nargs="+", help="only these member OUS UIDs (uid://A001/...)")
+    p.add_argument("--include-commented", action="store_true", help="also members only commented out in the keys")
+    p.add_argument("--include-not-passed", action="store_true", help="also members whose QA2 is not 'Pass'")
+    p.add_argument("--include-unused", action="store_true", help="also members not in any ms_file_key")
+    p.add_argument("--jobs", type=int, default=1, help="members restored at the same time (default 1)")
+    p.add_argument("--redo", action="store_true", help="rename an existing incomplete calibrated/ and run again")
+    p.add_argument("--casa-args", default="--nogui --nologger", help="extra CASA options (default: '%(default)s')")
+    p.add_argument("--xvfb", action="store_true", help="run CASA under xvfb-run (servers without a display)")
+    p.add_argument("--dry-run", action="store_true", help="only show what would run")
+    p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
+    p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
+    args = p.parse_args()
+    args.array = [a for a in args.array if a.lower() != "tp"]
+    if not args.array:
+        sys.exit("TP data need no restore.")
+
+    chosen, skipped = select_members(args)
+    casas = find_casas(args.casa_root, args.casa)
+    expected = expected_paths(args.keys)
+    plan = [plan_member(r, args, casas, expected) for r, _ in chosen]
+
+    print("CASA installations found: %s" % (", ".join(sorted({c[2] for c in casas})) or "none"))
+    for r, why in skipped:
+        print("  skip  %-15s %-9s %-4s %-24s %s" % (r["Project ID"], r["Target"], r["Array"], r["Member OUS UID"], why))
+    for it in plan:
+        r = it["row"]
+        tag = {"run": "run ", "skip": "skip", "problem": "!   "}[it["action"]]
+        print("  %s  %-15s %-9s %-4s %-24s %s" % (tag, r["Project ID"], r["Target"], r["Array"], it["uid"], it["why"]))
+        if it.get("warn"):
+            print("        ! %s" % it["warn"])
+        if it["action"] == "run" and args.dry_run:
+            print("        cd %s && %s" % (it["script_dir"], " ".join(shlex.quote(c) for c in it["cmd"])))
+    todo = [it for it in plan if it["action"] == "run"]
+    problems = [it for it in plan if it["action"] == "problem"]
+    print("To run: %d member(s); problems: %d." % (len(todo), len(problems)))
+    if args.dry_run or not todo:
+        sys.exit(1 if problems else 0)
+
+    print("\nRestoring (%d at a time):" % args.jobs, flush=True)
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        results = list(pool.map(lambda it: run_member(it, args), todo))
+
+    failed = [(it, res) for it, res in results if res != "ok"]
+    print("\nSummary: %d restored, %d failed, %d with problems before running." % (
+        len(results) - len(failed), len(failed), len(problems)))
+    for it, res in failed:
+        r = it["row"]
+        print("  %s %s %s: %s" % (r["Project ID"], r["Target"], r["Array"], res))
+    if not failed:
+        print("Next: run check_inputs.py of the project(s) that use these data.")
+    sys.exit(1 if failed or problems else 0)
+
+
+if __name__ == "__main__":
+    main()
