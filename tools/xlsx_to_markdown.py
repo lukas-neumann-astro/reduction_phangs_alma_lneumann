@@ -119,7 +119,8 @@ def split_args(s):
 def fmt(cell, value):
     if value is None or value == "":
         return "–" if fill_rgb(cell) == GREY_FILL else ""
-    if isinstance(value, float) and "%" in (cell.number_format or ""):
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and "%" in (cell.number_format or ""):
+        # Excel saves 0% as the integer 0; format it like the computed float
         return f"{value * 100:.1f}%"
     if isinstance(value, float) and abs(value - round(value)) < 1e-9:
         value = int(round(value))   # also hides float noise such as 5.0000000000000036

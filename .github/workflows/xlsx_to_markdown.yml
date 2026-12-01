@@ -1,26 +1,23 @@
-# Regenerate the Markdown quick views (densegas_imaging_*.md) of the spreadsheets.
-# Runs when a workbook or the converter changes on main, or by hand (Actions tab -> Run workflow).
-# If a .md changed, the bot commits it back to main; `git pull` before your next push.
+# Check that the Markdown quick views (densegas_imaging_*.md) match the spreadsheets.
+# The views are regenerated locally by the pre-commit hook (.githooks/pre-commit); this
+# workflow only checks and never pushes, so local main never falls behind because of it.
 name: Spreadsheet quick views
 
 on:
   push:
-    branches: [main]
     paths:
       - '*.xlsx'
+      - '*.md'
       - 'tools/xlsx_to_markdown.py'
       - '.github/workflows/xlsx_to_markdown.yml'
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: xlsx-to-markdown
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  regenerate:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,17 +29,12 @@ jobs:
       - name: Install openpyxl
         run: pip install openpyxl
 
-      - name: Convert workbooks
+      - name: Regenerate quick views
         run: python tools/xlsx_to_markdown.py densegas_imaging_*.xlsx
 
-      - name: Commit changed quick views
+      - name: Check they are up to date
         run: |
-          git add densegas_imaging_*.md
-          if git diff --cached --quiet; then
-            echo "Quick views already up to date."
-            exit 0
+          if ! git diff --exit-code -- 'densegas_imaging_*.md'; then
+            echo "::error::The quick views are out of date. Run 'python tools/xlsx_to_markdown.py densegas_imaging_*.xlsx' and commit the .md files (or enable the hook: git config core.hooksPath .githooks)."
+            exit 1
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Regenerate spreadsheet quick views"
-          git push

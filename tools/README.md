@@ -56,8 +56,16 @@ Progress statuses are shown as ✅ done · 🔄 running · ❌ failed · ⬜ tod
 results are taken from the file when Excel or Google Sheets saved them, otherwise computed by the
 script. The `.md` files are generated: edit the spreadsheets, not the `.md` files.
 
-The GitHub Action `.github/workflows/xlsx_to_markdown.yml` reruns the script whenever a
-workbook (or the script) changes on `main` and commits the updated `.md` files back as
-`github-actions[bot]`. Run `git pull` before your next push. It can also be started by hand from
-the repository's Actions tab ("Run workflow"). Running the script locally is still fine; the
-output depends only on the workbook, so the Action then finds nothing to commit.
+A pre-commit hook (`.githooks/pre-commit`) does this automatically: when a commit includes a
+workbook, it regenerates the `.md` files from the staged workbooks and adds them to the same
+commit. Enable it once per clone and make sure a Python with `openpyxl` is on the PATH (or point
+`XLSX_MD_PYTHON` at one):
+
+```bash
+git config core.hooksPath .githooks
+pip install openpyxl
+```
+
+The GitHub Action `.github/workflows/xlsx_to_markdown.yml` only checks that the `.md` files
+match the workbooks and fails (with the command to fix it) if not. It never pushes, so it does
+not make your local `main` fall behind.
