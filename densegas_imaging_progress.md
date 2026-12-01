@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-11-30 14:25) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-01 07:14) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -13,9 +13,9 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 | Project | Stage cells | done | running | failed | todo | Done (%) |
 |---|---|---|---|---|---|---|
 | almond | 850 | 5 | 0 | 0 | 845 | 0.6% |
-| bars_densegas | 346 | 0 | 0 | 0 | 346 | 0.0% |
-| ngc2903_densegas | 78 | 0 | 0 | 0 | 78 | 0.0% |
-| ngc4254_densegas | 34 | 1 | 0 | 0 | 33 | 2.9% |
+| bars_densegas | 346 | 0 | 0 | 0 | 346 | 0 |
+| ngc2903_densegas | 78 | 0 | 0 | 0 | 78 | 0 |
+| ngc4254_densegas | 34 | 2 | 1 | 0 | 31 | 5.9% |
 | ngc4321_densegas | 78 | 3 | 0 | 0 | 75 | 3.8% |
 
 **How to use**
@@ -183,7 +183,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | Target | Config | Kind | Data | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ngc4254 | TP | singledish | tp: 1 set | ⬜ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4254 | 12m | interferometer | 12m: 12 EBs | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4254 | 12m | interferometer | 12m: 12 EBs | ✅ | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | Dec 1: issue with postprocessing (SD needed) |
 | ngc4254 | 12m+tp | feather | 12m: 12 EBs + tp: 1 set | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 
 
