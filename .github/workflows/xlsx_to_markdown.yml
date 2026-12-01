@@ -1,0 +1,48 @@
+# Regenerate the Markdown quick views (densegas_imaging_*.md) of the spreadsheets.
+# Runs when a workbook or the converter changes on main, or by hand (Actions tab -> Run workflow).
+# If a .md changed, the bot commits it back to main; `git pull` before your next push.
+name: Spreadsheet quick views
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.xlsx'
+      - 'tools/xlsx_to_markdown.py'
+      - '.github/workflows/xlsx_to_markdown.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xlsx-to-markdown
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install openpyxl
+        run: pip install openpyxl
+
+      - name: Convert workbooks
+        run: python tools/xlsx_to_markdown.py densegas_imaging_*.xlsx
+
+      - name: Commit changed quick views
+        run: |
+          git add densegas_imaging_*.md
+          if git diff --cached --quiet; then
+            echo "Quick views already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate spreadsheet quick views"
+          git push
