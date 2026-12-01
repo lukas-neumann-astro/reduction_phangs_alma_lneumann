@@ -37,11 +37,49 @@ Other options: `--member uid://A001/...` for single members, `--mirror eso|nrao|
 `--tar-dir` (default `<dest>/_tars`), `--delete-tars`, `--no-extract`.
 
 After downloading, the script lists the next step per member: 12m and 7m data need
-`scriptForPI.py` with the CASA version from the bookkeeping file; TP data need no restore
+`scriptForPI.py` with the CASA version from the bookkeeping file (`restore_calibrated.py`
+below does this for all members); TP data need no restore
 (the PHANGS TP pipeline works from `raw/` and `calibration/`). Then run the project's
 `check_inputs.py`.
 
 Sizes are large: the 2024.1.01512.S 12m data alone are about 0.9 TB.
+
+## `restore_calibrated.py`
+
+Restores the calibrated measurement sets of downloaded 12m / 7m data by running each member's
+delivered `*scriptForPI.py` (in its `script/` folder) with the CASA version of that delivery.
+Members are selected like in `download_alma_data.py` (bookkeeping file, QA2 Pass, active in a
+key); TP members are skipped, members that are not downloaded yet are listed.
+
+- **CASA version:** taken from the delivery's `*pipeline_manifest.xml`, otherwise from the
+  bookkeeping `CASA version` column (QA2 report). For manually calibrated data it is read
+  from the version check in the delivered scripts. A warning is printed when manifest and
+  bookkeeping disagree.
+- **Finding CASA:** the script looks in the folders given with `--casa-root` (or `$CASA_ROOT`)
+  for a subfolder whose name contains the version and has `bin/casa`, for example
+  `casa-pipeline-release-5.4.0-70.el7`. Pipeline builds are preferred for pipeline data.
+  `--casa 5.4.0-70=/path/bin/casa` sets one by hand.
+- **How it runs:** pipeline-calibrated data run as `casa --pipeline --nogui --nologger -c <scriptForPI>`,
+  manually calibrated data without `--pipeline`. Change the options with `--casa-args`, and use
+  `--xvfb` on a server without a display.
+- **Output:** each run writes `<member>/script/restore_scriptForPI.log`. The result is checked
+  against the `calibrated/*.ms` paths the keys expect.
+- **Reruns:** members whose MSs all exist are skipped, so the script can simply be rerun. If
+  `calibrated/` exists but is incomplete, scriptForPI refuses to run. `--redo` renames that
+  folder to `calibrated.old.<time>` and runs again; nothing is deleted.
+
+```bash
+# what would run, with which CASA
+python restore_calibrated.py 2018.1.01171.S --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration \
+    --casa-root /path/to/casa_installs --dry-run
+
+# all ALMOND interferometer data, two members at a time, in the background
+nohup python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \
+    --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration \
+    --casa-root /path/to/casa_installs --jobs 2 > restore.log 2>&1 &
+```
+
+Other options: `--target`, `--array 7m`, `--member`, `--include-*` as in the download script.
 
 ## `xlsx_to_markdown.py`
 

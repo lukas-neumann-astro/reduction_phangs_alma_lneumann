@@ -271,7 +271,7 @@ def main():
             what = "no restore needed (PHANGS TP pipeline uses raw/ + calibration/)"
         else:
             casa = r["CASA version"] or "see QA2 report / scriptForPI"
-            what = "restore: cd <member>/script; casa (%s) --pipeline -c *scriptForPI.py" % casa
+            what = "restore with restore_calibrated.py (CASA %s)" % casa
         print("  %-15s %-9s %-4s %s" % (r["Project ID"], r["Target"], r["Array"], what))
     print("Then run check_inputs.py of the project(s) that use these data.")
     if failed:

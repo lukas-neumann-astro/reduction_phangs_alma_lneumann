@@ -1,6 +1,6 @@
 # densegas_imaging_bookkeeping
 
-Quick view generated from `densegas_imaging_bookkeeping.xlsx` (saved 2026-12-01 08:29) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_bookkeeping.xlsx` (saved 2026-12-01 10:37) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Tabs: [Summary](#summary) · [All data](#all-data) · [almond](#almond) · [bars_densegas](#bars_densegas) · [ngc2903_densegas](#ngc2903_densegas) · [ngc4254_densegas](#ngc4254_densegas) · [ngc4321_densegas](#ngc4321_densegas)
 
@@ -120,7 +120,7 @@ Counts and lookups are formulas and update automatically when the file is opened
 | 2021.1.00740.S | Barnes, Ashley | NGC2903 | TP | uid://A001/X1590/X1cee | uid://A001/X1590/X1ce7 | uid://A001/X1590/X1ce6 | 6.2.1.7 | NGC2903_a_03_TP | B3 | Pass | Public | 2021.2.0.128 |  | 31 EBs | pipeline_manifest.xml | QA2 report is PDF only; HCN/HCO+ in spw19 (not spw17). Dedicated high-resolution dense-gas programme for NGC 2903 (not ALMOND); its TP is combined with the ALMOND 2017.1.00230.S TP in the ALMOND and ngc2903 keys |
 | 2024.1.01512.S | Neumann, Lukas | M99 | 12m | uid://A001/X37c7/Xb3 | uid://A001/X37c7/Xb2 | uid://A001/X37c7/Xb1 | 6.6.1.17 | M99_a_03_TM1 | B3 | Pass | Public | 2024.1.0.8 |  |  | pipeline_manifest.xml | QA2 report is PDF only |
 | 2024.1.01512.S | Neumann, Lukas | M99 | 12m | uid://A001/X37c7/Xb5 | uid://A001/X37c7/Xb2 | uid://A001/X37c7/Xb1 |  | M99_a_03_TM2 | B3 | Not passed (archive flag) | Proprietary |  |  |  | — | No products delivered yet |
-| 2024.1.01512.S | Neumann, Lukas | M99 | 7m | uid://A001/X37c7/Xb7 | uid://A001/X37c7/Xb2 | uid://A001/X37c7/Xb1 |  | M99_a_03_7M | B3 | Pass | Proprietary |  |  | 35 EBs | — (manifest needs login) | QA2 Pass (checked 2026-12-01); proprietary until 2026-12-02; CASA version to read from pipeline_manifest.xml after download |
+| 2024.1.01512.S | Neumann, Lukas | M99 | 7m | uid://A001/X37c7/Xb7 | uid://A001/X37c7/Xb2 | uid://A001/X37c7/Xb1 | 6.7.4.8  | M99_a_03_7M | B3 | Pass | Proprietary | 2026.2.0.27  |  | 35 EBs | — (manifest needs login) | QA2 Pass (checked 2026-12-01); proprietary until 2026-12-02; CASA version to read from pipeline_manifest.xml after download |
 | 2024.1.01512.S | Neumann, Lukas | M99 | TP | uid://A001/X37c7/Xb9 | uid://A001/X37c7/Xb2 | uid://A001/X37c7/Xb1 | 6.6.1.17 | M99_a_03_TP | B3 | Pass | Public | 2024.1.0.8 |  |  | pipeline_manifest.xml | QA2 report is PDF only |
 | 2025.1.01648.S | Neumann, Lukas | NGC_1365 | 12m | uid://A001/X3833/X20e | uid://A001/X3833/X20b | uid://A001/X3833/X20a |  | NGC_1365_a_03_TM2 | B3 | Pass | Proprietary |  |  |  | — | Proprietary until 2027-03-25; archive login needed |
 | 2025.1.01648.S | Neumann, Lukas | NGC_1365 | 7m | uid://A001/X3833/X210 | uid://A001/X3833/X20b | uid://A001/X3833/X20a |  | NGC_1365_a_03_7M | B3 | Pass | Proprietary |  |  |  | — | Proprietary until 2026-12-25; archive login needed |
@@ -260,7 +260,7 @@ Counts and lookups are formulas and update automatically when the file is opened
 | Target | Array | Project ID | Member OUS UID | PI | SB name | QA2 status | Data rights | CASA version | Rows in ms key | In default run |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ngc4254 | TP | 2024.1.01512.S | uid://A001/X37c7/Xb9 | Neumann, Lukas | M99_a_03_TP | Pass | Public | 6.6.1.17 | 1 | yes |
-| ngc4254 | 7m | 2024.1.01512.S | uid://A001/X37c7/Xb7 | Neumann, Lukas | M99_a_03_7M | Pass | Proprietary |  | 35 | yes |
+| ngc4254 | 7m | 2024.1.01512.S | uid://A001/X37c7/Xb7 | Neumann, Lukas | M99_a_03_7M | Pass | Proprietary | 6.7.4.8  | 35 | yes |
 | ngc4254 | 12m | 2013.1.00634.S | uid://A001/X144/X96 | Leroy, Adam | NGC_4254_a_03_TE | Pass | Public |  | 1 | no (commented out) |
 | ngc4254 | 12m | 2013.1.00634.S | uid://A001/X144/Xa6 | Leroy, Adam | NGC_4254_b_03_TE | Pass | Public |  | 1 | no (commented out) |
 | ngc4254 | 12m | 2024.1.01512.S | uid://A001/X37c7/Xb3 | Neumann, Lukas | M99_a_03_TM1 | Pass | Public | 6.6.1.17 | 12 | yes |
