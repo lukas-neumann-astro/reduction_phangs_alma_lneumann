@@ -194,7 +194,7 @@ def plan_member(r, args, casas, expected):
         return item
     cmd = (["xvfb-run", "-a"] if args.xvfb else []) + [casa[1]] + (["--pipeline"] if pipeline else []) \
         + shlex.split(args.casa_args) + ["-c", os.path.basename(scripts[0])]
-    item.update(action="run", cmd=cmd, script_dir=script_dir, cal_dir=cal_dir,
+    item.update(action="run", cmd=cmd, casa_exe=casa[1], script_dir=script_dir, cal_dir=cal_dir,
                 why="CASA %s (%s) -> %s%s" % (version, source, casa[2], ", pipeline" if pipeline else ", manual"))
     return item
 
@@ -204,23 +204,46 @@ PY_ENV_VARS = ("VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTH
                "CASAPATH", "LD_LIBRARY_PATH", "MPLBACKEND", "MPLCONFIGDIR")
 
 
-def casa_env():
+def casa_env(casa_exe, casa_roots):
     """Environment for CASA without the Python environment this script runs in.
 
-    CASA brings its own Python (2.7 for CASA 5); a virtualenv / conda env or PYTHONPATH inherited
-    from the calling shell can make it fail at start-up. Their bin/ folders are also removed from PATH.
+    CASA brings its own Python (2.7 for CASA 5); a virtualenv / conda env / pyenv or PYTHONPATH
+    inherited from the calling shell can make it fail at start-up. Their bin/ folders, and those of
+    other CASA installations, are removed from PATH. Python output is unbuffered, so that messages
+    reach the log even when CASA ends abruptly.
     """
     env = dict(os.environ)
-    prefixes = [os.path.realpath(env[v]) for v in ("VIRTUAL_ENV", "CONDA_PREFIX") if env.get(v)]
+    prefixes = [os.path.realpath(env[v]) for v in ("VIRTUAL_ENV", "CONDA_PREFIX", "PYENV_ROOT") if env.get(v)]
     if sys.prefix != sys.base_prefix:      # also when the venv's python is called without activating it
         prefixes.append(os.path.realpath(sys.prefix))
-    removed = [v for v in PY_ENV_VARS if v in env]
+    prefixes += [os.path.realpath(r) for r in casa_roots]     # other CASA versions
+    own = os.path.realpath(os.path.dirname(os.path.dirname(casa_exe)))
+    removed = [v for v in PY_ENV_VARS + ("PYENV_VERSION",) if v in env]
     for v in removed:
         del env[v]
-    path = [d for d in env.get("PATH", "").split(os.pathsep)
-            if d and not any(os.path.realpath(d).startswith(pre + os.sep) for pre in prefixes)]
-    env["PATH"] = os.pathsep.join(path)
-    return env, removed
+    keep, dropped = [], []
+    for d in env.get("PATH", "").split(os.pathsep):
+        if not d:
+            continue
+        rd = os.path.realpath(d)
+        foreign = any(rd.startswith(pre + os.sep) for pre in prefixes) and not rd.startswith(own + os.sep)
+        if foreign or "/.pyenv/" in rd + "/":
+            dropped.append(d)
+        else:
+            keep.append(d)
+    env["PATH"] = os.pathsep.join(keep)
+    env["PYTHONUNBUFFERED"] = "1"
+    return env, removed + (["PATH: " + ", ".join(dropped)] if dropped else [])
+
+
+def casa_log_tail(script_dir, since, n=40):
+    """Newest casa-*.log written in script_dir since the run started, and its last n lines."""
+    logs = [f for f in glob.glob(os.path.join(script_dir, "casa-*.log")) if os.path.getmtime(f) >= since]
+    if not logs:
+        return None, []
+    newest = max(logs, key=os.path.getmtime)
+    with open(newest, errors="replace") as fh:
+        return newest, fh.readlines()[-n:]
 
 
 def run_member(item, args):
@@ -233,14 +256,22 @@ def run_member(item, args):
     log = os.path.join(item["script_dir"], LOG_NAME)
     print("  start %s" % label, flush=True)
     start = datetime.datetime.now()
-    env, removed = casa_env()
+    env, removed = casa_env(item["casa_exe"], args.casa_root)
+    since = start.timestamp() - 1
     with open(log, "w") as fh:
-        fh.write("# %s\n# cwd: %s\n# %s\n# environment: removed %s; PATH=%s\n\n" % (
+        fh.write("# %s\n# cwd: %s\n# %s\n# environment: removed %s\n# PATH=%s\n\n" % (
             start.isoformat(timespec="seconds"), item["script_dir"], " ".join(shlex.quote(c) for c in item["cmd"]),
-            ", ".join(removed) or "nothing", env["PATH"]))
+            "; ".join(removed) or "nothing", env["PATH"]))
         fh.flush()
         code = subprocess.call(item["cmd"], cwd=item["script_dir"], stdout=fh, stderr=subprocess.STDOUT,
                                stdin=subprocess.DEVNULL, env=env)
+        fh.write("\n# CASA exit code: %d\n" % code)
+        if code != 0:
+            casa_log, tail = casa_log_tail(item["script_dir"], since)
+            if casa_log:
+                fh.write("# last %d lines of %s:\n%s" % (len(tail), os.path.basename(casa_log), "".join(tail)))
+            else:
+                fh.write("# CASA wrote no casa-*.log in %s\n" % item["script_dir"])
     took = str(datetime.datetime.now() - start).split(".")[0]
     missing = [p for p in item["expected"] if not os.path.isdir(os.path.join(args.dest, p))]
     if code != 0:
