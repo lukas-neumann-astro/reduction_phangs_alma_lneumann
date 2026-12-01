@@ -1,4 +1,4 @@
-# NGC 4254 (12m+TP; HCN, HCO+, CS; 2024.1.01512.S) version of run_pipeline_phangs-alma.py
+# NGC 4254 (12m+7m+TP; HCN, HCO+, CS; 2024.1.01512.S) version of run_pipeline_phangs-alma.py
 # for the current GitHub pipeline (Python 3.12, CASA >= 6.7.3). Replaces the
 # legacy run_casa_pipeline.py (old in-repo pipeline copy, CASA 6.7.2 on alcina).
 import os
@@ -55,12 +55,14 @@ line_products = [
     "halpha",
 ]
 interf_configs = [
-    "12m",
-    # "12m+7m",  # once the 7m data pass QA2 (uncomment in ms_file_key + configs)
+    "12m+7m",
+    # "12m",
+    # "7m",
 ]
 feather_configs = [
-    "12m+tp",
-    # "12m+7m+tp",
+    "12m+7m+tp",
+    # "12m+tp",
+    # "7m+tp",
 ]
 
 # Continuum product 'cont' (configs.txt): staged, imaged and post-processed, but not used by

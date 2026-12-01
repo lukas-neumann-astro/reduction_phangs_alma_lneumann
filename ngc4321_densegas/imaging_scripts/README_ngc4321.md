@@ -9,7 +9,7 @@ HCN, HCO+ and CS(2-1) covered in all arrays.
 
 ## Progress
 
-Reduction status is tracked in the `ngc4321_densegas` tab of `../../phangs_imaging_progress.xlsx`
+Reduction status is tracked in the `ngc4321_densegas` tab of `../../densegas_imaging_progress.xlsx`
 (open it in Google Sheets or Excel): one row per galaxy and array
 configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
 (Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
@@ -18,7 +18,7 @@ feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`
 `failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
 data for every array in the configuration.
 
-## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.xlsx`)
+## Data (archive status 2026-11-27, see `../../densegas_imaging_bookkeeping.xlsx`)
 
 PIs: 2017.1.00815.S Molly Gallagher; 2013.1.00634.S Adam Leroy; 2025.1.01648.S Lukas Neumann.
 

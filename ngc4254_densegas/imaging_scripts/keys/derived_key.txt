@@ -3,8 +3,8 @@
 ##########################################################################
 
 # Same format and defaults as the ALMOND derived_key.txt (see the comments
-# there or in the PHANGS-ALMA keys). Configurations here are 12m and 12m+tp;
-# add 12m+7m / 12m+7m+tp once the 7m data are used.
+# there or in the PHANGS-ALMA keys). Default run: 12m+7m and 12m+7m+tp; 12m, 12m+tp, 7m and
+# 7m+tp are defined for the optional runs (see run_pipeline_ngc4254.py).
 
 # Native 12m resolution at 3 mm is ~1.2" (~75 pc at 13.1 Mpc). 2.1 kpc matches
 # the ALMOND comparison scale. All resolutions are choices to tune.
@@ -26,3 +26,21 @@ all       all     broadmask_kw    {}
 12m+tp    all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
 12m+tp    all     mask_configs    []
 12m+tp    all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+12m+7m    all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
+12m+7m    all     mask_configs    ['12m+7m+tp']
+12m+7m    all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+12m+7m+tp all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
+12m+7m+tp all     mask_configs    []
+12m+7m+tp all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+7m        all     phys_res        {'2p1kpc':2100.0}
+7m        all     ang_res         {'23as':23.0}
+7m        all     mask_configs    ['7m+tp']
+7m        all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+7m+tp     all     phys_res        {'2p1kpc':2100.0}
+7m+tp     all     ang_res         {'23as':23.0}
+7m+tp     all     mask_configs    []
+7m+tp     all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']

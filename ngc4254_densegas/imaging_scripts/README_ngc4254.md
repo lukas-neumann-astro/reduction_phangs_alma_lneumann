@@ -1,4 +1,4 @@
-# NGC 4254 (M99) imaging run (12m + TP; HCN, HCO+, CS)
+# NGC 4254 (M99) imaging run (12m + 7m + TP; HCN, HCO+, CS)
 
 PHANGS imaging pipeline (github.com/akleroy/phangs_imaging_scripts) set up for NGC 4254,
 project **2024.1.01512.S** (SB names `M99_a_03_*`). The spectral setup is the same as for
@@ -8,7 +8,7 @@ ALMOND: Band 3, 4 spectral windows with 976.56 kHz channels (~3.3 km/s), HCN + H
 
 ## Progress
 
-Reduction status is tracked in the `ngc4254_densegas` tab of `../../phangs_imaging_progress.xlsx`
+Reduction status is tracked in the `ngc4254_densegas` tab of `../../densegas_imaging_progress.xlsx`
 (open it in Google Sheets or Excel): one row per galaxy and array
 configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
 (Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
@@ -17,23 +17,26 @@ feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`
 `failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
 data for every array in the configuration.
 
-## Data (archive status 2026-11-27, see `../../phangs_imaging_bookkeeping.xlsx`)
+## Data (archive status 2026-11-27, 7m updated 2026-12-01, see `../../densegas_imaging_bookkeeping.xlsx`)
 
 Main project 2024.1.01512.S, PI Lukas Neumann ("A Deep, Full-Galaxy Dense Gas Map of M99").
+The archive also lists 2026.1.00823.S (a resubmission of this project, discontinued in favour of
+2024.1.01512.S): ignored.
 Listed but commented out: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fraction Control SF/H2?").
 
 | Array | Member OUS | QA2 | Data rights | CASA / pipeline | Used |
 |---|---|---|---|---|---|
 | 12m TM1 | uid://A001/X37c7/Xb3 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, 12 EBs |
 | 12m TM2 | uid://A001/X37c7/Xb5 | Not passed | Proprietary | – | no, nothing delivered yet |
-| 7m | uid://A001/X37c7/Xb7 | Not passed | Proprietary until 2026-12-02 | – | no, 2 EBs listed but commented out |
+| 7m | uid://A001/X37c7/Xb7 | Pass | Proprietary until 2026-12-02 | not read yet (pipeline manifest needs the archive login) | yes, 35 EBs (all QA0-pass EBs) |
 | TP | uid://A001/X37c7/Xb9 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, re-reduced with the PHANGS TP pipeline |
 | 12m TE `_a_` (2013.1.00634.S) | uid://A001/X144/X96 | Pass | Public | manual (version not read) | no (commented out: adds little to the imaging), 1 EB; HCN/HCO+/CS, single pointing (~2') |
 | 12m TE `_b_` (2013.1.00634.S) | uid://A001/X144/Xa6 | Pass | Public | manual (version not read) | no (commented out: adds little to the imaging), 1 EB; CS only, single pointing (~2') |
 
 All 2024.1.01512.S members share group uid://A001/X37c7/Xb2. The science-goal folders (`Xb1`,
 and `X94`/`Xa4` for 2013.1.00634.S) in `keys/ms_file_key.txt` are inferred as group UID − 1,
-as for ALMOND. The 12 listed 12m EBs match the archive's QA0-pass EB list for member Xb3. The
+as for ALMOND. The 12 listed 12m EBs and 35 listed
+7m EBs match the archive's QA0-pass EB lists for members Xb3 and Xb7. The
 Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
 
 ## Default run
@@ -46,22 +49,17 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
   `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
 - Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
   post-processed, but not used by the single-dish and derived steps.
-- Interferometric config `12m` (clean scales 0, 2.5, 5, 10 arcsec); feather config `12m+tp`.
+- Interferometric config `12m+7m` (clean scales 0, 2.5, 5, 10 arcsec); feather config `12m+7m+tp`.
+  Also defined for optional runs (`run_pipeline_ngc4254.py`): `12m` / `12m+tp` (the earlier run) and
+  `7m` (clean scales 0, 15, 30 arcsec) / `7m+tp`.
 - Imaging uses the PHANGS-ALMA CO(2-1) clean mask `ngc4254_7m+tp_co21_strictmask.fits`
   (`keys/cleanmask_key.txt`, must be in `cleanmasks/`), with no single-scale mask, as in the
   Dec 2025 run. `keys/cube_mosaic.clean` keeps the earlier tuning (pblimit 0.2, cyclefactor 1).
-- Derived products for `12m` and `12m+tp` at 150 pc, 1 kpc and 2.1 kpc (ALMOND comparison
-  scale); moments strictmom0, strictmom1, broadmom0, broadtpeak.
+- Derived products for `12m+7m` and `12m+7m+tp` (also `12m`, `12m+tp`) at 150 pc, 1 kpc and 2.1 kpc
+  (ALMOND comparison scale); `7m` and `7m+tp` at 2.1 kpc and 23"; moments strictmom0, strictmom1,
+  broadmom0, broadtpeak.
 
-Still to tune: clean scales, derived resolutions. Feathering 12m directly with TP leaves the
-7m spatial scales unconstrained.
-
-### Adding the 7m data once they pass QA2
-
-1. Uncomment the two `7m` lines in `keys/ms_file_key.txt`.
-2. Uncomment the `7m`, `12m+7m` and `12m+7m+tp` configs in `keys/configs.txt`.
-3. In `run_pipeline_ngc4254.py` switch to `12m+7m` / `12m+7m+tp`, and add those configs to
-   `keys/derived_key.txt`.
+Still to tune: clean scales, derived resolutions.
 
 ## Layout on scicomp1
 
@@ -82,7 +80,8 @@ cleanmasks/                 ngc4254_7m+tp_co21_strictmask.fits
 ## Run
 
 Same environment as ALMOND (Python 3.12, `pip install -e "phangs_imaging_scripts[casa]"`).
-The 12m data must be restored with scriptForPI.py (calibrated with CASA 6.6.1.17); the TP member
+The 12m and 7m data must be restored with scriptForPI.py (12m calibrated with CASA 6.6.1.17; check
+the 7m version in its `pipeline_manifest.xml` after download); the TP member
 must be untarred in full, including the auxiliary tar (`raw/`, `calibration/`, `script/`, `qa/`).
 
 ```bash

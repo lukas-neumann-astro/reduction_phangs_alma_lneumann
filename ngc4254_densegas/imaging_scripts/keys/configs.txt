@@ -49,23 +49,20 @@ cont_product    cont    {'freq_ranges_ghz':[[85.0,89.4],[96.9,101.3]],'lines_to_
 
 ######
 
-# 7m (and hence 12m+7m) configs stay off while the 7m member is QA2 not-passed
-# (see ms_file_key.txt).
-#interf_config   7m      {'array_tags':['7m']}
-#interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
+interf_config   7m      {'array_tags':['7m']}
+interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
 
-#feather_config  7m+tp   {'interf_config':'7m'}
+feather_config  7m+tp   {'interf_config':'7m'}
 
 interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
 interf_config   12m    {'array_tags':['12m']}
 
-#interf_config   12m+7m    {'array_tags':['12m','7m']}
-#interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m+7m    {'array_tags':['12m','7m']}
+interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
 
-#feather_config  12m+7m+tp   {'interf_config':'12m+7m'}
+feather_config  12m+7m+tp   {'interf_config':'12m+7m'}
 
-# 12m feathered directly with TP (no 7m yet). Switch to 12m+7m+tp once the
-# 7m data pass QA2.
+# 12m feathered directly with TP (no 7m), kept for comparison with the earlier 12m-only run.
 feather_config  12m+tp   {'interf_config':'12m'}
 
 # Total power: processed from the raw member directory by the PHANGS TP

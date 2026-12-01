@@ -7,7 +7,7 @@ sample: ALMA ACA 7m + total power (TP) data, lines HCN(1-0), HCO+(1-0) and CS(2-
 
 ## Progress
 
-Reduction status is tracked in the `almond` tab of `../../phangs_imaging_progress.xlsx`
+Reduction status is tracked in the `almond` tab of `../../densegas_imaging_progress.xlsx`
 (open it in Google Sheets or Excel): one row per galaxy and array
 configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
 (Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI

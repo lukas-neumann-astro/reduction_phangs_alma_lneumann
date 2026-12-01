@@ -9,7 +9,7 @@ if missing).
 
 What it downloads:
 
-- Only members listed in `../phangs_imaging_bookkeeping.xlsx` (`All data` tab).
+- Only members listed in `../densegas_imaging_bookkeeping.xlsx` (`All data` tab).
 - By default only members with QA2 `Pass` that appear as an active row in at least one
   `*/imaging_scripts/keys/ms_file_key.txt`. Data you commented out in the keys, SemiPass and
   not-passed data are skipped and listed with the reason. Use `--include-commented`,

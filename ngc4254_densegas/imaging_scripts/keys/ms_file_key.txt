@@ -51,10 +51,10 @@
 #   2024.1.01512.S  PI Neumann, Lukas: A Deep, Full-Galaxy Dense Gas Map of M99
 
 # NGC 4254 (M99): project 2024.1.01512.S [PI: Neumann], group uid://A001/X37c7/Xb2, Band 3.
-# Members (archive status on 2026-11-27, see ../../../phangs_imaging_bookkeeping.xlsx):
+# Members (archive status on 2026-11-27, 7m updated 2026-12-01, see ../../../densegas_imaging_bookkeeping.xlsx):
 #   12m TM1  X37c7/Xb3  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
 #   12m TM2  X37c7/Xb5  QA2 not passed, no products delivered yet            -> not listed
-#   7m       X37c7/Xb7  QA2 not passed, proprietary until 2026-12-02         -> commented out
+#   7m       X37c7/Xb7  QA2 Pass, proprietary until 2026-12-02              -> used (35 QA0-pass EBs)
 #   TP       X37c7/Xb9  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
 # Listed but commented out: 2013.1.00634.S 12m TE '_a_' (X144/X96) and '_b_' (X144/Xa6), QA2 Pass,
 # public -- they add little to the imaging.
@@ -82,10 +82,43 @@ ngc4254		2024.1.01512.S	all	12m	12	2024.1.01512.S/science_goal.uid___A001_X37c7_
 # NGC_4254_b_03_TE member uid://A001/X144/Xa6
 # ngc4254		2013.1.00634.S	NGC_4254	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa4/group.uid___A001_X144_Xa5/member.uid___A001_X144_Xa6/calibrated/uid___A002_X9a172e_X18b.ms.split.cal
 
-#### 7m data for ngc4254: QA2 not passed in the archive -- excluded by default.
-#### Uncomment (and the 7m / 12m+7m configs in configs.txt) once they pass.
-# ngc4254		2024.1.01512.S	all	7m	1	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X12e95ca_X178be.ms
-# ngc4254		2024.1.01512.S	all	7m	2	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X12ef0b9_X2938.ms
+#### 7m data for ngc4254: member uid://A001/X37c7/Xb7 (M99_a_03_7M), QA2 Pass (archive, 2026-12-01).
+#### 35 QA0-pass EBs, in archive order.
+ngc4254		2024.1.01512.S	all	7m	1	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X12e95ca_X178be.ms
+ngc4254		2024.1.01512.S	all	7m	2	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X12ef0b9_X2938.ms
+ngc4254		2024.1.01512.S	all	7m	3	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X141992b_X3d8b.ms
+ngc4254		2024.1.01512.S	all	7m	4	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X141b9e5_X68cd.ms
+ngc4254		2024.1.01512.S	all	7m	5	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X141ca24_X74ed.ms
+ngc4254		2024.1.01512.S	all	7m	6	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X141ca24_Xe3f2.ms
+ngc4254		2024.1.01512.S	all	7m	7	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X141f8e6_X5b92.ms
+ngc4254		2024.1.01512.S	all	7m	8	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1420625_X6d24.ms
+ngc4254		2024.1.01512.S	all	7m	9	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1420625_X7976.ms
+ngc4254		2024.1.01512.S	all	7m	10	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1423829_X3eff.ms
+ngc4254		2024.1.01512.S	all	7m	11	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X142afa3_X10dd4.ms
+ngc4254		2024.1.01512.S	all	7m	12	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X142afa3_X7dd9.ms
+ngc4254		2024.1.01512.S	all	7m	13	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X142afa3_X890b.ms
+ngc4254		2024.1.01512.S	all	7m	14	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X10ca6.ms
+ngc4254		2024.1.01512.S	all	7m	15	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X1144f.ms
+ngc4254		2024.1.01512.S	all	7m	16	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X11d80.ms
+ngc4254		2024.1.01512.S	all	7m	17	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X1987a.ms
+ngc4254		2024.1.01512.S	all	7m	18	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X1a2da.ms
+ngc4254		2024.1.01512.S	all	7m	19	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X1aeea.ms
+ngc4254		2024.1.01512.S	all	7m	20	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X24851.ms
+ngc4254		2024.1.01512.S	all	7m	21	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X2583e.ms
+ngc4254		2024.1.01512.S	all	7m	22	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X2d247.ms
+ngc4254		2024.1.01512.S	all	7m	23	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X2dbc2.ms
+ngc4254		2024.1.01512.S	all	7m	24	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X2eb89.ms
+ngc4254		2024.1.01512.S	all	7m	25	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X2f4ce.ms
+ngc4254		2024.1.01512.S	all	7m	26	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X36ad5.ms
+ngc4254		2024.1.01512.S	all	7m	27	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X37662.ms
+ngc4254		2024.1.01512.S	all	7m	28	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X42a63.ms
+ngc4254		2024.1.01512.S	all	7m	29	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X769b.ms
+ngc4254		2024.1.01512.S	all	7m	30	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X80d1.ms
+ngc4254		2024.1.01512.S	all	7m	31	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_X8ac6.ms
+ngc4254		2024.1.01512.S	all	7m	32	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1430c9d_Xfea6.ms
+ngc4254		2024.1.01512.S	all	7m	33	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1437dde_X4866.ms
+ngc4254		2024.1.01512.S	all	7m	34	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1437dde_X6244.ms
+ngc4254		2024.1.01512.S	all	7m	35	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb7/calibrated/uid___A002_X1438d6c_X57f8.ms
 
 #### TP data for ngc4254 (last column = untarred member directory, not an MS;
 #### the PHANGS TP pipeline calibrates the raw ASDMs itself)
