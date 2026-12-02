@@ -4,8 +4,8 @@
 
 Downloads the ALMA data of one or more projects into the `calibration/` tree (`ms_root`) that the
 `ms_file_key.txt` paths point to. Run it in the pipeline's Python environment (astroquery is a
-phangsPipeline dependency; reading the bookkeeping `.xlsx` needs `openpyxl`, `pip install openpyxl`
-if missing).
+phangsPipeline dependency). The bookkeeping `.xlsx` is read with `openpyxl` if installed,
+otherwise with the standard library.
 
 What it downloads:
 
@@ -51,6 +51,9 @@ delivered `*scriptForPI.py` (in its `script/` folder) with the CASA version of t
 Members are selected like in `download_alma_data.py` (bookkeeping file, QA2 Pass, active in a
 key); TP members are skipped, members that are not downloaded yet are listed.
 
+It needs no extra Python packages, so it runs with the system `python3` on scicomp (no venv
+needed; it also works from a venv, because CASA is started without the venv's settings).
+
 - **CASA version:** taken from the delivery's `*pipeline_manifest.xml`, otherwise from the
   bookkeeping `CASA version` column (QA2 report). For manually calibrated data it is read
   from the version check in the delivered scripts. A warning is printed when manifest and
@@ -70,6 +73,15 @@ key); TP members are skipped, members that are not downloaded yet are listed.
   script removes `VIRTUAL_ENV`, `PYTHONPATH`, the conda variables and `LD_LIBRARY_PATH`, and
   takes the venv/conda `bin/` folders out of `PATH`, because CASA 5's own Python 2.7 fails at
   start-up with them. The log header lists what was removed.
+- **CASA 5 on RHEL 9 (scicomp1):** CASA 5 is built for RHEL 7 and needs `libnsl.so.1`, which
+  RHEL 9 no longer installs by default (CASA then stops with `No module named _atmosphere`).
+  Put the library in `/nfs/home/lneumann/software/casa/compat_libs/`; the script adds
+  `<casa-root>/compat_libs` to CASA's library path automatically, or use `--lib-path DIR`.
+  CASA 5's `bin/casa` deletes `LD_LIBRARY_PATH` and reads `CASALD_LIBRARY_PATH` instead, so the
+  script sets both. When starting CASA 5 by hand, use
+  `CASALD_LIBRARY_PATH=/nfs/home/lneumann/software/casa/compat_libs casa ...`.
+  Check an install for missing libraries with
+  `ldd <casa>/lib/python2.7/__casac__/_atmosphere.so | grep "not found"`.
 - **Output:** each run writes `<member>/script/restore_scriptForPI.log`. The result is checked
   against the `calibrated/*.ms` paths the keys expect.
 - **Reruns:** members whose MSs all exist are skipped, so the script can simply be rerun. If

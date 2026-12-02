@@ -122,6 +122,8 @@ def fmt(cell, value):
     if isinstance(value, (int, float)) and not isinstance(value, bool) and "%" in (cell.number_format or ""):
         # Excel saves 0% as the integer 0; format it like the computed float
         return f"{value * 100:.1f}%"
+    if isinstance(value, datetime.datetime):
+        return f"{value:%Y-%m-%d}" if value.time() == datetime.time() else f"{value:%Y-%m-%d %H:%M}"
     if isinstance(value, float) and abs(value - round(value)) < 1e-9:
         value = int(round(value))   # also hides float noise such as 5.0000000000000036
     text = STATUS.get(value, value) if isinstance(value, str) else value

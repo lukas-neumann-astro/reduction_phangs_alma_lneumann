@@ -84,14 +84,68 @@ def key_usage(pattern):
     return usage
 
 
+def xlsx_rows(path, sheet):
+    """Cell values of one sheet as lists of strings, using only the standard library.
+
+    Fallback for Pythons without openpyxl (e.g. the system Python on scicomp). Reads the
+    values Excel saved; formula cells without a saved result come back empty.
+    """
+    import zipfile
+    import xml.etree.ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+          "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+          "p": "http://schemas.openxmlformats.org/package/2006/relationships"}
+    with zipfile.ZipFile(path) as z:
+        wb = ET.fromstring(z.read("xl/workbook.xml"))
+        rid = next((s.get("{%s}id" % ns["r"]) for s in wb.iterfind("m:sheets/m:sheet", ns)
+                    if s.get("name") == sheet), None)
+        if rid is None:
+            sys.exit("No tab %r in %s" % (sheet, path))
+        rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+        target = next(r.get("Target") for r in rels.iterfind("p:Relationship", ns) if r.get("Id") == rid)
+        target = target.lstrip("/") if target.startswith("/") else "xl/" + target
+        shared = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iterfind("m:si", ns):
+                shared.append("".join(t.text or "" for t in si.iter("{%s}t" % ns["m"])))
+        rows = []
+        for row in ET.fromstring(z.read(target)).iterfind("m:sheetData/m:row", ns):
+            vals = {}
+            for c in row.iterfind("m:c", ns):
+                col = 0
+                for ch in re.match(r"[A-Z]+", c.get("r")).group(0):
+                    col = col * 26 + ord(ch) - 64
+                kind, v = c.get("t"), c.find("m:v", ns)
+                if kind == "inlineStr":
+                    text = "".join(t.text or "" for t in c.iter("{%s}t" % ns["m"]))
+                elif v is None or v.text is None:
+                    text = ""
+                elif kind == "s":
+                    text = shared[int(v.text)]
+                elif kind == "b":
+                    text = "TRUE" if v.text == "1" else "FALSE"
+                elif kind in ("str", "e"):
+                    text = v.text
+                else:   # number: show integers without '.0', like openpyxl + str()
+                    num = float(v.text)
+                    text = str(int(num)) if num.is_integer() and "." not in v.text and "E" not in v.text.upper() \
+                        else str(num)
+                vals[col] = text
+            if vals:
+                rows.append([vals.get(i, "") for i in range(1, max(vals) + 1)])
+        return rows
+
+
 def read_bookkeeping(path):
     """Rows of the bookkeeping table as dicts (from the 'All data' tab of the .xlsx, or a .csv)."""
     if path.endswith(".csv"):
         return list(csv.DictReader(open(path, encoding="utf-8-sig")))
     try:
         from openpyxl import load_workbook
-    except ImportError:
-        sys.exit("Reading %s needs openpyxl (pip install openpyxl)." % path)
+    except ImportError:   # no openpyxl: read the file with the standard library
+        rows = xlsx_rows(path, "All data")
+        hdr = rows[0]
+        return [dict(zip(hdr, r + [""] * (len(hdr) - len(r)))) for r in rows[1:] if r and r[0]]
     ws = load_workbook(path, read_only=True, data_only=True)["All data"]
     it = ws.iter_rows(values_only=True)
     hdr = [str(h) for h in next(it)]

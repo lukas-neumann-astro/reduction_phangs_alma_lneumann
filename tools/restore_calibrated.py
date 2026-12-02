@@ -204,7 +204,7 @@ PY_ENV_VARS = ("VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTH
                "CASAPATH", "LD_LIBRARY_PATH", "MPLBACKEND", "MPLCONFIGDIR")
 
 
-def casa_env(casa_exe, casa_roots):
+def casa_env(casa_exe, casa_roots, lib_path=()):
     """Environment for CASA without the Python environment this script runs in.
 
     CASA brings its own Python (2.7 for CASA 5); a virtualenv / conda env / pyenv or PYTHONPATH
@@ -233,6 +233,11 @@ def casa_env(casa_exe, casa_roots):
             keep.append(d)
     env["PATH"] = os.pathsep.join(keep)
     env["PYTHONUNBUFFERED"] = "1"
+    if lib_path:   # system libraries CASA 5 (built for RHEL 7) misses on newer systems, e.g. libnsl.so.1
+        env["LD_LIBRARY_PATH"] = os.pathsep.join(lib_path)
+        # CASA 5's bin/casa deletes LD_LIBRARY_PATH and sets it from CASALD_LIBRARY_PATH instead
+        env["CASALD_LIBRARY_PATH"] = os.pathsep.join(list(lib_path) + [d for d in env.get(
+            "CASALD_LIBRARY_PATH", "").split(os.pathsep) if d and d not in lib_path])
     return env, removed + (["PATH: " + ", ".join(dropped)] if dropped else [])
 
 
@@ -256,7 +261,9 @@ def run_member(item, args):
     log = os.path.join(item["script_dir"], LOG_NAME)
     print("  start %s" % label, flush=True)
     start = datetime.datetime.now()
-    env, removed = casa_env(item["casa_exe"], args.casa_root)
+    env, removed = casa_env(item["casa_exe"], args.casa_root, args.lib_path)
+    if args.lib_path:
+        removed.append("LD_LIBRARY_PATH and CASALD_LIBRARY_PATH set to " + env["CASALD_LIBRARY_PATH"])
     since = start.timestamp() - 1
     with open(log, "w") as fh:
         fh.write("# %s\n# cwd: %s\n# %s\n# environment: removed %s\n# PATH=%s\n\n" % (
@@ -310,10 +317,18 @@ def main():
     p.add_argument("--casa-args", default="--nogui --nologger --log2term",
                    help="extra CASA options (default: '%(default)s')")
     p.add_argument("--xvfb", action="store_true", help="run CASA under xvfb-run (servers without a display)")
+    p.add_argument("--lib-path", nargs="+", metavar="DIR", help="folder(s) with extra system libraries for CASA "
+                   "(LD_LIBRARY_PATH), e.g. libnsl.so.1 for CASA 5 on RHEL 9 (default: <casa-root>/compat_libs "
+                   "if it exists)")
     p.add_argument("--dry-run", action="store_true", help="only show what would run")
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
     args = p.parse_args()
+    if args.lib_path is None:
+        args.lib_path = [d for d in (os.path.join(r, "compat_libs") for r in args.casa_root) if os.path.isdir(d)]
+    for d in args.lib_path:
+        if not os.path.isdir(d):
+            sys.exit("--lib-path %s is not a folder" % d)
     if args.casa_exe and not os.access(args.casa_exe, os.X_OK):
         sys.exit("--casa-exe %s is not an executable file" % args.casa_exe)
     args.array = [a for a in args.array if a.lower() != "tp"]
@@ -326,6 +341,7 @@ def main():
     plan = [plan_member(r, args, casas, expected) for r, _ in chosen]
 
     print("CASA installations found: %s" % (", ".join(sorted({c[2] for c in casas})) or "none"))
+    print("Extra libraries for CASA (LD_LIBRARY_PATH): %s" % (", ".join(args.lib_path) or "none"))
     for r, why in skipped:
         print("  skip  %-15s %-9s %-4s %-24s %s" % (r["Project ID"], r["Target"], r["Array"], r["Member OUS UID"], why))
     for it in plan:
