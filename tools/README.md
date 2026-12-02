@@ -56,8 +56,9 @@ needed; it also works from a venv, because CASA is started without the venv's se
 
 - **CASA version:** taken from the delivery's `*pipeline_manifest.xml`, otherwise from the
   bookkeeping `CASA version` column (QA2 report). For manually calibrated data it is read
-  from the version check in the delivered scripts. A warning is printed when manifest and
-  bookkeeping disagree.
+  from the version check in the delivered scripts (`re.search('^4.2.2', casadef.casa_version)`
+  or its message `PLEASE USE THE SAME VERSION OF CASA ...: 4.2.2`, as the PHANGS pipeline does).
+  A warning is printed when manifest and bookkeeping disagree.
 - **Finding CASA:** by default the script looks in `/nfs/home/lneumann/software/casa` (change
   with `--casa-root` or `$CASA_ROOT`) for a subfolder, one or two levels down, whose name
   contains the version and has `bin/casa`, for example `casa-pipeline-release-5.4.0-70.el7`.
@@ -87,6 +88,14 @@ needed; it also works from a venv, because CASA is started without the venv's se
 - **Reruns:** members whose MSs all exist are skipped, so the script can simply be rerun. If
   `calibrated/` exists but is incomplete, scriptForPI refuses to run. `--redo` renames that
   folder to `calibrated.old.<time>` and runs again; nothing is deleted.
+- **Fallback CASA versions (`--fallback-casa`, off by default):** if a restore fails, it is
+  retried with other CASA versions in turn. Without arguments these are 4.2.2, 4.3.1, 4.5.3
+  and 4.7.2, as in the PHANGS pipeline. Early-cycle deliveries (e.g. 2012.1.00001.S,
+  2013.1.00634.S) sometimes report the wrong version. Each failed attempt is kept as
+  `calibrated.failed_<version>.<time>`, versions that are not installed are skipped, and the
+  summary names the version that worked (worth noting in the bookkeeping file).
+  Differences to the PHANGS pipeline: the fallback is opt-in, nothing is deleted, and a CASA
+  version without an exact build match is never substituted silently.
 
 ```bash
 # what would run, with which CASA

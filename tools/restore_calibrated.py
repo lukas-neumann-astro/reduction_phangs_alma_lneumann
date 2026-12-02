@@ -16,8 +16,9 @@ and an active row in at least one */imaging_scripts/keys/ms_file_key.txt (overri
 CASA version per member, first match wins:
   1. <casaversion name=...> in the delivery's *pipeline_manifest.xml
   2. 'CASA version' column of the bookkeeping file (from the QA2 report)
-  3. manual calibration: the version check in the delivered script/*.py
-     (re.search('^4.2.2', casadef.casa_version))
+  3. manual calibration: the version check in the delivered script/*.py, calibration scripts
+     first: re.search('^4.2.2', casadef.casa_version), or its message
+     'PLEASE USE THE SAME VERSION OF CASA ...: 4.2.2' (as read by the PHANGS pipeline)
 The matching CASA is looked up in /nfs/home/lneumann/software/casa (change with --casa-root or
 $CASA_ROOT): any subfolder (one or two levels down) whose name holds that version (e.g.
 casa-pipeline-release-5.4.0-70.el7, casa-6.6.1-17-pipeline-2024.1.0.8) and has bin/casa.
@@ -30,6 +31,11 @@ A member counts as restored when all calibrated/*.ms paths that the ms_file_keys
 exist; such members are skipped. scriptForPI refuses to run when calibrated/ already exists,
 so a half-finished restore is reported; --redo renames that calibrated/ folder to
 calibrated.old.<time> and runs again (nothing is deleted).
+
+--fallback-casa [VERSION ...] retries a failed restore with other CASA versions in turn (default
+list 4.2.2 4.3.1 4.5.3 4.7.2, as in the PHANGS pipeline: early-cycle deliveries sometimes report
+the wrong version). Each failed calibrated/ is renamed to calibrated.failed_<version>.<time>.
+Versions that are not installed are skipped. Off by default.
 
 The output of each run goes to <member>/script/restore_scriptForPI.log.
 
@@ -60,6 +66,7 @@ from download_alma_data import (DEFAULT_BOOKKEEPING, DEFAULT_KEYS, MEMBER_RE, di
 
 LOG_NAME = "restore_scriptForPI.log"
 DEFAULT_CASA_ROOT = "/nfs/home/lneumann/software/casa"   # CASA installations on scicomp
+FALLBACK_CASA = ["4.2.2", "4.3.1", "4.5.3", "4.7.2"]   # as in phangsPipeline/handlerAlmaDownload.py
 VERSION_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:[-.](\d+))?")
 
 
@@ -122,13 +129,28 @@ def manifest_version(member_dir):
     return None, None
 
 
+SCRIPT_VERSION_RES = [
+    # the version check: if re.search('^4.2.2', casadef.casa_version) is None: ...
+    re.compile(r"""re\.search\(\s*['"]\^?([\d.]+)['"]\s*,\s*casadef\.casa_version"""),
+    # its error message: ... PLEASE USE THE SAME VERSION OF CASA THAT YOU USED ...: 4.2.2
+    # (the pattern used by the PHANGS pipeline, phangsPipeline/handlerAlmaDownload.py)
+    re.compile(r"PLEASE USE THE SAME VERSION OF CASA[^\n:]*:[ \t]*([0-9][0-9.]*[0-9])"),
+]
+
+
 def script_version(script_dir):
-    """Version required by manually calibrated deliveries (checked inside their scripts)."""
-    for fn in sorted(glob.glob(os.path.join(script_dir, "*.py"))):
-        m = re.search(r"""re\.search\(\s*['"]\^?([\d.]+)['"]\s*,\s*casadef\.casa_version""",
-                      open(fn, errors="replace").read())
-        if m:
-            return m.group(1).rstrip("."), os.path.basename(fn)
+    """Version required by manually calibrated deliveries (checked inside their scripts).
+
+    Calibration scripts (*.scriptForCalibration.py) are read first, then the other scripts.
+    """
+    files = sorted(glob.glob(os.path.join(script_dir, "*.py")),
+                   key=lambda f: ("scriptforcalibration" not in f.lower(), f))
+    for fn in files:
+        text = open(fn, errors="replace").read()
+        for rx in SCRIPT_VERSION_RES:
+            m = rx.search(text)
+            if m:
+                return m.group(1).rstrip("."), os.path.basename(fn)
     return None, None
 
 
@@ -192,11 +214,29 @@ def plan_member(r, args, casas, expected):
         item["why"] = "no CASA %s found in %s (give it with --casa-exe /path/bin/casa or --casa %s=/path/bin/casa)" % (
             version, ", ".join(args.casa_root) or "--casa-root", version)
         return item
-    cmd = (["xvfb-run", "-a"] if args.xvfb else []) + [casa[1]] + (["--pipeline"] if pipeline else []) \
-        + shlex.split(args.casa_args) + ["-c", os.path.basename(scripts[0])]
-    item.update(action="run", cmd=cmd, casa_exe=casa[1], script_dir=script_dir, cal_dir=cal_dir,
+    script = os.path.basename(scripts[0])
+    item.update(action="run", cmd=casa_cmd(args, casa[1], pipeline, script), casa_exe=casa[1],
+                casa_name=casa[2], version=version, pipeline=pipeline, script=script,
+                script_dir=script_dir, cal_dir=cal_dir,
                 why="CASA %s (%s) -> %s%s" % (version, source, casa[2], ", pipeline" if pipeline else ", manual"))
     return item
+
+
+def casa_cmd(args, exe, pipeline, script):
+    return (["xvfb-run", "-a"] if args.xvfb else []) + [exe] + (["--pipeline"] if pipeline else []) \
+        + shlex.split(args.casa_args) + ["-c", script]
+
+
+def fallback_attempts(item, args, casas):
+    """[(version, casa)] to try after the delivery's own version failed (--fallback-casa)."""
+    out = []
+    tried = version_tuple(item["version"])
+    for v in args.fallback_casa or []:
+        vt = version_tuple(v)
+        if vt and tried and tried[:len(vt)] == vt:
+            continue   # that is the version that just failed
+        out.append((v, pick_casa(casas, v, item["pipeline"])))
+    return out
 
 
 PY_ENV_VARS = ("VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONNOUSERSITE",
@@ -251,35 +291,23 @@ def casa_log_tail(script_dir, since, n=40):
         return newest, fh.readlines()[-n:]
 
 
-def run_member(item, args):
-    r = item["row"]
-    label = "%s %s %s %s" % (r["Project ID"], r["Target"], r["Array"], item["uid"])
-    if os.path.exists(item["cal_dir"]):   # only with --redo
-        old = item["cal_dir"] + ".old." + datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-        os.rename(item["cal_dir"], old)
-        print("  %s: moved calibrated/ to %s" % (label, os.path.basename(old)), flush=True)
-    log = os.path.join(item["script_dir"], LOG_NAME)
-    print("  start %s" % label, flush=True)
+def stamp():
+    return datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+
+
+def run_casa(item, args, exe, cmd, fh, title):
+    """One scriptForPI run, written to the open log fh. Returns 'ok' or 'FAILED (...)'."""
     start = datetime.datetime.now()
-    env, removed = casa_env(item["casa_exe"], args.casa_root, args.lib_path)
+    env, removed = casa_env(exe, args.casa_root, args.lib_path)
     if args.lib_path:
         removed.append("LD_LIBRARY_PATH and CASALD_LIBRARY_PATH set to " + env["CASALD_LIBRARY_PATH"])
-    since = start.timestamp() - 1
-    with open(log, "w") as fh:
-        fh.write("# %s\n# cwd: %s\n# %s\n# environment: removed %s\n# PATH=%s\n\n" % (
-            start.isoformat(timespec="seconds"), item["script_dir"], " ".join(shlex.quote(c) for c in item["cmd"]),
-            "; ".join(removed) or "nothing", env["PATH"]))
-        fh.flush()
-        code = subprocess.call(item["cmd"], cwd=item["script_dir"], stdout=fh, stderr=subprocess.STDOUT,
-                               stdin=subprocess.DEVNULL, env=env)
-        fh.write("\n# CASA exit code: %d\n" % code)
-        if code != 0:
-            casa_log, tail = casa_log_tail(item["script_dir"], since)
-            if casa_log:
-                fh.write("# last %d lines of %s:\n%s" % (len(tail), os.path.basename(casa_log), "".join(tail)))
-            else:
-                fh.write("# CASA wrote no casa-*.log in %s\n" % item["script_dir"])
-    took = str(datetime.datetime.now() - start).split(".")[0]
+    fh.write("# ===== %s\n# %s\n# cwd: %s\n# %s\n# environment: removed %s\n# PATH=%s\n\n" % (
+        title, start.isoformat(timespec="seconds"), item["script_dir"], " ".join(shlex.quote(c) for c in cmd),
+        "; ".join(removed) or "nothing", env["PATH"]))
+    fh.flush()
+    code = subprocess.call(cmd, cwd=item["script_dir"], stdout=fh, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, env=env)
+    fh.write("\n# CASA exit code: %d\n" % code)
     missing = [p for p in item["expected"] if not os.path.isdir(os.path.join(args.dest, p))]
     if code != 0:
         result = "FAILED (exit code %d)" % code
@@ -290,7 +318,51 @@ def run_member(item, args):
         result = "FAILED (no MS in calibrated/)"
     else:
         result = "ok"
-    print("  %-4s %s after %s  (log: %s)" % ("done" if result == "ok" else "FAIL", label, took, log), flush=True)
+    if result != "ok":
+        casa_log, tail = casa_log_tail(item["script_dir"], start.timestamp() - 1)
+        if casa_log:
+            fh.write("# last %d lines of %s:\n%s" % (len(tail), os.path.basename(casa_log), "".join(tail)))
+        else:
+            fh.write("# CASA wrote no casa-*.log in %s\n" % item["script_dir"])
+    fh.write("# result: %s\n\n" % result)
+    fh.flush()
+    return result
+
+
+def run_member(item, args):
+    r = item["row"]
+    label = "%s %s %s %s" % (r["Project ID"], r["Target"], r["Array"], item["uid"])
+    if os.path.exists(item["cal_dir"]):   # only with --redo
+        old = item["cal_dir"] + ".old." + stamp()
+        os.rename(item["cal_dir"], old)
+        print("  %s: moved calibrated/ to %s" % (label, os.path.basename(old)), flush=True)
+    log = os.path.join(item["script_dir"], LOG_NAME)
+    print("  start %s" % label, flush=True)
+    start = datetime.datetime.now()
+    with open(log, "w") as fh:
+        result = run_casa(item, args, item["casa_exe"], item["cmd"], fh,
+                          "CASA %s (%s)" % (item["version"], item["casa_name"]))
+        used = item["version"]
+        # --fallback-casa: early-cycle deliveries sometimes report the wrong CASA version
+        for v, casa in fallback_attempts(item, args, args.casas) if result != "ok" else []:
+            if not casa:
+                fh.write("# ===== fallback CASA %s: not installed, skipped\n\n" % v)
+                continue
+            if os.path.exists(item["cal_dir"]):   # keep the failed attempt, out of scriptForPI's way
+                os.rename(item["cal_dir"], "%s.failed_%s.%s" % (item["cal_dir"], used, stamp()))
+            print("  %s: CASA %s %s, trying fallback CASA %s" % (label, used, result.lower(), v), flush=True)
+            used = v
+            result = run_casa(item, args, casa[1], casa_cmd(args, casa[1], item["pipeline"], item["script"]),
+                              fh, "fallback CASA %s (%s)" % (v, casa[2]))
+            if result == "ok":
+                break
+    took = str(datetime.datetime.now() - start).split(".")[0]
+    if result == "ok" and used != item["version"]:
+        result = "ok with fallback CASA %s" % used
+    print("  %-4s %s after %s%s  (log: %s)" % (
+        "done" if result.startswith("ok") else "FAIL", label, took,
+        " with fallback CASA %s" % used if used != item["version"] and result.startswith("ok") else "", log),
+        flush=True)
     return item, result
 
 
@@ -320,6 +392,10 @@ def main():
     p.add_argument("--lib-path", nargs="+", metavar="DIR", help="folder(s) with extra system libraries for CASA "
                    "(LD_LIBRARY_PATH), e.g. libnsl.so.1 for CASA 5 on RHEL 9 (default: <casa-root>/compat_libs "
                    "if it exists)")
+    p.add_argument("--fallback-casa", nargs="*", metavar="VERSION",
+                   help="if a restore fails, retry with these CASA versions in turn (the failed calibrated/ is "
+                   "renamed, not deleted). Without versions: %s, as in the PHANGS pipeline, for early-cycle data "
+                   "whose reported CASA version is wrong" % " ".join(FALLBACK_CASA))
     p.add_argument("--dry-run", action="store_true", help="only show what would run")
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
@@ -334,14 +410,22 @@ def main():
     args.array = [a for a in args.array if a.lower() != "tp"]
     if not args.array:
         sys.exit("TP data need no restore.")
+    if args.fallback_casa is not None and not args.fallback_casa:
+        args.fallback_casa = list(FALLBACK_CASA)
+    for v in args.fallback_casa or []:
+        if not version_tuple(v):
+            sys.exit("--fallback-casa: %r is not a CASA version" % v)
 
     chosen, skipped = select_members(args)
-    casas = find_casas(args.casa_root, args.casa)
+    casas = args.casas = find_casas(args.casa_root, args.casa)
     expected = expected_paths(args.keys)
     plan = [plan_member(r, args, casas, expected) for r, _ in chosen]
 
     print("CASA installations found: %s" % (", ".join(sorted({c[2] for c in casas})) or "none"))
     print("Extra libraries for CASA (LD_LIBRARY_PATH): %s" % (", ".join(args.lib_path) or "none"))
+    if args.fallback_casa:
+        print("Fallback CASA versions if a restore fails: %s" % ", ".join(
+            "%s (%s)" % (v, (pick_casa(casas, v, False) or (0, 0, "not installed"))[2]) for v in args.fallback_casa))
     for r, why in skipped:
         print("  skip  %-15s %-9s %-4s %-24s %s" % (r["Project ID"], r["Target"], r["Array"], r["Member OUS UID"], why))
     for it in plan:
@@ -362,9 +446,14 @@ def main():
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         results = list(pool.map(lambda it: run_member(it, args), todo))
 
-    failed = [(it, res) for it, res in results if res != "ok"]
+    failed = [(it, res) for it, res in results if not res.startswith("ok")]
     print("\nSummary: %d restored, %d failed, %d with problems before running." % (
         len(results) - len(failed), len(failed), len(problems)))
+    for it, res in results:
+        if res.startswith("ok with"):
+            r = it["row"]
+            print("  %s %s %s: %s (the delivery's CASA %s failed; note this in the bookkeeping)" % (
+                r["Project ID"], r["Target"], r["Array"], res, it["version"]))
     for it, res in failed:
         r = it["row"]
         print("  %s %s %s: %s" % (r["Project ID"], r["Target"], r["Array"], res))
