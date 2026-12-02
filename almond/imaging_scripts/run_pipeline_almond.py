@@ -109,7 +109,7 @@ do_flatmaps = False  # requires flat masks
 # You should not need to edit below here
 
 # Setup logger
-ppl.setup_logger(level="DEBUG", logfile=None)
+ppl.setup_logger(level="DEBUG", logfile="almond_pipeline_tp_run.log", overwrite=True)
 casalog.filter("INFO")
 casalog.showconsole(True)
 
