@@ -54,10 +54,25 @@ interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
 
 feather_config  7m+tp   {'interf_config':'7m'}
 
-interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
-interf_config   12m    {'array_tags':['12m']}
+# 12m data come in two configurations, delivered and reducible independently. Array tags
+# (ms_file_key.txt) name the configuration from the Observing Tool:
+#   12m_c4  extended: 2024.1.01512.S TM1 (C-4)
+#   12m_c1  compact:  2024.1.01512.S TM2 (C-1; observed 2026-11, not QA2-passed yet, so no
+#           rows in ms_file_key.txt yet)
+# 'requires' with '|' means either configuration is enough, so 12m and 12m+7m run with
+# the C-4 data alone until the C-1 data are added.
+interf_config   12m_c4    {'array_tags':['12m_c4']}
+interf_config   12m_c4    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
 
-interf_config   12m+7m    {'array_tags':['12m','7m']}
+interf_config   12m_c1    {'array_tags':['12m_c1']}
+interf_config   12m_c1    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+
+interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m    {'array_tags':['12m_c4','12m_c1']}
+interf_config   12m    {'requires':['12m_c4|12m_c1']}
+
+interf_config   12m+7m    {'array_tags':['12m_c4','12m_c1','7m']}
+interf_config   12m+7m    {'requires':['12m_c4|12m_c1','7m']}
 interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
 
 feather_config  12m+7m+tp   {'interf_config':'12m+7m'}

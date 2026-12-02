@@ -35,18 +35,36 @@ EB counts are QA0-pass execution blocks ("progenitor" ASDMs in the archive).
 |---|---|---|---|---|---|---|
 | NGC 1097 | 2025.1.01648.S | – | – | – | – | not observed yet |
 | | 2018.1.01171.S | – | 12 | 1 | all | ALMOND |
-| NGC 1365 | 2025.1.01648.S | TM2: 2 | 4 | 1 | all | own project |
+| NGC 1365 | 2025.1.01648.S | C2 (TM2): 2 | 4 | 1 | all | own project |
 | | 2019.2.00134.S | – | 5 | 1 | all | ALMOND |
-| NGC 1672 | 2025.1.01648.S | TM2: 2 | 6 | 1 | all | own project |
+| NGC 1672 | 2025.1.01648.S | C2 (TM2): 2 | 6 | 1 | all | own project |
 | | 2017.1.00230.S | – | 9 | (off) | all | ALMOND; TP SemiPass |
 | | 2018.1.01171.S | – | 4 | 1 | all | ALMOND |
-| NGC 4303 | 2025.1.01648.S `_b_` | TM1: 2 | 3 | 1 | all | own project |
+| NGC 4303 | 2025.1.01648.S `_b_` | C5 (TM1): 2 | 3 | 1 | all | own project |
 | | 2019.2.00134.S | – | 2 | 1 | all | ALMOND |
-| NGC 4321 | 2025.1.01648.S | TM2: 2 | 5 | 1 | all | own project |
-| | 2017.1.00815.S | TM1: 9 | 54 | 1 | all | as `ngc4321_densegas/` |
-| | 2013.1.00634.S | TE `_a_`: 1, TE `_b_`: 1 | – | – | `_a_`: all (3.8 km/s); `_b_`: CS | public, Cycle 2; as `ngc4321_densegas/` |
+| NGC 4321 | 2025.1.01648.S | C2 (TM2): 2 | 5 | 1 | all | own project |
+| | 2017.1.00815.S | C2 (TM1): 9 | 54 | 1 | all | as `ngc4321_densegas/` |
+| | 2013.1.00634.S | C2 (TE `_a_`): 1, C2 (TE `_b_`): 1 | – | – | `_a_`: all (3.8 km/s); `_b_`: CS | public, Cycle 2; as `ngc4321_densegas/` |
 
-Totals: 19 12m and 104 7m measurement sets, 9 TP data sets.
+Totals: 19 12m (2 C5, 17 C2) and 104 7m measurement sets, 9 TP data sets.
+
+### 12m configurations
+
+The 12m data of 2025.1.01648.S come in two configurations per galaxy (TM1 and TM2 in the
+Observing Tool), delivered and reducible independently. They have their own array tags in
+`keys/ms_file_key.txt`, named after the Observing Tool configuration:
+
+| Array tag | Data | Longest baselines (archive) |
+|---|---|---|
+| `12m_c5` | 2025.1.01648.S TM1 (C-5) | 1.1-1.4 km |
+| `12m_c2` | 2025.1.01648.S TM2 (C-2); 2017.1.00815.S TM1 and 2013.1.00634.S TE of NGC 4321 | 0.31-0.48 km; 0.36 km; 0.35 km |
+
+The older NGC 4321 12m data have no Observing Tool configuration on record; they were observed
+in compact configurations (from the archive pad lists) and are grouped with C2.
+
+Configs in `keys/configs.txt`: `12m_c5` and `12m_c2` image one configuration; `12m` and
+`12m+7m` combine both, with `'requires':['12m_c5|12m_c2']` so a galaxy with only one
+configuration delivered so far (currently all of them) is still imaged.
 
 ## Kept but commented out in `keys/ms_file_key.txt`
 
@@ -57,7 +75,8 @@ Totals: 19 12m and 104 7m measurement sets, 9 TP data sets.
   small mosaics (~3' field) may not match the field of view of the other data.
 
 Not listed: 2025.1.01648.S NGC 1672 TM1 (X3833/X216) and NGC 4321 TM1 (X3833/X22a), which are
-QA2 not passed with no data delivered.
+QA2 not passed with no data delivered; add them as `12m_c5`. Not in the archive yet: NGC 1365
+TM1 (`12m_c5`) and NGC 4303 TM2 (`12m_c2`).
 
 ## Checks still needed after restoring the data
 
@@ -76,13 +95,14 @@ QA2 not passed with no data delivered.
   `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
 - Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
   post-processed, but not used by the single-dish and derived steps.
-- `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`; `12m`, `12m+tp`, `7m` and
-  `7m+tp` are also defined.
+- `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`; `12m`, `12m_c5`, `12m_c2`,
+  `12m+tp`, `7m` and `7m+tp` are also defined.
 - Imaging with the PHANGS-ALMA CO(2-1) clean masks `<galaxy>_7m+tp_co21_strictmask.fits` (all five
   must be in `cleanmasks/`) and no single-scale mask, as for NGC 4254 and NGC 4321.
-- Derived products: 150 pc, 1 kpc, 2.1 kpc for 12m+7m(+tp); 2.1 kpc and 23" for 7m(+tp).
+- Derived products: 150 pc, 1 kpc, 2.1 kpc for 12m+7m(+tp), 12m_c5 and 12m_c2; 2.1 kpc and 23" for 7m(+tp).
 
-Still to tune: clean scales (12m+7m uses [0, 2.5, 5, 10] arcsec), derived resolutions. Until
+Still to tune: clean scales (all 12m configs use [0, 2.5, 5, 10] arcsec; `12m_c5` alone may want
+smaller scales), derived resolutions. Until
 2025.1.01648.S observes NGC 1097, its `12m+7m` products contain 7m data only.
 
 ## Layout on scicomp1 and run

@@ -75,6 +75,10 @@
 # Cycle 1-2 data (2012.1.00001.S, 2013.1.00634.S) are assumed to restore as
 # *.ms.split.cal, as in the PHANGS-ALMA keys for those cycles. Verify both with
 # check_inputs.py after restoring.
+# 12m array tags = configuration from the Observing Tool (see configs.txt): 12m_c5 =
+# 2025.1.01648.S TM1 (C-5), 12m_c2 = 2025.1.01648.S TM2 (C-2) plus the compact older
+# NGC 4321 12m data. Each configuration can be imaged alone (configs 12m_c5, 12m_c2) or
+# combined (12m, 12m+7m).
 # Staging uses require_full_line_coverage=True, so data sets that cover only some
 # of the lines are used only for those lines.
 
@@ -82,11 +86,11 @@
 # NGC1097
 # ======================================================================
 
-# 2012.1.00001.S 12m: NGC1097_89_12m_C32-5 (Cycle 1), QA2 Pass, public; HCN/HCO+ only (0.8 km/s), 1.3" [uid://A002/X5ce05d/X1d6] (2 EBs) [PI: Sheth]
+# 2012.1.00001.S 12m (needs array tag 12m_c5 or 12m_c2 if re-enabled; observed longest baselines 560-780 m): NGC1097_89_12m_C32-5 (Cycle 1), QA2 Pass, public; HCN/HCO+ only (0.8 km/s), 1.3" [uid://A002/X5ce05d/X1d6] (2 EBs) [PI: Sheth]
 # ngc1097	2012.1.00001.S	all	12m	1	2012.1.00001.S/science_goal.uid___A002_X5ce05d_X1d4/group.uid___A002_X5ce05d_X1d5/member.uid___A002_X5ce05d_X1d6/calibrated/uid___A002_X839000_X80.ms.split.cal
 # ngc1097	2012.1.00001.S	all	12m	2	2012.1.00001.S/science_goal.uid___A002_X5ce05d_X1d4/group.uid___A002_X5ce05d_X1d5/member.uid___A002_X5ce05d_X1d6/calibrated/uid___A002_X85b7b2_X663.ms.split.cal
 
-# 2012.1.00001.S 12m: NGC1097_110_12m_C32-5 (Cycle 1), QA2 Pass, public; CS only (0.8 km/s), 0.9" [uid://A002/X5a9a13/X7b7] (3 EBs) [PI: Sheth]
+# 2012.1.00001.S 12m (needs array tag 12m_c5 or 12m_c2 if re-enabled; observed longest baselines 560-780 m): NGC1097_110_12m_C32-5 (Cycle 1), QA2 Pass, public; CS only (0.8 km/s), 0.9" [uid://A002/X5a9a13/X7b7] (3 EBs) [PI: Sheth]
 # ngc1097	2012.1.00001.S	all	12m	3	2012.1.00001.S/science_goal.uid___A002_X5a9a13_X7b5/group.uid___A002_X5a9a13_X7b6/member.uid___A002_X5a9a13_X7b7/calibrated/uid___A002_X877956_X12bd.ms.split.cal
 # ngc1097	2012.1.00001.S	all	12m	4	2012.1.00001.S/science_goal.uid___A002_X5a9a13_X7b5/group.uid___A002_X5a9a13_X7b6/member.uid___A002_X5a9a13_X7b7/calibrated/uid___A002_Xa0b40d_X1197.ms.split.cal
 # ngc1097	2012.1.00001.S	all	12m	5	2012.1.00001.S/science_goal.uid___A002_X5a9a13_X7b5/group.uid___A002_X5a9a13_X7b6/member.uid___A002_X5a9a13_X7b7/calibrated/uid___A002_Xa13953_X28f9.ms.split.cal
@@ -112,9 +116,9 @@ ngc1097	2018.1.01171.S	all	tp	1	2018.1.01171.S/science_goal.uid___A001_X133d_X40
 # NGC1365
 # ======================================================================
 
-# 2025.1.01648.S 12m: NGC_1365_a_03_TM2, QA2 Pass [uid://A001/X3833/X20e] (2 EBs) [PI: Neumann]
-ngc1365	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X20e/calibrated/uid___A002_X135387b_X11fe1.ms
-ngc1365	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X20e/calibrated/uid___A002_X1363b1e_X2e1.ms
+# 2025.1.01648.S 12m, array tag 12m_c2 (C-2): NGC_1365_a_03_TM2, QA2 Pass [uid://A001/X3833/X20e] (2 EBs) [PI: Neumann]
+ngc1365	2025.1.01648.S	all	12m_c2	1	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X20e/calibrated/uid___A002_X135387b_X11fe1.ms
+ngc1365	2025.1.01648.S	all	12m_c2	2	2025.1.01648.S/science_goal.uid___A001_X3833_X20a/group.uid___A001_X3833_X20b/member.uid___A001_X3833_X20e/calibrated/uid___A002_X1363b1e_X2e1.ms
 
 # 2019.2.00134.S 7m: ALMOND 7m (5 EBs) [PI: Usero]
 ngc1365	2019.2.00134.S	all	7m	1	2019.2.00134.S/science_goal.uid___A001_X14c3_X103f/group.uid___A001_X14c3_X1040/member.uid___A001_X14c3_X1041/calibrated/uid___A002_Xe5e068_X17af.ms
@@ -139,9 +143,9 @@ ngc1365	2025.1.01648.S	all	tp	2	2025.1.01648.S/science_goal.uid___A001_X3833_X20
 # NGC1672
 # ======================================================================
 
-# 2025.1.01648.S 12m: NGC_1672_a_03_TM2, QA2 Pass [uid://A001/X3833/X218] (2 EBs) [PI: Neumann]
-ngc1672	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X218/calibrated/uid___A002_X136804d_X3348.ms
-ngc1672	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X218/calibrated/uid___A002_X136804d_X393d.ms
+# 2025.1.01648.S 12m, array tag 12m_c2 (C-2): NGC_1672_a_03_TM2, QA2 Pass [uid://A001/X3833/X218] (2 EBs) [PI: Neumann]
+ngc1672	2025.1.01648.S	all	12m_c2	1	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X218/calibrated/uid___A002_X136804d_X3348.ms
+ngc1672	2025.1.01648.S	all	12m_c2	2	2025.1.01648.S/science_goal.uid___A001_X3833_X214/group.uid___A001_X3833_X215/member.uid___A001_X3833_X218/calibrated/uid___A002_X136804d_X393d.ms
 
 # 2017.1.00230.S 7m: ALMOND 7m (9 EBs) [PI: Leroy]
 ngc1672	2017.1.00230.S	all	7m	1	2017.1.00230.S/science_goal.uid___A001_X12ce_X74/group.uid___A001_X12ce_X75/member.uid___A001_X12ce_X76/calibrated/uid___A002_Xca6c94_X1251.ms
@@ -181,9 +185,9 @@ ngc1672	2025.1.01648.S	all	tp	3	2025.1.01648.S/science_goal.uid___A001_X3833_X21
 # NGC4303
 # ======================================================================
 
-# 2025.1.01648.S 12m: NGC_4303_b_03_TM1, QA2 Pass [uid://A001/X3873/X65e] (2 EBs) [PI: Neumann]
-ngc4303	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X65e/calibrated/uid___A002_X13ab10e_X7094.ms
-ngc4303	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X65e/calibrated/uid___A002_X13ad65d_Xf4b5.ms
+# 2025.1.01648.S 12m, array tag 12m_c5 (C-5): NGC_4303_b_03_TM1, QA2 Pass [uid://A001/X3873/X65e] (2 EBs) [PI: Neumann]
+ngc4303	2025.1.01648.S	all	12m_c5	1	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X65e/calibrated/uid___A002_X13ab10e_X7094.ms
+ngc4303	2025.1.01648.S	all	12m_c5	2	2025.1.01648.S/science_goal.uid___A001_X3873_X65c/group.uid___A001_X3873_X65d/member.uid___A001_X3873_X65e/calibrated/uid___A002_X13ad65d_Xf4b5.ms
 
 # 2019.2.00134.S 7m: ALMOND 7m (2 EBs) [PI: Usero]
 ngc4303	2019.2.00134.S	all	7m	1	2019.2.00134.S/science_goal.uid___A001_X14c3_X1057/group.uid___A001_X14c3_X1058/member.uid___A001_X14c3_X1059/calibrated/uid___A002_Xe7fc4b_X77e3.ms
@@ -213,26 +217,26 @@ ngc4303	2025.1.01648.S	all	tp	3	2025.1.01648.S/science_goal.uid___A001_X3873_X65
 # NGC4321
 # ======================================================================
 
-# 2013.1.00634.S 12m: NGC_4321_a_03_TE (Cycle 2), QA2 Pass, public; HCN/HCO+/CS (3.8 km/s) [uid://A001/X144/X9a] (1 EBs) [PI: Leroy]
-ngc4321	2013.1.00634.S	NGC_4321	12m	1	2013.1.00634.S/science_goal.uid___A001_X144_X98/group.uid___A001_X144_X99/member.uid___A001_X144_X9a/calibrated/uid___A002_X9a03fb_X10ae.ms.split.cal
+# 2013.1.00634.S 12m, array tag 12m_c2 (compact, longest baseline ~350 m): NGC_4321_a_03_TE (Cycle 2), QA2 Pass, public; HCN/HCO+/CS (3.8 km/s) [uid://A001/X144/X9a] (1 EBs) [PI: Leroy]
+ngc4321	2013.1.00634.S	NGC_4321	12m_c2	1	2013.1.00634.S/science_goal.uid___A001_X144_X98/group.uid___A001_X144_X99/member.uid___A001_X144_X9a/calibrated/uid___A002_X9a03fb_X10ae.ms.split.cal
 
-# 2013.1.00634.S 12m: NGC_4321_b_03_TE (Cycle 2), QA2 Pass, public; CS only [uid://A001/X144/Xaa] (1 EBs) [PI: Leroy]
-ngc4321	2013.1.00634.S	NGC_4321	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa8/group.uid___A001_X144_Xa9/member.uid___A001_X144_Xaa/calibrated/uid___A002_X9a3e71_X2b2c.ms.split.cal
+# 2013.1.00634.S 12m, array tag 12m_c2 (compact, longest baseline ~350 m): NGC_4321_b_03_TE (Cycle 2), QA2 Pass, public; CS only [uid://A001/X144/Xaa] (1 EBs) [PI: Leroy]
+ngc4321	2013.1.00634.S	NGC_4321	12m_c2	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa8/group.uid___A001_X144_Xa9/member.uid___A001_X144_Xaa/calibrated/uid___A002_X9a3e71_X2b2c.ms.split.cal
 
-# 2017.1.00815.S 12m: 2017.1.00815.S 12m TM1 (as ngc4321) (9 EBs) [PI: Gallagher]
-ngc4321	2017.1.00815.S	all	12m	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X454b.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	2	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X4d82.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	3	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce574d_X453.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	4	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd81670_X13fce.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	5	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd81670_X1482c.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	6	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X12059.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	7	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X17ac.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	8	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X2063.ms.split.cal
-ngc4321	2017.1.00815.S	all	12m	9	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_Xa7bd.ms.split.cal
+# 2017.1.00815.S 12m, array tag 12m_c2 (compact, longest baseline ~360 m): 2017.1.00815.S 12m TM1 (as ngc4321) (9 EBs) [PI: Gallagher]
+ngc4321	2017.1.00815.S	all	12m_c2	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X454b.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	2	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X4d82.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	3	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce574d_X453.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	4	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd81670_X13fce.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	5	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd81670_X1482c.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	6	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X12059.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	7	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X17ac.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	8	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X2063.ms.split.cal
+ngc4321	2017.1.00815.S	all	12m_c2	9	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_Xa7bd.ms.split.cal
 
-# 2025.1.01648.S 12m: NGC_4321_a_03_TM2, QA2 Pass [uid://A001/X3833/X22c] (2 EBs) [PI: Neumann]
-ngc4321	2025.1.01648.S	all	12m	1	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22c/calibrated/uid___A002_X142afa3_X19eae.ms
-ngc4321	2025.1.01648.S	all	12m	2	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22c/calibrated/uid___A002_X1430c9d_X7bd1.ms
+# 2025.1.01648.S 12m, array tag 12m_c2 (C-2): NGC_4321_a_03_TM2, QA2 Pass [uid://A001/X3833/X22c] (2 EBs) [PI: Neumann]
+ngc4321	2025.1.01648.S	all	12m_c2	1	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22c/calibrated/uid___A002_X142afa3_X19eae.ms
+ngc4321	2025.1.01648.S	all	12m_c2	2	2025.1.01648.S/science_goal.uid___A001_X3833_X228/group.uid___A001_X3833_X229/member.uid___A001_X3833_X22c/calibrated/uid___A002_X1430c9d_X7bd1.ms
 
 # 2017.1.00815.S 7m: ALMOND 7m (54 EBs) [PI: Gallagher]
 ngc4321	2017.1.00815.S	all	7m	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc5a30f_X35dd.ms

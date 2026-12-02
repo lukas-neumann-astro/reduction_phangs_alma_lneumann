@@ -56,7 +56,9 @@ line_products = [
 ]
 interf_configs = [
     "12m+7m",
-    # "12m",
+    # "12m",     # 12m only, both configurations
+    # "12m_c4",  # 12m extended configuration only (TM1, C-4)
+    # "12m_c1",  # 12m compact configuration only (TM2, C-1; no data in the key yet)
     # "7m",
 ]
 feather_configs = [
