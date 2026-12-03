@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-02 10:47) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-03 13:12) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -12,11 +12,11 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 
 | Project | Stage cells | done | running | failed | todo | Done (%) |
 |---|---|---|---|---|---|---|
-| almond | 850 | 60 | 241 | 0 | 549 | 7.1% |
-| bars_densegas | 442 | 2 | 10 | 0 | 430 | 0.5% |
-| ngc2903_densegas | 78 | 3 | 0 | 0 | 75 | 3.8% |
+| almond | 850 | 60 | 265 | 0 | 525 | 7.1% |
+| bars_densegas | 442 | 2 | 14 | 0 | 426 | 0.5% |
+| ngc2903_densegas | 102 | 4 | 13 | 0 | 85 | 3.9% |
 | ngc4254_densegas | 102 | 3 | 2 | 0 | 97 | 2.9% |
-| ngc4321_densegas | 78 | 3 | 0 | 0 | 75 | 3.8% |
+| ngc4321_densegas | 78 | 3 | 1 | 0 | 74 | 3.8% |
 
 **How to use**
 
@@ -32,9 +32,11 @@ Imaging = PHANGS TP pipeline for singledish rows, imaging for interferometer row
 
 Post-processing is not tracked yet.
 
+Project ID(s) = ALMA projects of the data used for the row (active ms_file_key entries; for configuration rows without data yet also the expected, not yet delivered data).
+
 Rows exist only where the galaxy has data for every array of the configuration (from the ms_file_key of each project).
 
-12m in bars_densegas / ngc4254_densegas: one row per 12m configuration (12m_c5/12m_c2, 12m_c4/12m_c1 = Observing Tool C-5/C-2, C-4/C-1) with Download and Calibration;
+12m in bars_densegas / ngc4254_densegas / ngc2903_densegas: one row per 12m configuration (12m_c5/12m_c2, 12m_c4/12m_c1, 12m_c4/12m_c2) with Download and Calibration;
 
   the 12m row combines both configurations (imaging only). Configuration rows are listed before their data arrive (see Notes).
 
@@ -47,174 +49,176 @@ Summary counts update automatically.
 
 _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 
-| Target | Config | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ngc0628 | TP | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-01 | single-dish step running (HCN only) after the utilsSingleDish NumPy 2 patch (solved and merged by 01.12.26) |
-| ngc0628 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc0628 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1097 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1097 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1097 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1365 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1365 | 7m | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1365 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1385 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1385 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1385 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1511 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1511 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1511 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1546 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1546 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1546 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1566 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1566 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1566 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1672 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1672 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1672 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1792 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1792 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1792 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc2566 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc2566 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc2566 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc2903 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc2903 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc2903 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc2997 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc2997 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc2997 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc3059 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc3059 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc3059 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc3521 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc3521 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc3521 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc3621 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc3621 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc3621 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4303 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc4303 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc4303 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc4321 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc4321 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4535 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc4535 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc4535 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4536 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc4536 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc4536 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4569 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc4569 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc4569 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4826 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc4826 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc4826 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc5248 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc5248 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc5248 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc5643 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc5643 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc5643 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc6300 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc6300 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc6300 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc7496 | TP | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc7496 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc7496 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ngc0628 | TP | 2017.1.00230.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-01 | single-dish step running (HCN only) after the utilsSingleDish NumPy 2 patch (solved and merged by 01.12.26) |
+| ngc0628 | 7m | 2017.1.00230.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc0628 | 7m+tp | 2017.1.00230.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1097 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1097 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1097 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1365 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1365 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
+| ngc1365 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1385 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1385 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1385 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1511 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1511 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1511 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1546 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1546 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1546 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1566 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1566 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1566 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1672 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1672 | 7m | 2017.1.00230.S, 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1672 | 7m+tp | 2017.1.00230.S, 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1792 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc1792 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1792 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc2566 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc2566 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2566 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc2903 | TP | 2017.1.00230.S, 2021.1.00740.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc2903 | 7m | 2017.1.00230.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 7m+tp | 2017.1.00230.S, 2021.1.00740.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc2997 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc2997 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2997 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc3059 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc3059 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc3059 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc3521 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc3521 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc3521 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc3621 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc3621 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc3621 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4303 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc4303 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4303 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | TP | 2017.1.00815.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc4321 | 7m | 2017.1.00815.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4321 | 7m+tp | 2017.1.00815.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4535 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc4535 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4535 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4536 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc4536 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4536 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4569 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc4569 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4569 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4826 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc4826 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4826 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc5248 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc5248 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc5248 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc5643 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc5643 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc5643 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc6300 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc6300 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc6300 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc7496 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
+| ngc7496 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc7496 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 
 
 ## bars_densegas
 
 _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 
-| Target | Config | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ngc1097 | TP | singledish | ✅ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 |  |
-| ngc1097 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc1097 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1365 | TP | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
-| ngc1365 | 7m | interferometer | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
-| ngc1365 | 12m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1365 | 12m_c5 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 not in the archive yet |
-| ngc1365 | 12m_c2 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1365 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1365 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1365 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1365 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1672 | TP | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2018.1.01171.S; still needed: 2025.1.01648.S |
-| ngc1672 | 7m | interferometer | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2017.1.00230.S, 2018.1.01171.S; still needed: 2025.1.01648.S |
-| ngc1672 | 12m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1672 | 12m_c5 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 observed, QA2 not passed yet (not in key) |
-| ngc1672 | 12m_c2 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1672 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1672 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1672 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1672 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4303 | TP | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
-| ngc4303 | 7m | interferometer | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
-| ngc4303 | 12m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4303 | 12m_c5 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4303 | 12m_c2 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM2 not in the archive yet |
-| ngc4303 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4303 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4303 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4303 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | TP | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2017.1.00815.S; still needed: 2025.1.01648.S |
-| ngc4321 | 7m | interferometer | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2017.1.00815.S; still needed: 2025.1.01648.S |
-| ngc4321 | 12m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4321 | 12m_c5 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 observed, QA2 not passed yet (not in key) |
-| ngc4321 | 12m_c2 | interferometer | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2017.1.00815.S; still needed: 2013.1.00634.S, 2025.1.01648.S |
-| ngc4321 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4321 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ngc1097 | TP | 2018.1.01171.S | singledish | ✅ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 |  |
+| ngc1097 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1097 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1365 | TP | 2019.2.00134.S, 2025.1.01648.S | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
+| ngc1365 | 7m | 2019.2.00134.S, 2025.1.01648.S | interferometer | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
+| ngc1365 | 12m | 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc1365 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 not in the archive yet |
+| ngc1365 | 12m_c2 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc1365 | 12m+7m | 2019.2.00134.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc1365 | 7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1365 | 12m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1365 | 12m+7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1672 | TP | 2018.1.01171.S, 2025.1.01648.S | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2018.1.01171.S; still needed: 2025.1.01648.S |
+| ngc1672 | 7m | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | interferometer | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 | downloaded: 2017.1.00230.S, 2018.1.01171.S; still needed: 2025.1.01648.S; calibration of the ALMOND-project 7m data running |
+| ngc1672 | 12m | 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc1672 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 observed, QA2 not passed yet (not in key) |
+| ngc1672 | 12m_c2 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc1672 | 12m+7m | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc1672 | 7m+tp | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1672 | 12m+tp | 2018.1.01171.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1672 | 12m+7m+tp | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4303 | TP | 2019.2.00134.S, 2025.1.01648.S | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
+| ngc4303 | 7m | 2019.2.00134.S, 2025.1.01648.S | interferometer | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S; calibration of the ALMOND-project 7m data running |
+| ngc4303 | 12m | 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4303 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4303 | 12m_c2 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM2 not in the archive yet |
+| ngc4303 | 12m+7m | 2019.2.00134.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4303 | 7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4303 | 12m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4303 | 12m+7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | TP | 2017.1.00815.S, 2025.1.01648.S | singledish | 🔄 | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2017.1.00815.S; still needed: 2025.1.01648.S |
+| ngc4321 | 7m | 2017.1.00815.S, 2025.1.01648.S | interferometer | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 | downloaded: 2017.1.00815.S; still needed: 2025.1.01648.S; calibration of the ALMOND-project 7m data running |
+| ngc4321 | 12m | 2013.1.00634.S, 2017.1.00815.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4321 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 observed, QA2 not passed yet (not in key) |
+| ngc4321 | 12m_c2 | 2013.1.00634.S, 2017.1.00815.S, 2025.1.01648.S | interferometer | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 | downloaded: 2017.1.00815.S; still needed: 2013.1.00634.S, 2025.1.01648.S |
+| ngc4321 | 12m+7m | 2013.1.00634.S, 2017.1.00815.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4321 | 7m+tp | 2017.1.00815.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | 12m+tp | 2013.1.00634.S, 2017.1.00815.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | 12m+7m+tp | 2013.1.00634.S, 2017.1.00815.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 
 
 ## ngc2903_densegas
 
 _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 
-| Target | Config | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ngc2903 | TP | singledish | ✅ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 |  |
-| ngc2903 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc2903 | 12m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-02 |  |
-| ngc2903 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc2903 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc2903 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc2903 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ngc2903 | TP | 2017.1.00230.S, 2021.1.00740.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-03 |  |
+| ngc2903 | 7m | 2017.1.00230.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 12m | 2018.1.01695.S, 2021.1.00740.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 12m_c4 | 2018.1.01695.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 12m_c2 | 2018.1.01695.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 12m+7m | 2017.1.00230.S, 2018.1.01695.S, 2021.1.00740.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc2903 | 7m+tp | 2017.1.00230.S, 2021.1.00740.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc2903 | 12m+tp | 2017.1.00230.S, 2018.1.01695.S, 2021.1.00740.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc2903 | 12m+7m+tp | 2017.1.00230.S, 2018.1.01695.S, 2021.1.00740.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 
 
 ## ngc4254_densegas
 
 _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 
-| Target | Config | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ngc4254 | TP | singledish | ✅ | – | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4254 | 7m | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4254 | 12m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | Dec 1: issue with postprocessing (SD needed) |
-| ngc4254 | 12m_c4 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4254 | 12m_c1 | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM2 observed 2026-11-13, QA2 not passed yet (not in key) |
-| ngc4254 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4254 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4254 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4254 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ngc4254 | TP | 2024.1.01512.S | singledish | ✅ | – | 🔄 | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4254 | 7m | 2024.1.01512.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4254 | 12m | 2024.1.01512.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | Dec 1: issue with postprocessing (SD needed) |
+| ngc4254 | 12m_c4 | 2024.1.01512.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4254 | 12m_c1 | 2024.1.01512.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM2 observed 2026-11-13, QA2 not passed yet (not in key) |
+| ngc4254 | 12m+7m | 2024.1.01512.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4254 | 7m+tp | 2024.1.01512.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4254 | 12m+tp | 2024.1.01512.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4254 | 12m+7m+tp | 2024.1.01512.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 
 
 ## ngc4321_densegas
 
 _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 
-| Target | Config | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ngc4321 | TP | singledish | ✅ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | 7m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4321 | 12m | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4321 | 12m+7m | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc4321 | 7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | 12m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | 12m+7m+tp | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ngc4321 | TP | 2017.1.00815.S | singledish | ✅ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | 7m | 2017.1.00815.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc4321 | 12m | 2013.1.00634.S, 2017.1.00815.S | interferometer | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4321 | 12m+7m | 2013.1.00634.S, 2017.1.00815.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
+| ngc4321 | 7m+tp | 2017.1.00815.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | 12m+tp | 2013.1.00634.S, 2017.1.00815.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc4321 | 12m+7m+tp | 2013.1.00634.S, 2017.1.00815.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |

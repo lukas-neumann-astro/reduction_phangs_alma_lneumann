@@ -1,4 +1,4 @@
-# Check that the Markdown quick views (densegas_imaging_*.md) match the spreadsheets.
+# Check that the Markdown quick views (bookkeeping/densegas_imaging_*.md) match the spreadsheets.
 # The views are regenerated locally by the pre-commit hook (.githooks/pre-commit); this
 # workflow only checks and never pushes, so local main never falls behind because of it.
 name: Spreadsheet quick views
@@ -6,8 +6,8 @@ name: Spreadsheet quick views
 on:
   push:
     paths:
-      - '*.xlsx'
-      - '*.md'
+      - 'bookkeeping/*.xlsx'
+      - 'bookkeeping/*.md'
       - 'tools/xlsx_to_markdown.py'
       - '.github/workflows/xlsx_to_markdown.yml'
   pull_request:
@@ -30,11 +30,11 @@ jobs:
         run: pip install openpyxl
 
       - name: Regenerate quick views
-        run: python tools/xlsx_to_markdown.py densegas_imaging_*.xlsx
+        run: python tools/xlsx_to_markdown.py bookkeeping/densegas_imaging_*.xlsx
 
       - name: Check they are up to date
         run: |
-          if ! git diff --exit-code -- 'densegas_imaging_*.md'; then
-            echo "::error::The quick views are out of date. Run 'python tools/xlsx_to_markdown.py densegas_imaging_*.xlsx' and commit the .md files (or enable the hook: git config core.hooksPath .githooks)."
+          if ! git diff --exit-code -- 'bookkeeping/densegas_imaging_*.md'; then
+            echo "::error::The quick views are out of date. Run 'python tools/xlsx_to_markdown.py bookkeeping/densegas_imaging_*.xlsx' and commit the .md files (or enable the hook: git config core.hooksPath .githooks)."
             exit 1
           fi

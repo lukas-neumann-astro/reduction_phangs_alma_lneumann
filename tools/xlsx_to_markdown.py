@@ -11,8 +11,8 @@ those are used. Otherwise the formulas used in these workbooks (COUNTIF, COUNTIF
 SUMIFS, COUNTA, SUMPRODUCT(1/COUNTIF), IF, IFERROR/INDEX/MATCH) are evaluated here.
 
 Usage (needs openpyxl):
-    python xlsx_to_markdown.py ../densegas_imaging_progress.xlsx ../densegas_imaging_bookkeeping.xlsx
-Writes ../densegas_imaging_progress.md etc. next to each workbook. Rerun after editing.
+    python xlsx_to_markdown.py ../bookkeeping/densegas_imaging_progress.xlsx ../bookkeeping/densegas_imaging_bookkeeping.xlsx
+Writes ../bookkeeping/densegas_imaging_progress.md etc. next to each workbook. Rerun after editing.
 """
 import datetime
 import os

@@ -8,7 +8,7 @@ ALMOND: Band 3, 4 spectral windows with 976.56 kHz channels (~3.3 km/s), HCN + H
 
 ## Progress
 
-Reduction status is tracked in the `ngc4254_densegas` tab of `../../densegas_imaging_progress.xlsx`
+Reduction status is tracked in the `ngc4254_densegas` tab of `../../bookkeeping/densegas_imaging_progress.xlsx`
 (open it in Google Sheets or Excel): one row per galaxy and array
 configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
 (Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI
@@ -17,7 +17,7 @@ feathering for the +TP rows). Post-processing is not tracked yet. Values: `todo`
 `failed` (dropdown); grey = stage does not apply to that row. Rows only exist where the target has
 data for every array in the configuration.
 
-## Data (archive status 2026-11-27, 7m updated 2026-12-01, see `../../densegas_imaging_bookkeeping.xlsx`)
+## Data (archive status 2026-11-27, 7m updated 2026-12-01, see `../../bookkeeping/densegas_imaging_bookkeeping.xlsx`)
 
 Main project 2024.1.01512.S, PI Lukas Neumann ("A Deep, Full-Galaxy Dense Gas Map of M99").
 The archive also lists 2026.1.00823.S (a resubmission of this project, discontinued in favour of

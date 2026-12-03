@@ -9,7 +9,7 @@ otherwise with the standard library.
 
 What it downloads:
 
-- Only members listed in `../densegas_imaging_bookkeeping.xlsx` (`All data` tab).
+- Only members listed in `../bookkeeping/densegas_imaging_bookkeeping.xlsx` (`All data` tab).
 - By default only members with QA2 `Pass` that appear as an active row in at least one
   `*/imaging_scripts/keys/ms_file_key.txt`. Data you commented out in the keys, SemiPass and
   not-passed data are skipped and listed with the reason. Use `--include-commented`,
@@ -116,7 +116,7 @@ Writes a Markdown quick view of a workbook (one `.md` next to each `.xlsx`, one 
 so GitHub can show the bookkeeping and progress tables directly:
 
 ```bash
-python tools/xlsx_to_markdown.py densegas_imaging_progress.xlsx densegas_imaging_bookkeeping.xlsx
+python tools/xlsx_to_markdown.py bookkeeping/densegas_imaging_*.xlsx
 ```
 
 Progress statuses are shown as ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable. Formula

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Download the ALMA data of one or more projects into the ms_root tree used by the keys.
 
-Only members listed in ../densegas_imaging_bookkeeping.xlsx ('All data' tab) are considered. By default a
+Only members listed in ../bookkeeping/densegas_imaging_bookkeeping.xlsx ('All data' tab) are considered. By default a
 member is downloaded when
   - its QA2 status in the bookkeeping file is 'Pass', and
   - it appears as an active (not commented-out) row in at least one
@@ -38,7 +38,7 @@ import tarfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT_BOOKKEEPING = os.path.join(ROOT, "densegas_imaging_bookkeeping.xlsx")
+DEFAULT_BOOKKEEPING = os.path.join(ROOT, "bookkeeping", "densegas_imaging_bookkeeping.xlsx")
 DEFAULT_KEYS = os.path.join(ROOT, "*", "imaging_scripts", "keys", "ms_file_key.txt")
 MIRRORS = {
     "eso": "https://almascience.eso.org",

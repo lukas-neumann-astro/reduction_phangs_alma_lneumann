@@ -14,7 +14,7 @@ channels). Some added data sets cover only HCN/HCO+ or only CS. Staging runs wit
 
 ## Progress
 
-Reduction status is tracked in the `bars_densegas` tab of `../../densegas_imaging_progress.xlsx`
+Reduction status is tracked in the `bars_densegas` tab of `../../bookkeeping/densegas_imaging_progress.xlsx`
 (open it in Google Sheets or Excel): one row per galaxy and array
 configuration (TP, 7m, 12m, 12m+7m, then the +TP feathers), with one column per stage
 (Download = raw + auxiliary data for singledish and single-array rows; Calibration = scriptForPI

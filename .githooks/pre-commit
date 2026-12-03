@@ -3,14 +3,14 @@
 # and add them to the same commit. Enable once per clone:  git config core.hooksPath .githooks
 # Python: $XLSX_MD_PYTHON, else python / python3 from PATH; needs openpyxl (pip install openpyxl).
 # Skip once with: git commit --no-verify
-git diff --cached --name-only --diff-filter=ACMR | grep -Eq '^([^/]+\.xlsx|tools/xlsx_to_markdown\.py)$' || exit 0
+git diff --cached --name-only --diff-filter=ACMR | grep -Eq '^(bookkeeping/[^/]+\.xlsx|tools/xlsx_to_markdown\.py)$' || exit 0
 
 PY=""
 for p in "$XLSX_MD_PYTHON" python python3; do
     [ -n "$p" ] && command -v "$p" >/dev/null 2>&1 && "$p" -c 'import openpyxl' 2>/dev/null && { PY=$p; break; }
 done
 if [ -z "$PY" ]; then
-    echo "pre-commit: no Python with openpyxl found; cannot regenerate densegas_imaging_*.md." >&2
+    echo "pre-commit: no Python with openpyxl found; cannot regenerate bookkeeping/densegas_imaging_*.md." >&2
     echo "  Install it (pip install openpyxl), set XLSX_MD_PYTHON=/path/to/python, or commit with --no-verify." >&2
     exit 1
 fi
@@ -18,10 +18,11 @@ fi
 # convert the staged version of each workbook, so unstaged edits do not leak into the .md
 tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
-for f in densegas_imaging_*.xlsx; do
-    git show ":$f" > "$tmp/$f" 2>/dev/null || continue
-    "$PY" tools/xlsx_to_markdown.py "$tmp/$f" >/dev/null || exit 1
-    cp "$tmp/${f%.xlsx}.md" "${f%.xlsx}.md"
+for f in bookkeeping/densegas_imaging_*.xlsx; do
+    b=$(basename "$f")
+    git show ":$f" > "$tmp/$b" 2>/dev/null || continue
+    "$PY" tools/xlsx_to_markdown.py "$tmp/$b" >/dev/null || exit 1
+    cp "$tmp/${b%.xlsx}.md" "${f%.xlsx}.md"
     git add "${f%.xlsx}.md"
 done
 echo "pre-commit: regenerated and staged the spreadsheet quick views."
