@@ -54,10 +54,24 @@ interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
 
 feather_config  7m+tp   {'interf_config':'7m'}
 
-interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
-interf_config   12m    {'array_tags':['12m']}
+# 12m data come in two configurations (TM1, TM2) in both 2018.1.01695.S and 2021.1.00740.S.
+# Array tags (ms_file_key.txt) name the configuration, from the antenna pads in the archive
+# (no Observing Tool configuration on record):
+#   12m_c4  extended: TM1 of both projects (C-4, longest baselines 0.78-0.98 km)
+#   12m_c2  compact:  TM2 of both projects (C-2, longest baselines 0.31-0.36 km)
+# 'requires' with '|' means either configuration is enough for 12m and 12m+7m.
+interf_config   12m_c4    {'array_tags':['12m_c4']}
+interf_config   12m_c4    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
 
-interf_config   12m+7m    {'array_tags':['12m','7m']}
+interf_config   12m_c2    {'array_tags':['12m_c2']}
+interf_config   12m_c2    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+
+interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m    {'array_tags':['12m_c4','12m_c2']}
+interf_config   12m    {'requires':['12m_c4|12m_c2']}
+
+interf_config   12m+7m    {'array_tags':['12m_c4','12m_c2','7m']}
+interf_config   12m+7m    {'requires':['12m_c4|12m_c2','7m']}
 interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
 
 feather_config  12m+7m+tp   {'interf_config':'12m+7m'}

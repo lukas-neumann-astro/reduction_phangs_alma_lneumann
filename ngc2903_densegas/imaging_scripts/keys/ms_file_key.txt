@@ -59,44 +59,47 @@
 # 2018.1.01695.S (group uid://A001/X133d/X4015, identical tuning). Combined with the
 # ALMOND 7m/TP data of 2017.1.00230.S. The 2021.1.00740.S 7m/TP data are also used in
 # the ALMOND keys. Archive status on 2026-11-27:
-#   2021.1.00740.S  12m TM1 X1590/X1ce8  Pass, public, CASA 6.2.1.7                 -> used (10 EBs) [PI: Barnes]
-#   2021.1.00740.S  12m TM2 X1590/X1cea  Pass, public, CASA 6.5.4.9 (selfcal recipe)  -> used (5 EBs) [PI: Barnes]
+#   2021.1.00740.S  12m TM1 X1590/X1ce8  Pass, public, CASA 6.2.1.7                 -> used (10 EBs), 12m_c4 [PI: Barnes]
+#   2021.1.00740.S  12m TM2 X1590/X1cea  Pass, public, CASA 6.5.4.9 (selfcal recipe)  -> used (5 EBs), 12m_c2 [PI: Barnes]
 #   2021.1.00740.S  7m      X1590/X1cec  Pass, public, CASA 6.2.1.7                 -> used (27 EBs; also in ALMOND keys) [PI: Barnes]
 #   2021.1.00740.S  TP      X1590/X1cee  Pass, public, CASA 6.2.1.7                 -> used (also in ALMOND keys) [PI: Barnes]
-#   2018.1.01695.S  12m TM1 X133d/X4016  Pass, public                               -> used (3 EBs) [PI: Bigiel]
-#   2018.1.01695.S  12m TM2 X133d/X4018  Pass, public                               -> used (2 EBs) [PI: Bigiel]
+#   2018.1.01695.S  12m TM1 X133d/X4016  Pass, public                               -> used (3 EBs), 12m_c4 [PI: Bigiel]
+#   2018.1.01695.S  12m TM2 X133d/X4018  Pass, public                               -> used (2 EBs), 12m_c2 [PI: Bigiel]
 #   2017.1.00230.S  7m      X12ce/X7c    Pass, public, CASA 5.4.0-70                -> used (9 EBs, as ALMOND) [PI: Leroy]
 #   2017.1.00230.S  TP      X12ce/X7e    Pass, public, CASA 5.4.0-68                -> used (as ALMOND) [PI: Leroy]
+# 12m array tags = configuration: 12m_c4 = TM1 (C-4), 12m_c2 = TM2 (C-2) in both projects, from the
+# antenna pads in the archive (longest baselines 0.78-0.98 km and 0.31-0.36 km; no Observing Tool
+# configuration on record). See configs.txt.
 # 12m file names as restored on alcina (Ashley Barnes' NGC 2903 key; TM2 of 2021 as
 # *.ms.split.cal). All 12m EB lists match the archive QA0-pass lists.
 
-#### 12m 2021.1.00740.S member uid://A001/X1590/X1ce8 [PI: Barnes]
-ngc2903		2021.1.00740.S	all	12m	1	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf45cf6_X666a.ms
-ngc2903		2021.1.00740.S	all	12m	2	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf99bb0_X11f3d.ms
-ngc2903		2021.1.00740.S	all	12m	3	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf99bb0_Xa4de.ms
-ngc2903		2021.1.00740.S	all	12m	4	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf9faf1_Xb16.ms
-ngc2903		2021.1.00740.S	all	12m	5	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfda0c7_X4fa0.ms
-ngc2903		2021.1.00740.S	all	12m	6	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf96bbc_X74bf.ms
-ngc2903		2021.1.00740.S	all	12m	7	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf99bb0_X9f9c.ms
-ngc2903		2021.1.00740.S	all	12m	8	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf9faf1_X474.ms
-ngc2903		2021.1.00740.S	all	12m	9	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfa0be4_X46eb.ms
-ngc2903		2021.1.00740.S	all	12m	10	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfda0c7_X59d6.ms
+#### 12m 2021.1.00740.S TM1, array tag 12m_c4 (C-4), member uid://A001/X1590/X1ce8 [PI: Barnes]
+ngc2903		2021.1.00740.S	all	12m_c4	1	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf45cf6_X666a.ms
+ngc2903		2021.1.00740.S	all	12m_c4	2	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf99bb0_X11f3d.ms
+ngc2903		2021.1.00740.S	all	12m_c4	3	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf99bb0_Xa4de.ms
+ngc2903		2021.1.00740.S	all	12m_c4	4	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf9faf1_Xb16.ms
+ngc2903		2021.1.00740.S	all	12m_c4	5	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfda0c7_X4fa0.ms
+ngc2903		2021.1.00740.S	all	12m_c4	6	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf96bbc_X74bf.ms
+ngc2903		2021.1.00740.S	all	12m_c4	7	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf99bb0_X9f9c.ms
+ngc2903		2021.1.00740.S	all	12m_c4	8	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf9faf1_X474.ms
+ngc2903		2021.1.00740.S	all	12m_c4	9	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfa0be4_X46eb.ms
+ngc2903		2021.1.00740.S	all	12m_c4	10	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfda0c7_X59d6.ms
 
-#### 12m 2021.1.00740.S member uid://A001/X1590/X1cea [PI: Barnes]
-ngc2903		2021.1.00740.S	all	12m	11	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X1ff99.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m	12	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X26dc8.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m	13	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X17d.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m	14	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X5e69.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m	15	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1149312_X3b6.ms.split.cal
+#### 12m 2021.1.00740.S TM2, array tag 12m_c2 (C-2), member uid://A001/X1590/X1cea [PI: Barnes]
+ngc2903		2021.1.00740.S	all	12m_c2	11	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X1ff99.ms.split.cal
+ngc2903		2021.1.00740.S	all	12m_c2	12	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X26dc8.ms.split.cal
+ngc2903		2021.1.00740.S	all	12m_c2	13	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X17d.ms.split.cal
+ngc2903		2021.1.00740.S	all	12m_c2	14	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X5e69.ms.split.cal
+ngc2903		2021.1.00740.S	all	12m_c2	15	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1149312_X3b6.ms.split.cal
 
-#### 12m 2018.1.01695.S member uid://A001/X133d/X4016 [PI: Bigiel]
-ngc2903		2018.1.01695.S	all	12m	1	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb136e_X199.ms
-ngc2903		2018.1.01695.S	all	12m	2	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb5b6a_X6d2.ms
-ngc2903		2018.1.01695.S	all	12m	3	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb6217_X2fce.ms
+#### 12m 2018.1.01695.S TM1, array tag 12m_c4 (C-4), member uid://A001/X133d/X4016 [PI: Bigiel]
+ngc2903		2018.1.01695.S	all	12m_c4	1	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb136e_X199.ms
+ngc2903		2018.1.01695.S	all	12m_c4	2	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb5b6a_X6d2.ms
+ngc2903		2018.1.01695.S	all	12m_c4	3	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb6217_X2fce.ms
 
-#### 12m 2018.1.01695.S member uid://A001/X133d/X4018 [PI: Bigiel]
-ngc2903		2018.1.01695.S	all	12m	4	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4018/calibrated/uid___A002_Xd8a1ac_X24f1.ms
-ngc2903		2018.1.01695.S	all	12m	5	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4018/calibrated/uid___A002_Xd8b29f_X13db.ms
+#### 12m 2018.1.01695.S TM2, array tag 12m_c2 (C-2), member uid://A001/X133d/X4018 [PI: Bigiel]
+ngc2903		2018.1.01695.S	all	12m_c2	4	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4018/calibrated/uid___A002_Xd8a1ac_X24f1.ms
+ngc2903		2018.1.01695.S	all	12m_c2	5	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4018/calibrated/uid___A002_Xd8b29f_X13db.ms
 
 #### 7m 2017.1.00230.S (ALMOND) [PI: Leroy]
 ngc2903		2017.1.00230.S	all	7m	1	2017.1.00230.S/science_goal.uid___A001_X12ce_X7a/group.uid___A001_X12ce_X7b/member.uid___A001_X12ce_X7c/calibrated/uid___A002_Xca5b1c_X42c3.ms

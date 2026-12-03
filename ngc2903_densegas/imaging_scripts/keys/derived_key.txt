@@ -27,6 +27,15 @@ all       all     broadmask_kw    {}
 12m+7m+tp all     mask_configs    []
 12m+7m+tp all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
 
+# Single 12m configurations (configs.txt), for checking each configuration on its own.
+12m_c4    all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
+12m_c4    all     mask_configs    []
+12m_c4    all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
+12m_c2    all     phys_res        {'150pc':150.0,'1kpc':1000.0,'2p1kpc':2100.0}
+12m_c2    all     mask_configs    []
+12m_c2    all     moments         ['strictmom0','strictmom1','broadmom0','broadtpeak']
+
 7m        all     phys_res        {'2p1kpc':2100.0}
 7m        all     ang_res         {'23as':23.0}
 7m        all     mask_configs    ['7m+tp']
