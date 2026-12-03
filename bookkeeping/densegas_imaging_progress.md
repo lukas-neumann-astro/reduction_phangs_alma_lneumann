@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-03 13:12) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-03 15:44) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -12,7 +12,7 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 
 | Project | Stage cells | done | running | failed | todo | Done (%) |
 |---|---|---|---|---|---|---|
-| almond | 850 | 60 | 265 | 0 | 525 | 7.1% |
+| almond | 850 | 62 | 263 | 0 | 525 | 7.3% |
 | bars_densegas | 442 | 2 | 14 | 0 | 426 | 0.5% |
 | ngc2903_densegas | 102 | 4 | 13 | 0 | 85 | 3.9% |
 | ngc4254_densegas | 102 | 3 | 2 | 0 | 97 | 2.9% |
@@ -52,7 +52,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ngc0628 | TP | 2017.1.00230.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-01 | single-dish step running (HCN only) after the utilsSingleDish NumPy 2 patch (solved and merged by 01.12.26) |
-| ngc0628 | 7m | 2017.1.00230.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc0628 | 7m | 2017.1.00230.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
 | ngc0628 | 7m+tp | 2017.1.00230.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc1097 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
 | ngc1097 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
@@ -73,7 +73,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | ngc1566 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
 | ngc1566 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc1672 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc1672 | 7m | 2017.1.00230.S, 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc1672 | 7m | 2017.1.00230.S, 2018.1.01171.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
 | ngc1672 | 7m+tp | 2017.1.00230.S, 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc1792 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
 | ngc1792 | 7m | 2018.1.01171.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |

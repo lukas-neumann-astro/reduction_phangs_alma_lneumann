@@ -124,6 +124,9 @@ def fmt(cell, value):
         return f"{value * 100:.1f}%"
     if isinstance(value, datetime.datetime):
         return f"{value:%Y-%m-%d}" if value.time() == datetime.time() else f"{value:%Y-%m-%d %H:%M}"
+    m = re.match(r"^0\.(0+)$", cell.number_format or "")
+    if m and isinstance(value, float):
+        value = round(value, len(m.group(1)))   # as the cell shows it (0.0 / 0.00 formats)
     if isinstance(value, float) and abs(value - round(value)) < 1e-9:
         value = int(round(value))   # also hides float noise such as 5.0000000000000036
     text = STATUS.get(value, value) if isinstance(value, str) else value

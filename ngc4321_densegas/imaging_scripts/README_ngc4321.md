@@ -70,3 +70,9 @@ Same environment as ALMOND and NGC 4254.
 python check_inputs.py            # missing MSs / TP dirs / clean mask; exit 1 if anything is missing
 python run_pipeline_ngc4321.py
 ```
+
+The run script times every step (TP and derived products per target, staging per target and
+config, imaging per target, config and product, ...) and appends one line per step to
+`../../bookkeeping/timing/ngc4321_densegas.csv` (wall and CPU time, peak memory, result).
+Commit the log and run `tools/timing_to_xlsx.py` to show the times in the `Timing` tab of the
+progress workbook (see `../../tools/README.md`).

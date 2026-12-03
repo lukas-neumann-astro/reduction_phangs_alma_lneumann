@@ -151,5 +151,11 @@ python check_inputs.py            # lists missing 7m MSs / TP member dirs / subd
 python run_pipeline_almond.py
 ```
 
+The run script times every step (TP and derived products per target, staging per target and
+config, imaging per target, config and product, ...) and appends one line per step to
+`../../bookkeeping/timing/almond.csv` (wall and CPU time, peak memory, result).
+Commit the log and run `tools/timing_to_xlsx.py` to show the times in the `Timing` tab of the
+progress workbook (see `../../tools/README.md`).
+
 The TP step skips targets whose cubes already exist (`overwrite=False`). Switch individual steps
 with the `do_*` flags at the top of `run_pipeline_almond.py`.

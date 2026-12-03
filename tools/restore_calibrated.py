@@ -37,7 +37,10 @@ list 4.2.2 4.3.1 4.5.3 4.7.2, as in the PHANGS pipeline: early-cycle deliveries 
 the wrong version). Each failed calibrated/ is renamed to calibrated.failed_<version>.<time>.
 Versions that are not installed are skipped. Off by default.
 
-The output of each run goes to <member>/script/restore_scriptForPI.log.
+The output of each run goes to <member>/script/restore_scriptForPI.log. Each restored member
+also gets a line in bookkeeping/timing/restore_calibrated.csv (wall time, CASA version, size of
+raw/; CPU time only with --jobs 1), for the Timing tab of the progress workbook
+(tools/timing_to_xlsx.py). --no-timing switches this off.
 
 Examples:
   # what would run, with which CASA
@@ -63,6 +66,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from download_alma_data import (DEFAULT_BOOKKEEPING, DEFAULT_KEYS, MEMBER_RE, dir_from_uid,  # noqa: E402
                                 select_members, uid_from_dir)
+from timing import StepTimer  # noqa: E402
 
 LOG_NAME = "restore_scriptForPI.log"
 DEFAULT_CASA_ROOT = "/nfs/home/lneumann/software/casa"   # CASA installations on scicomp
@@ -329,6 +333,22 @@ def run_casa(item, args, exe, cmd, fh, title):
     return result
 
 
+def dir_size_gb(path):
+    total = 0
+    for root, _, files in os.walk(path):
+        for f in files:
+            try:
+                total += os.lstat(os.path.join(root, f)).st_size
+            except OSError:
+                pass
+    return total / 1e9
+
+
+def child_cpu_seconds():
+    t = os.times()
+    return t.children_user + t.children_system
+
+
 def run_member(item, args):
     r = item["row"]
     label = "%s %s %s %s" % (r["Project ID"], r["Target"], r["Array"], item["uid"])
@@ -338,7 +358,7 @@ def run_member(item, args):
         print("  %s: moved calibrated/ to %s" % (label, os.path.basename(old)), flush=True)
     log = os.path.join(item["script_dir"], LOG_NAME)
     print("  start %s" % label, flush=True)
-    start = datetime.datetime.now()
+    start, cpu0 = datetime.datetime.now(), child_cpu_seconds()
     with open(log, "w") as fh:
         result = run_casa(item, args, item["casa_exe"], item["cmd"], fh,
                           "CASA %s (%s)" % (item["version"], item["casa_name"]))
@@ -356,9 +376,16 @@ def run_member(item, args):
                               fh, "fallback CASA %s (%s)" % (v, casa[2]))
             if result == "ok":
                 break
-    took = str(datetime.datetime.now() - start).split(".")[0]
+    end = datetime.datetime.now()
+    took = str(end - start).split(".")[0]
     if result == "ok" and used != item["version"]:
         result = "ok with fallback CASA %s" % used
+    if args.timer:   # CPU time of the CASA child only when it ran alone (--jobs 1)
+        args.timer.log("restore", start, end, (end - start).total_seconds(),
+                       cpu_s=child_cpu_seconds() - cpu0 if args.jobs <= 1 else None,
+                       status="ok" if result.startswith("ok") else "failed",
+                       note="CASA %s; raw %.1f GB; %s" % (used, dir_size_gb(os.path.join(item["member_dir"], "raw")), result),
+                       project=r["Project ID"], target=r["Target"], config=r["Array"], member=item["uid"])
     print("  %-4s %s after %s%s  (log: %s)" % (
         "done" if result.startswith("ok") else "FAIL", label, took,
         " with fallback CASA %s" % used if used != item["version"] and result.startswith("ok") else "", log),
@@ -397,6 +424,8 @@ def main():
                    "renamed, not deleted). Without versions: %s, as in the PHANGS pipeline, for early-cycle data "
                    "whose reported CASA version is wrong" % " ".join(FALLBACK_CASA))
     p.add_argument("--dry-run", action="store_true", help="only show what would run")
+    p.add_argument("--no-timing", action="store_true",
+                   help="do not log the restore times to bookkeeping/timing/restore_calibrated.csv")
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
     args = p.parse_args()
@@ -442,6 +471,7 @@ def main():
     if args.dry_run or not todo:
         sys.exit(1 if problems else 0)
 
+    args.timer = None if args.no_timing else StepTimer("restore_calibrated")
     print("\nRestoring (%d at a time):" % args.jobs, flush=True)
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         results = list(pool.map(lambda it: run_member(it, args), todo))

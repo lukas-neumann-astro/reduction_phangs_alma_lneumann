@@ -95,5 +95,11 @@ python check_inputs.py            # missing MSs / TP dirs / clean mask; exit 1 i
 python run_pipeline_ngc4254.py
 ```
 
+The run script times every step (TP and derived products per target, staging per target and
+config, imaging per target, config and product, ...) and appends one line per step to
+`../../bookkeeping/timing/ngc4254_densegas.csv` (wall and CPU time, peak memory, result).
+Commit the log and run `tools/timing_to_xlsx.py` to show the times in the `Timing` tab of the
+progress workbook (see `../../tools/README.md`).
+
 Product names differ from the ALMOND keys (`hcn`/`hcop`/`cs` here, `hcn10`/`hcop10`/`cs21` there),
 following the earlier NGC 4254 run.

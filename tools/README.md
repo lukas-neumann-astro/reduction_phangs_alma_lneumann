@@ -110,6 +110,37 @@ nohup python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 
 
 Other options: `--target`, `--array 7m`, `--member`, `--include-*` as in the download script.
 
+Each restored member also gets a line in `bookkeeping/timing/restore_calibrated.csv` (wall time,
+CASA version used, size of `raw/`, result; CPU time only with `--jobs 1`, since parallel restores
+share the count). `--no-timing` switches this off.
+
+## Step timing: `timing.py` and `timing_to_xlsx.py`
+
+The run scripts (`*/imaging_scripts/run_pipeline_*.py`) run each pipeline step one target at a
+time (staging per target and config; imaging per target, config and product; postprocessing per
+target and product; TP, derived products and release per target) and time each call with
+`timing.py`. Results are the same as with one call over all targets, as long as the keys define
+no linear mosaics; with mosaics, the steps run over all targets in one call (target `all`).
+
+Each timed step appends one line to `bookkeeping/timing/<project>.csv` in the repository clone
+the script runs from: step, target, config, product, start and end, wall time, CPU time (CPU / wall
+= cores in use), peak memory during the step (Linux), host, available cores and the result
+(`ok`, `failed` with the error, or `interrupted`). Failed steps are logged and the error is
+raised as before. Set `PHANGS_TIMING_DIR` to write the logs somewhere else.
+
+To show the times in the progress workbook, commit the logs on scicomp1, pull them on the machine
+with the workbook (needs `openpyxl`, Excel closed) and run:
+
+```bash
+python tools/timing_to_xlsx.py
+python tools/xlsx_to_markdown.py bookkeeping/densegas_imaging_*.xlsx
+```
+
+This rebuilds the `Timing` tab (other tabs are not touched): totals per project and step, and one
+row per step, target, config and product with the times of the latest successful run, the result
+of the latest run and the number of runs. Runs under a minute that ended `ok` had nothing to do
+(e.g. TP cubes that already existed) and are ignored (`--min-wall` to change).
+
 ## `xlsx_to_markdown.py`
 
 Writes a Markdown quick view of a workbook (one `.md` next to each `.xlsx`, one section per tab),

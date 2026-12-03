@@ -25,6 +25,13 @@ from phangsPipeline.check_imports import is_casa_installed
 
 casa_enabled = is_casa_installed()
 
+# Step timing (tools/timing.py): one line per step, target, config and product in
+# bookkeeping/timing/<project>.csv of this repository (see tools/README.md).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from timing import StepTimer, products_for, select_product, split_per_target  # noqa: E402
+
+timer = StepTimer.for_script(__file__)
+
 # YOU SHOULD EDIT THINGS BELOW THIS #
 
 # Path to your master key
@@ -160,6 +167,14 @@ key_handler.make_missing_directories(
     release=do_release,
 )
 
+# Steps run one target (and config / product) at a time, so that each gets its own timing
+# line. With linear mosaics in the keys, all targets run in one call (target 'all').
+step_targets = targets if split_per_target(key_handler) else [None]
+
+
+def select_target(handler, target):
+    handler.set_targets(only=[target] if target else targets)
+
 if casa_enabled:
     ##############################################################################
     # Run singledish pipeline
@@ -168,7 +183,10 @@ if casa_enabled:
 
     if do_singledish:
         # overwrite=False: skip targets whose TP cubes already exist (TP is slow)
-        sd_handler.loop_singledish(do_all=True, overwrite=False)
+        for target in step_targets:
+            select_target(sd_handler, target)
+            with timer.step("singledish", target=target or "all"):
+                sd_handler.loop_singledish(do_all=True, overwrite=False)
 
     ##############################################################################
     # Run staging
@@ -181,45 +199,50 @@ if casa_enabled:
     # is needed to ensure that previous runs can be overwritten.
 
     if do_staging:
-        uv_handler.loop_stage_uvdata(
-            do_copy=True,
-            do_contsub=True,
-            do_extract_line=False,
-            do_extract_cont=False,
-            require_full_line_coverage=True,
-            do_remove_staging=False,
-            overwrite=True,
-        )
+        for target in step_targets:
+            for config in interf_configs:
+                select_target(uv_handler, target)
+                uv_handler.set_interf_configs(only=[config])
+                with timer.step("staging", target=target or "all", config=config):
+                    uv_handler.loop_stage_uvdata(
+                        do_copy=True,
+                        do_contsub=True,
+                        do_extract_line=False,
+                        do_extract_cont=False,
+                        require_full_line_coverage=True,
+                        do_remove_staging=False,
+                        overwrite=True,
+                    )
 
-        uv_handler.loop_stage_uvdata(
-            do_copy=False,
-            do_contsub=False,
-            do_extract_line=True,
-            do_extract_cont=False,
-            require_full_line_coverage=True,
-            do_remove_staging=False,
-            overwrite=True,
-        )
+                    uv_handler.loop_stage_uvdata(
+                        do_copy=False,
+                        do_contsub=False,
+                        do_extract_line=True,
+                        do_extract_cont=False,
+                        require_full_line_coverage=True,
+                        do_remove_staging=False,
+                        overwrite=True,
+                    )
 
-        uv_handler.loop_stage_uvdata(
-            do_copy=False,
-            do_contsub=False,
-            do_extract_line=False,
-            do_extract_cont=True,
-            require_full_line_coverage=True,
-            do_remove_staging=False,
-            overwrite=True,
-        )
+                    uv_handler.loop_stage_uvdata(
+                        do_copy=False,
+                        do_contsub=False,
+                        do_extract_line=False,
+                        do_extract_cont=True,
+                        require_full_line_coverage=True,
+                        do_remove_staging=False,
+                        overwrite=True,
+                    )
 
-        uv_handler.loop_stage_uvdata(
-            do_copy=False,
-            do_contsub=False,
-            do_extract_line=False,
-            do_extract_cont=False,
-            require_full_line_coverage=True,
-            do_remove_staging=True,
-            overwrite=True,
-        )
+                    uv_handler.loop_stage_uvdata(
+                        do_copy=False,
+                        do_contsub=False,
+                        do_extract_line=False,
+                        do_extract_cont=False,
+                        require_full_line_coverage=True,
+                        do_remove_staging=True,
+                        overwrite=True,
+                    )
 
     ##############################################################################
     # Step through imaging
@@ -239,26 +262,33 @@ if casa_enabled:
         convergence_fracflux = 0.01
         singlescale_threshold_value = 1
 
-        im_handler.loop_imaging(
-            imaging_method=imaging_method,
-            do_dirty_image=True,
-            do_revert_to_dirty=True,
-            do_read_clean_mask=True,  # PHANGS CO(2-1) mask from cleanmask_key (as for NGC 4254)
-            do_multiscale_clean=True,
-            do_revert_to_multiscale=True,
-            do_singlescale_mask=False,  # as for NGC 4254: use the CO mask
-            singlescale_mask_absolute=absolute,
-            singlescale_mask_high_snr=high_snr,
-            singlescale_mask_low_snr=low_snr,
-            do_singlescale_clean=True,
-            do_revert_to_singlescale=True,
-            convergence_fracflux=convergence_fracflux,
-            singlescale_threshold_value=singlescale_threshold_value,
-            do_export_to_fits=True,
-            export_dirty=False,
-            export_multiscale=False,
-            overwrite=True,
-        )
+        for target in step_targets:
+            for config in interf_configs:
+                for product, is_cont in products_for(key_handler, line_products, no_cont_imaging):
+                    select_target(im_handler, target)
+                    im_handler.set_interf_configs(only=[config])
+                    select_product(im_handler, product, is_cont)
+                    with timer.step("imaging", target=target or "all", config=config, product=product):
+                        im_handler.loop_imaging(
+                            imaging_method=imaging_method,
+                            do_dirty_image=True,
+                            do_revert_to_dirty=True,
+                            do_read_clean_mask=True,  # PHANGS CO(2-1) mask from cleanmask_key (as for NGC 4254)
+                            do_multiscale_clean=True,
+                            do_revert_to_multiscale=True,
+                            do_singlescale_mask=False,  # as for NGC 4254: use the CO mask
+                            singlescale_mask_absolute=absolute,
+                            singlescale_mask_high_snr=high_snr,
+                            singlescale_mask_low_snr=low_snr,
+                            do_singlescale_clean=True,
+                            do_revert_to_singlescale=True,
+                            convergence_fracflux=convergence_fracflux,
+                            singlescale_threshold_value=singlescale_threshold_value,
+                            do_export_to_fits=True,
+                            export_dirty=False,
+                            export_multiscale=False,
+                            overwrite=True,
+                        )
 
     ##############################################################################
     # Step through postprocessing
@@ -269,14 +299,19 @@ if casa_enabled:
     # units, and some downsampling to save space.
 
     if do_postprocess:
-        pp_handler.loop_postprocess(
-            do_prep=True,
-            do_feather=True,
-            feather_before_mosaic=True,
-            do_mosaic=True,
-            do_cleanup=True,
-            imaging_method=imaging_method,
-        )
+        for target in step_targets:
+            for product, is_cont in products_for(key_handler, line_products, no_cont_imaging):
+                select_target(pp_handler, target)
+                select_product(pp_handler, product, is_cont)
+                with timer.step("postprocess", target=target or "all", config="all", product=product):
+                    pp_handler.loop_postprocess(
+                        do_prep=True,
+                        do_feather=True,
+                        feather_before_mosaic=True,
+                        do_mosaic=True,
+                        do_cleanup=True,
+                        imaging_method=imaging_method,
+                    )
 
 ##############################################################################
 # Step through derived product creation
@@ -307,21 +342,27 @@ if casa_enabled:
 # moment-0 maps.
 
 if do_derived:
-    derived_handler.loop_derive_products(
-        do_convolve=do_convolve,
-        do_noise=do_noise,
-        do_strictmask=do_strictmask,
-        do_broadmask=do_broadmask,
-        do_moments=do_moments,
-        do_secondary=do_secondary,
-        do_vfield=do_vfield,
-        do_shuffling=do_shuffling,
-        do_flatmask=do_flatmask,
-        do_flatmaps=do_flatmaps,
-        overwrite=True,
-    )
+    for target in step_targets:
+        select_target(derived_handler, target)
+        with timer.step("derived", target=target or "all", config="all", product="all"):
+            derived_handler.loop_derive_products(
+                do_convolve=do_convolve,
+                do_noise=do_noise,
+                do_strictmask=do_strictmask,
+                do_broadmask=do_broadmask,
+                do_moments=do_moments,
+                do_secondary=do_secondary,
+                do_vfield=do_vfield,
+                do_shuffling=do_shuffling,
+                do_flatmask=do_flatmask,
+                do_flatmaps=do_flatmaps,
+                overwrite=True,
+            )
 
 if do_release:
-    release_handler.loop_build_release()
+    for target in step_targets:
+        select_target(release_handler, target)
+        with timer.step("release", target=target or "all", config="all", product="all"):
+            release_handler.loop_build_release()
 
 print("Complete!")

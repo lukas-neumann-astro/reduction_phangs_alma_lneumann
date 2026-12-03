@@ -115,3 +115,9 @@ must point to the analysis_scripts folder).
 python check_inputs.py              # missing MSs / TP dirs / clean masks; exit 1 if anything is missing
 python run_pipeline_dense_bars.py
 ```
+
+The run script times every step (TP and derived products per target, staging per target and
+config, imaging per target, config and product, ...) and appends one line per step to
+`../../bookkeeping/timing/bars_densegas.csv` (wall and CPU time, peak memory, result).
+Commit the log and run `tools/timing_to_xlsx.py` to show the times in the `Timing` tab of the
+progress workbook (see `../../tools/README.md`).
