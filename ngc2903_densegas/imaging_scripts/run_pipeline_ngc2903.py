@@ -31,10 +31,10 @@ master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc2
 
 # Steps to run
 do_singledish = True  # run the PHANGS TP pipeline on the tp entries of ms_file_key
-do_staging = True
-do_imaging = True
-do_postprocess = True
-do_derived = True
+do_staging = False
+do_imaging = False
+do_postprocess = False
+do_derived = False
 do_release = False
 
 # Targets to process
@@ -56,8 +56,8 @@ line_products = [
 ]
 interf_configs = [
     "12m+7m",
-    # "12m",  # 12m only (compare with NGC 4254)
-    # "7m",   # reproduces ALMOND
+    # "12m",
+    # "7m",
 ]
 feather_configs = [
     "12m+7m+tp",
