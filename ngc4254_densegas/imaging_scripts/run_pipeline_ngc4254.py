@@ -38,10 +38,10 @@ master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4
 
 # Steps to run
 do_singledish = True  # run the PHANGS TP pipeline on the tp entry of ms_file_key
-do_staging = True
-do_imaging = True
-do_postprocess = True
-do_derived = True
+do_staging = False
+do_imaging = False
+do_postprocess = False
+do_derived = False
 do_release = False
 
 # Targets to process
@@ -50,8 +50,8 @@ targets = [
 ]
 
 line_products = [
-    "hcn",
-    "hcop",
+    # "hcn",
+    # "hcop",
     "cs",
     "hnco",
     "sio",
@@ -62,14 +62,14 @@ line_products = [
     "halpha",
 ]
 interf_configs = [
-    "12m+7m",
+    # "12m+7m",
     # "12m",     # 12m only, both configurations
     # "12m_c4",  # 12m extended configuration only (TM1, C-4)
     # "12m_c1",  # 12m compact configuration only (TM2, C-1; no data in the key yet)
     # "7m",
 ]
 feather_configs = [
-    "12m+7m+tp",
+    # "12m+7m+tp",
     # "12m+tp",
     # "7m+tp",
 ]
