@@ -44,6 +44,35 @@ below does this for all members); TP data need no restore
 
 Sizes are large: the 2024.1.01512.S 12m data alone are about 0.9 TB.
 
+## `download_from_ms_file_key.py`
+
+Downloads exactly the data a project's keys use, with no bookkeeping file needed. It reads
+`master_key.txt` in the given keys directory for the `ms_key` file(s) and `ms_root`. Then it takes
+the project ID and member from the path of every active `ms_file_key` row, 12m, 7m and TP alike,
+and downloads that member's raw tars and auxiliary tar into `--dest`. Without `--dest` it uses the
+key's `ms_root`.
+
+```bash
+python tools/download_from_ms_file_key.py --keys bars_densegas/imaging_scripts/keys --dry-run
+python tools/download_from_ms_file_key.py --keys bars_densegas/imaging_scripts/keys \
+    --target ngc1365 ngc1672 ngc4321 --config 7m tp --username <your ALMA user>
+python tools/download_from_ms_file_key.py --keys almond/imaging_scripts/keys --dest /path/to/calibration
+```
+
+- Selection: `--target`, `--config` (key configs, e.g. `7m tp 12m_c2`; `12m` matches every
+  `12m_*`), `--member`. `--include-commented` also takes members that appear only in
+  commented-out rows.
+- Only the QA0-pass raw tars (`*.asdm.sdm.tar`) and the auxiliary tar are downloaded. scriptForPI
+  and the TP pipeline need nothing else; `--products` adds the FITS product tars. SemiPass and
+  external tars are never downloaded.
+- Reruns are safe. A tar is not downloaded again if it was extracted before (its `.extracted`
+  marker exists in the tar folder) or if it is complete on disk. Partial tars are resumed, and an
+  incomplete tar is not extracted.
+- After extraction each member is checked for one `raw/*.asdm.sdm` per raw tar, plus `script/`
+  and `calibration/`. Problems are listed at the end, and the script then exits with 1.
+- Other options as in `download_alma_data.py`: `--mirror`, `--tar-dir` (default `<dest>/_tars`),
+  `--delete-tars`, `--no-extract`, `--username`/`--store-password`.
+
 ## `restore_calibrated.py`
 
 Restores the calibrated measurement sets of downloaded 12m / 7m data by running each member's
