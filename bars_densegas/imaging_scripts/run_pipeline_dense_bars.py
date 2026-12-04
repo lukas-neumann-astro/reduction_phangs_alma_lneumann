@@ -39,18 +39,18 @@ master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/bars
 
 # Steps to run
 do_singledish = True  # run the PHANGS TP pipeline on the tp entries of ms_file_key
-do_staging = True
-do_imaging = True
-do_postprocess = True
-do_derived = True
+do_staging = False
+do_imaging = False
+do_postprocess = False
+do_derived = False
 do_release = False
 
 # Targets to process
 targets = [
-    "ngc1097",
+    # "ngc1097",
     "ngc1365",
     "ngc1672",
-    "ngc4303",
+    # "ngc4303",
     "ngc4321",
 ]
 
