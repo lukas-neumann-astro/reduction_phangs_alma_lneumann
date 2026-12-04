@@ -68,7 +68,7 @@ The `so` line products need `utilsLines_add_so.patch`. `utilsSingleDish_numpy2_f
 (TP pipeline under NumPy 2) is merged upstream; it is only needed for older pipeline clones.
 
 **2. Data.** Download the raw data with `tools/download_alma_data.py` (by project ID), or with
-`tools/download_from_ms_file_key.py --keys <project>/imaging_scripts/keys` (everything a project's
+`tools/download_from_keys.py --keys <project>/imaging_scripts/keys` (everything a project's
 keys use; by default into the key's `ms_root`). Then restore the 12m and 7m
 measurement sets with `tools/restore_calibrated.py`, which runs each delivery's `scriptForPI.py`
 with the right CASA version. TP members need no restore: the TP pipeline uses `raw/` and

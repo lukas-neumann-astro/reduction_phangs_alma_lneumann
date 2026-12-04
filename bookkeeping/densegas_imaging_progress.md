@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-04 14:25) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-04 17:02) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -14,8 +14,8 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 |---|---|---|---|---|---|---|
 | almond | 850 | 68 | 257 | 0 | 525 | 8.0% |
 | bars_densegas | 442 | 11 | 0 | 0 | 431 | 2.5% |
-| ngc2903_densegas | 102 | 4 | 13 | 0 | 85 | 3.9% |
-| ngc4254_densegas | 102 | 7 | 18 | 0 | 77 | 6.9% |
+| ngc2903_densegas | 102 | 4 | 12 | 1 | 85 | 3.9% |
+| ngc4254_densegas | 102 | 15 | 10 | 0 | 77 | 14.7% |
 | ngc4321_densegas | 78 | 3 | 1 | 0 | 74 | 3.8% |
 
 **How to use**
@@ -182,10 +182,10 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ngc2903 | TP | 2017.1.00230.S, 2021.1.00740.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-03 |  |
-| ngc2903 | 7m | 2017.1.00230.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 7m | 2017.1.00230.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 | calibration of 2017.1.00230.S done |
 | ngc2903 | 12m | 2018.1.01695.S, 2021.1.00740.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
-| ngc2903 | 12m_c4 | 2018.1.01695.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
-| ngc2903 | 12m_c2 | 2018.1.01695.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
+| ngc2903 | 12m_c4 | 2018.1.01695.S, 2021.1.00740.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 | calibration of 2018.1.01695.S done |
+| ngc2903 | 12m_c2 | 2018.1.01695.S, 2021.1.00740.S | interferometer | ✅ | ❌ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 | calibration of 2018.1.01695.S done, calibration of 2021.1.00740.S failed |
 | ngc2903 | 12m+7m | 2017.1.00230.S, 2018.1.01695.S, 2021.1.00740.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
 | ngc2903 | 7m+tp | 2017.1.00230.S, 2021.1.00740.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc2903 | 12m+tp | 2017.1.00230.S, 2018.1.01695.S, 2021.1.00740.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
@@ -198,7 +198,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 
 | Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ngc4254 | TP | 2024.1.01512.S | singledish | ✅ | – | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – |  |  |
+| ngc4254 | TP | 2024.1.01512.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – |  |  |
 | ngc4254 | 7m | 2024.1.01512.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ |  |  |
 | ngc4254 | 12m | 2024.1.01512.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | Dec 1: issue with postprocessing (SD needed) |
 | ngc4254 | 12m_c4 | 2024.1.01512.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |

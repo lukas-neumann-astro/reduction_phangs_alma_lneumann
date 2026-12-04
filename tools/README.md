@@ -44,27 +44,47 @@ below does this for all members); TP data need no restore
 
 Sizes are large: the 2024.1.01512.S 12m data alone are about 0.9 TB.
 
-## `download_from_ms_file_key.py`
+## `download_from_keys.py`
 
-Downloads exactly the data a project's keys use, with no bookkeeping file needed. It reads
-`master_key.txt` in the given keys directory for the `ms_key` file(s) and `ms_root`. Then it takes
+Downloads exactly the data a set of PHANGS keys uses, with no bookkeeping file needed. It reads
+the master key in the given keys directory for the `ms_key` file(s) and `ms_root`. Then it takes
 the project ID and member from the path of every active `ms_file_key` row, 12m, 7m and TP alike,
 and downloads that member's raw tars and auxiliary tar into `--dest`. Without `--dest` it uses the
-key's `ms_root`.
+key's `ms_root`; if there are several, the first one that exists.
+
+The script is standalone: it needs only astroquery, a dependency of phangsPipeline. It can
+therefore also go into the `scripts/` folder of `phangs_imaging_scripts`. Its built-in examples
+use the PHANGS-ALMA keys (Leroy et al. 2021) from there:
 
 ```bash
-python tools/download_from_ms_file_key.py --keys bars_densegas/imaging_scripts/keys --dry-run
-python tools/download_from_ms_file_key.py --keys bars_densegas/imaging_scripts/keys \
-    --target ngc1365 ngc1672 ngc4321 --config 7m tp --username <your ALMA user>
-python tools/download_from_ms_file_key.py --keys almond/imaging_scripts/keys --dest /path/to/calibration
+cd phangs_imaging_scripts/scripts
+python download_from_keys.py --keys ../phangs-alma_keys --dest /path/to/uvdata --dry-run
+python download_from_keys.py --keys ../phangs-alma_keys --dest /path/to/uvdata --project 2017.1.00886.L
 ```
 
-- Selection: `--target`, `--config` (key configs, e.g. `7m tp 12m_c2`; `12m` matches every
-  `12m_*`), `--member`. `--include-commented` also takes members that appear only in
-  commented-out rows.
+For the projects in this repository, run it from the clone:
+
+```bash
+python tools/download_from_keys.py --keys bars_densegas/imaging_scripts/keys --dry-run
+python tools/download_from_keys.py --keys bars_densegas/imaging_scripts/keys \
+    --project 2025.1.01648.S --target ngc1365 ngc1672 ngc4321 --config 7m tp --username <your ALMA user>
+python tools/download_from_keys.py --keys almond/imaging_scripts/keys --dest /path/to/calibration
+```
+
+- Selection:
+  - `--project` takes one or more project IDs, e.g. `--project 2025.1.01648.S 2018.1.01171.S`. The
+    key's tag without the suffix (`2017.1.00886`) also works. IDs that don't appear in the keys
+    are reported.
+  - `--target` uses the target names of the key; `ngc3627` also matches the mosaic parts
+    `ngc3627_1`, `ngc3627_2`.
+  - `--config` takes key configs, e.g. `7m tp 12m_c2`; `12m` matches every `12m_*`.
+  - `--member` takes member OUS UIDs.
+  - `--include-commented` also takes members that appear only in commented-out rows.
 - Only the QA0-pass raw tars (`*.asdm.sdm.tar`) and the auxiliary tar are downloaded. scriptForPI
   and the TP pipeline need nothing else; `--products` adds the FITS product tars. SemiPass and
   external tars are never downloaded.
+- Key paths with a folder in front of the project (e.g. `Cycle1_650/2012.1.00650.S/...` in the
+  PHANGS-ALMA keys) are extracted under that folder.
 - Reruns are safe. A tar is not downloaded again if it was extracted before (its `.extracted`
   marker exists in the tar folder) or if it is complete on disk. Partial tars are resumed, and an
   incomplete tar is not extracted.
