@@ -39,7 +39,7 @@ Versions that are not installed are skipped. Off by default.
 
 The output of each run goes to <member>/script/restore_scriptForPI.log. Each restored member
 also gets a line in bookkeeping/timing/restore_calibrated.csv (wall time, CASA version, size of
-raw/; CPU time only with --jobs 1), for the Timing tab of the progress workbook
+raw/; CPU time only with --cores 1), for the Timing tab of the progress workbook
 (tools/timing_to_xlsx.py). --no-timing switches this off.
 
 Examples:
@@ -47,7 +47,7 @@ Examples:
   python restore_calibrated.py 2018.1.01171.S --dest /path/to/calibration --dry-run
   # restore all ALMOND 7m data, two members at a time
   python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \\
-      --array 7m --dest /path/to/calibration --jobs 2
+      --array 7m --dest /path/to/calibration --cores 2
   # one member with a CASA of your choice
   python restore_calibrated.py 2018.1.01171.S --target NGC_1097 --dest /path/to/calibration \\
       --casa-exe /nfs/home/lneumann/software/casa/casa-pipeline-release-5.4.0-70.el7/bin/casa
@@ -380,9 +380,9 @@ def run_member(item, args):
     took = str(end - start).split(".")[0]
     if result == "ok" and used != item["version"]:
         result = "ok with fallback CASA %s" % used
-    if args.timer:   # CPU time of the CASA child only when it ran alone (--jobs 1)
+    if args.timer:   # CPU time of the CASA child only when it ran alone (--cores 1)
         args.timer.log("restore", start, end, (end - start).total_seconds(),
-                       cpu_s=child_cpu_seconds() - cpu0 if args.jobs <= 1 else None,
+                       cpu_s=child_cpu_seconds() - cpu0 if args.cores <= 1 else None,
                        status="ok" if result.startswith("ok") else "failed",
                        note="CASA %s; raw %.1f GB; %s" % (used, dir_size_gb(os.path.join(item["member_dir"], "raw")), result),
                        project=r["Project ID"], target=r["Target"], config=r["Array"], member=item["uid"])
@@ -411,7 +411,8 @@ def main():
     p.add_argument("--include-commented", action="store_true", help="also members only commented out in the keys")
     p.add_argument("--include-not-passed", action="store_true", help="also members whose QA2 is not 'Pass'")
     p.add_argument("--include-unused", action="store_true", help="also members not in any ms_file_key")
-    p.add_argument("--jobs", type=int, default=1, help="members restored at the same time (default 1)")
+    p.add_argument("--cores", type=int, default=1,
+                   help="members restored at the same time, one CASA process each (default 1)")
     p.add_argument("--redo", action="store_true", help="rename an existing incomplete calibrated/ and run again")
     p.add_argument("--casa-args", default="--nogui --nologger --log2term",
                    help="extra CASA options (default: '%(default)s')")
@@ -472,8 +473,8 @@ def main():
         sys.exit(1 if problems else 0)
 
     args.timer = None if args.no_timing else StepTimer("restore_calibrated")
-    print("\nRestoring (%d at a time):" % args.jobs, flush=True)
-    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+    print("\nRestoring (%d at a time):" % args.cores, flush=True)
+    with ThreadPoolExecutor(max_workers=max(1, args.cores)) as pool:
         results = list(pool.map(lambda it: run_member(it, args), todo))
 
     failed = [(it, res) for it, res in results if not res.startswith("ok")]

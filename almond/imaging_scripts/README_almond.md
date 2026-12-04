@@ -157,5 +157,11 @@ config, imaging per target, config and product, ...) and appends one line per st
 Commit the log and run `tools/timing_to_xlsx.py` to show the times in the `Timing` tab of the
 progress workbook (see `../../tools/README.md`).
 
+To run several targets at once, use `python ../../tools/run_parallel.py almond --cores N`: it starts
+N separate processes, each with its own targets, and splits the available cores between them via
+`OMP_NUM_THREADS` (see `../../tools/README.md`). Start with `--cores 2`-`4`, since memory, not cores,
+is usually the limit. The run script also takes `--targets`, `--configs` and `--products` to
+override the lists at its top.
+
 The TP step skips targets whose cubes already exist (`overwrite=False`). Switch individual steps
 with the `do_*` flags at the top of `run_pipeline_almond.py`.

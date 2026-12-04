@@ -87,7 +87,8 @@ python check_inputs.py              # exit 1 if any MS, TP member or clean mask 
 python run_pipeline_ngc2903.py
 ```
 
-Long runs are best started in `screen`. The run scripts and `restore_calibrated.py` log the time
+Long runs are best started in `screen`. For almond and bars_densegas, `tools/run_parallel.py --cores N`
+runs N targets at once, in separate processes. The run scripts and `restore_calibrated.py` log the time
 of every step to `bookkeeping/timing/*.csv`; `tools/timing_to_xlsx.py` turns these logs into the
 `Timing` tab of the progress workbook (see [`tools/README.md`](tools/README.md)).
 

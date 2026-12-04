@@ -105,13 +105,13 @@ python restore_calibrated.py 2018.1.01171.S --dest /nfs/home/lneumann/reduction/
 # all ALMOND interferometer data, two members at a time, in the background
 nohup python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \
     --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration \
-    --jobs 2 > restore.log 2>&1 &
+    --cores 2 > restore.log 2>&1 &
 ```
 
 Other options: `--target`, `--array 7m`, `--member`, `--include-*` as in the download script.
 
 Each restored member also gets a line in `bookkeeping/timing/restore_calibrated.csv` (wall time,
-CASA version used, size of `raw/`, result; CPU time only with `--jobs 1`, since parallel restores
+CASA version used, size of `raw/`, result; CPU time only with `--cores 1`, since parallel restores
 share the count). `--no-timing` switches this off.
 
 ## Step timing: `timing.py` and `timing_to_xlsx.py`
@@ -140,6 +140,36 @@ This rebuilds the `Timing` tab (other tabs are not touched): totals per project 
 row per step, target, config and product with the times of the latest successful run, the result
 of the latest run and the number of runs. Runs under a minute that ended `ok` had nothing to do
 (e.g. TP cubes that already existed) and are ignored (`--min-wall` to change).
+
+## Several targets in parallel: `run_parallel.py`
+
+The PHANGS pipeline processes the targets of a run one after another in one process (it has no
+option to spread targets over cores). For the projects with many targets, `almond` and
+`bars_densegas`, `run_parallel.py` starts the project's run script in `--cores N` processes, each
+with its own targets (round-robin over the `targets` list of the run script, or `--targets`). N is
+capped at the number of targets:
+
+```bash
+python tools/run_parallel.py almond --cores 4 --dry-run    # show the split
+python tools/run_parallel.py almond --cores 4
+python tools/run_parallel.py bars_densegas --cores 2 --targets ngc1365 ngc1672 ngc4303
+python tools/run_parallel.py almond --cores 3 -- --configs 7m --products hcn10 hcop10
+```
+
+- Steps and settings come from the top of the run script, as for a normal run. Options after
+  `--` go to every process: `--targets`, `--configs`, `--feather-configs`, `--products` (these
+  options also work when running the script directly, e.g.
+  `python run_pipeline_almond.py --targets ngc1097`).
+- Each process runs in `<project>/imaging_scripts/`, writes its output to
+  `logs/parallel_<time>_p<i>.log` there and gets `OMP_NUM_THREADS` = available cores / N
+  (`--threads` to change), so `--cores` sets how many targets run at once, not the total cores used. ALMOND's pipeline log gets a `_p<i>` suffix.
+- Processes start 20 s apart (`--stagger`), so the first one creates the shared output folders.
+  Each target writes to its own folders and the timing log is shared safely. The launcher
+  refuses to run if the keys define linear mosaics (their parts must run in one process).
+- It waits for all processes and exits with 1 if any failed; Ctrl-C stops all of them.
+- Choose `--cores` by memory and disk I/O, not only by cores: 12m+7m cubes and the TP pipeline need tens
+  of GB per process, and staging copies whole measurement sets over NFS. Start with 2-4 and check
+  `peak_mem_gb` in the timing log. Run the launcher itself in `screen`.
 
 ## `xlsx_to_markdown.py`
 

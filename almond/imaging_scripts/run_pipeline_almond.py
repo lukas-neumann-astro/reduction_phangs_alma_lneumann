@@ -115,14 +115,37 @@ do_flatmaps = False  # requires flat masks
 
 # You should not need to edit below here
 
+# Command-line options (used by tools/run_parallel.py to give each process its own targets).
+# Without options the lists above apply. Example:
+#   python run_pipeline_almond.py --targets ngc1097 ngc1365 --log-suffix p1
+import argparse  # noqa: E402
+
+_cli = argparse.ArgumentParser(description="PHANGS pipeline run for ALMOND; options override the lists at the top.")
+_cli.add_argument("--targets", nargs="+", help="only these targets (default: targets list above)")
+_cli.add_argument("--configs", nargs="+", help="interferometric configs (default: interf_configs above)")
+_cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
+_cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
+_cli.add_argument("--log-suffix", default="", help="added to the pipeline log name, one per parallel process")
+_args = _cli.parse_args()
+targets = _args.targets or targets
+interf_configs = _args.configs or interf_configs
+feather_configs = _args.feather_configs or feather_configs
+line_products = _args.products or line_products
+
 # Setup logger
-ppl.setup_logger(level="DEBUG", logfile="almond_pipeline_tp_run.log")
+# one log per process when run in parallel (tools/run_parallel.py passes --log-suffix)
+ppl.setup_logger(level="DEBUG", logfile="almond_pipeline_tp_run%s.log" % ("_" + _args.log_suffix if _args.log_suffix else ""))
 casalog.filter("INFO")
 casalog.showconsole(True)
 
 # Initialize the KeyHandler, which reads the master key and the files linked in the
 # master key.
 key_handler = ppl.KeyHandler(master_key=master_key_file)
+
+# Stop on target names that the keys do not know (a typo would otherwise be skipped silently).
+_unknown = sorted(set(targets) - set(key_handler.get_targets()))
+if _unknown:
+    sys.exit("Targets not in the keys: %s" % ", ".join(_unknown))
 
 # Initialise other handlers
 sd_handler = None

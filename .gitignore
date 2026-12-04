@@ -1,3 +1,7 @@
 .DS_Store
 ~$*
 __pycache__/
+
+# per-process logs of tools/run_parallel.py and pipeline logs of the run scripts
+*/imaging_scripts/logs/
+*/imaging_scripts/*_pipeline_*run*.log

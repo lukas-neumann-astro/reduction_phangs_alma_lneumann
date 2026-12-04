@@ -106,7 +106,7 @@ def build(ws, picked, n_logs):
                 "edit the logs or the run scripts, not this tab." % (n_logs, datetime.date.today().isoformat()))
     ws["A3"] = ("Wall = elapsed time; CPU = CPU time of the process (Cores used = CPU / Wall); peak memory "
                 "sampled during the step (Linux). restore rows: project = ALMA project, config = array; "
-                "CPU only for --jobs 1.")
+                "CPU only for --cores 1.")
     for r in (2, 3):
         ws.cell(r, 1).font = Font(name=F, italic=True, size=9)
 
