@@ -15,6 +15,7 @@ Usage (needs openpyxl):
 Writes ../bookkeeping/densegas_imaging_progress.md etc. next to each workbook. Rerun after editing.
 """
 import datetime
+import fnmatch
 import os
 import re
 import sys
@@ -66,6 +67,8 @@ class Evaluator:
     def match(v, crit):
         if crit == "?*":
             return isinstance(v, str) and v != ""
+        if isinstance(crit, str) and ("*" in crit or "?" in crit):   # Excel wildcards
+            return isinstance(v, str) and fnmatch.fnmatchcase(v.lower(), crit.lower())
         return v is not None and str(v) == str(crit)
 
     def formula(self, f, sheet):

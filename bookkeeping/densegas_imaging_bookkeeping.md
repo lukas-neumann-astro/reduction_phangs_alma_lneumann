@@ -1,6 +1,6 @@
 # densegas_imaging_bookkeeping
 
-Quick view generated from `densegas_imaging_bookkeeping.xlsx` (saved 2026-12-02 10:37) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_bookkeeping.xlsx` (saved 2026-12-04 09:08) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Tabs: [Summary](#summary) · [All data](#all-data) · [almond](#almond) · [bars_densegas](#bars_densegas) · [ngc2903_densegas](#ngc2903_densegas) · [ngc4254_densegas](#ngc4254_densegas) · [ngc4321_densegas](#ngc4321_densegas)
 
@@ -8,13 +8,13 @@ Tabs: [Summary](#summary) · [All data](#all-data) · [almond](#almond) · [bars
 
 **PHANGS dense-gas imaging: data bookkeeping**
 
-| Imaging project | Galaxies | Project IDs | Data sets | In default run | 12m sets | 7m sets | TP sets | MSs / TP dirs in default run |
-|---|---|---|---|---|---|---|---|---|
-| almond | 26 | 5 | 57 | 53 | 0 | 27 | 26 | 223 |
-| bars_densegas | 5 | 7 | 32 | 26 | 7 | 10 | 9 | 132 |
-| ngc2903_densegas | 1 | 3 | 8 | 8 | 4 | 2 | 2 | 58 |
-| ngc4254_densegas | 1 | 2 | 5 | 3 | 1 | 1 | 1 | 48 |
-| ngc4321_densegas | 1 | 2 | 5 | 5 | 3 | 1 | 1 | 66 |
+| Imaging project | Galaxies | Project IDs | Data sets | In default run | 12m sets | 7m sets | TP sets | MSs / TP dirs in default run | 12m_c5 sets | 12m_c4 sets | 12m_c2 sets | 12m_c1 sets |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| almond | 26 | 5 | 57 | 53 | 0 | 27 | 26 | 223 | 0 | 0 | 0 | 0 |
+| bars_densegas | 5 | 7 | 32 | 26 | 7 | 10 | 9 | 132 | 1 | 0 | 6 | 0 |
+| ngc2903_densegas | 1 | 3 | 8 | 8 | 4 | 2 | 2 | 58 | 0 | 2 | 2 | 0 |
+| ngc4254_densegas | 1 | 2 | 5 | 3 | 1 | 1 | 1 | 48 | 0 | 1 | 0 | 0 |
+| ngc4321_densegas | 1 | 2 | 5 | 5 | 3 | 1 | 1 | 66 | 0 | 0 | 0 | 0 |
 
 Note: "In default run" = the data set has active (not commented-out) rows in that project's ms_file_key.txt; the set counts include only those.
 
@@ -52,6 +52,14 @@ configuration of the antenna pads in the archive (ivoa.obscore antenna_arrays, c
 CASA alma.cycleN.M.cfg pad lists of the observing cycle), and the longest baseline Lmax. The archive
 
 table lists only one or two sample EBs per member. Cycle 1/2 names: C32-N / C34-N.
+
+12m array tags (project tabs, column Array): the array tag of the member in that project's ms_file_key.txt.
+
+Projects with 12m data in two configurations use one tag per configuration: bars_densegas 12m_c5 / 12m_c2,
+
+ngc2903_densegas 12m_c4 / 12m_c2, ngc4254_densegas 12m_c4 / 12m_c1; ngc4321_densegas and the commented-out
+
+2012.1.00001.S rows keep '12m'. '12m sets' counts all of them; the '12m_c* sets' columns count each configuration.
 
 
 ## All data
@@ -225,14 +233,14 @@ table lists only one or two sample EBs per member. Cycle 1/2 names: C32-N / C34-
 | ngc1365 | TP | 2025.1.01648.S | uid://A001/X3833/X212 | Neumann, Lukas | NGC_1365_a_03_TP | Pass | Proprietary |  | 1 | yes |
 | ngc1365 | 7m | 2019.2.00134.S | uid://A001/X14c3/X1041 | Usero, Antonio | NGC1365_a_03_7M | Pass | Public | 5.6.1-8 | 5 | yes |
 | ngc1365 | 7m | 2025.1.01648.S | uid://A001/X3833/X210 | Neumann, Lukas | NGC_1365_a_03_7M | Pass | Proprietary |  | 4 | yes |
-| ngc1365 | 12m | 2025.1.01648.S | uid://A001/X3833/X20e | Neumann, Lukas | NGC_1365_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
+| ngc1365 | 12m_c2 | 2025.1.01648.S | uid://A001/X3833/X20e | Neumann, Lukas | NGC_1365_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
 | ngc1672 | TP | 2017.1.00230.S | uid://A001/X12ce/X78 | Leroy, Adam | NGC_1672_a_03_TP | SemiPass | Public | 5.4.0-68 | 1 | no (commented out) |
 | ngc1672 | TP | 2018.1.01171.S | uid://A001/X133d/X40ae | Leroy, Adam | NGC_1672_a_03_TP | Pass | Public | 5.4.0-68 | 1 | yes |
 | ngc1672 | TP | 2025.1.01648.S | uid://A001/X3833/X21c | Neumann, Lukas | NGC_1672_a_03_TP | Pass | Proprietary |  | 1 | yes |
 | ngc1672 | 7m | 2017.1.00230.S | uid://A001/X12ce/X76 | Leroy, Adam | NGC_1672_a_03_7M | Pass | Public | 5.4.0-70 | 9 | yes |
 | ngc1672 | 7m | 2018.1.01171.S | uid://A001/X133d/X40ac | Leroy, Adam | NGC_1672_a_03_7M | Pass | Public | 5.4.0-70 | 4 | yes |
 | ngc1672 | 7m | 2025.1.01648.S | uid://A001/X3833/X21a | Neumann, Lukas | NGC_1672_a_03_7M | Pass | Proprietary |  | 6 | yes |
-| ngc1672 | 12m | 2025.1.01648.S | uid://A001/X3833/X218 | Neumann, Lukas | NGC_1672_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
+| ngc1672 | 12m_c2 | 2025.1.01648.S | uid://A001/X3833/X218 | Neumann, Lukas | NGC_1672_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
 | ngc4303 | TP | 2017.1.00230.S | uid://A001/X12ce/X84 | Leroy, Adam | NGC_4303_a_03_TP | SemiPass | Public | 5.4.0-68 | 1 | no (commented out) |
 | ngc4303 | TP | 2019.2.00134.S | uid://A001/X14c3/X105b | Usero, Antonio | NGC_4303_a_03_TP | Pass | Public | 5.6.1-8 | 1 | yes |
 | ngc4303 | TP | 2025.1.01648.S | uid://A001/X3833/X226 | Neumann, Lukas | NGC_4303_a_03_TP | Not passed (archive flag) | Proprietary |  | 1 | no (commented out) |
@@ -240,15 +248,15 @@ table lists only one or two sample EBs per member. Cycle 1/2 names: C32-N / C34-
 | ngc4303 | 7m | 2019.2.00134.S | uid://A001/X14c3/X1059 | Usero, Antonio | NGC_4303_a_03_7M | Pass | Public | 5.6.1-8 | 2 | yes |
 | ngc4303 | 7m | 2025.1.01648.S | uid://A001/X3833/X224 | Neumann, Lukas | NGC_4303_a_03_7M | Not passed (archive flag) | Proprietary |  | 1 | no (commented out) |
 | ngc4303 | 7m | 2025.1.01648.S | uid://A001/X3873/X662 | Neumann, Lukas | NGC_4303_b_03_7M | Pass | Proprietary |  | 3 | yes |
-| ngc4303 | 12m | 2025.1.01648.S | uid://A001/X3873/X65e | Neumann, Lukas | NGC_4303_b_03_TM1 | Pass | Proprietary |  | 2 | yes |
+| ngc4303 | 12m_c5 | 2025.1.01648.S | uid://A001/X3873/X65e | Neumann, Lukas | NGC_4303_b_03_TM1 | Pass | Proprietary |  | 2 | yes |
 | ngc4321 | TP | 2017.1.00815.S | uid://A001/X128e/X388 | Gallagher, Molly | NGC_4321_a_03_TP | Pass | Public | 5.4.0-68 | 1 | yes |
 | ngc4321 | TP | 2025.1.01648.S | uid://A001/X3833/X230 | Neumann, Lukas | NGC_4321_a_03_TP | Pass | Proprietary |  | 1 | yes |
 | ngc4321 | 7m | 2017.1.00815.S | uid://A001/X128e/X384 | Gallagher, Molly | NGC_4321_a_03_7M | Pass | Public | 5.4.0-70 | 54 | yes |
 | ngc4321 | 7m | 2025.1.01648.S | uid://A001/X3833/X22e | Neumann, Lukas | NGC_4321_a_03_7M | Pass | Proprietary |  | 5 | yes |
-| ngc4321 | 12m | 2013.1.00634.S | uid://A001/X144/X9a | Leroy, Adam | NGC_4321_a_03_TE | Pass | Public |  | 1 | yes |
-| ngc4321 | 12m | 2013.1.00634.S | uid://A001/X144/Xaa | Leroy, Adam | NGC_4321_b_03_TE | Pass | Public |  | 1 | yes |
-| ngc4321 | 12m | 2017.1.00815.S | uid://A001/X128e/X382 | Gallagher, Molly | NGC_4321_a_03_TM1 | Pass | Public | 5.4.0-70 | 9 | yes |
-| ngc4321 | 12m | 2025.1.01648.S | uid://A001/X3833/X22c | Neumann, Lukas | NGC_4321_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
+| ngc4321 | 12m_c2 | 2013.1.00634.S | uid://A001/X144/X9a | Leroy, Adam | NGC_4321_a_03_TE | Pass | Public |  | 1 | yes |
+| ngc4321 | 12m_c2 | 2013.1.00634.S | uid://A001/X144/Xaa | Leroy, Adam | NGC_4321_b_03_TE | Pass | Public |  | 1 | yes |
+| ngc4321 | 12m_c2 | 2017.1.00815.S | uid://A001/X128e/X382 | Gallagher, Molly | NGC_4321_a_03_TM1 | Pass | Public | 5.4.0-70 | 9 | yes |
+| ngc4321 | 12m_c2 | 2025.1.01648.S | uid://A001/X3833/X22c | Neumann, Lukas | NGC_4321_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
 
 
 ## ngc2903_densegas
@@ -259,10 +267,10 @@ table lists only one or two sample EBs per member. Cycle 1/2 names: C32-N / C34-
 | ngc2903 | TP | 2021.1.00740.S | uid://A001/X1590/X1cee | Barnes, Ashley | NGC2903_a_03_TP | Pass | Public | 6.2.1.7 | 1 | yes |
 | ngc2903 | 7m | 2017.1.00230.S | uid://A001/X12ce/X7c | Leroy, Adam | NGC_2903_a_03_7M | Pass | Public | 5.4.0-70 | 9 | yes |
 | ngc2903 | 7m | 2021.1.00740.S | uid://A001/X1590/X1cec | Barnes, Ashley | NGC2903_a_03_7M | Pass | Public | 6.2.1.7 | 27 | yes |
-| ngc2903 | 12m | 2018.1.01695.S | uid://A001/X133d/X4016 | Bigiel, Frank | NGC2903_a_03_TM1 | Pass | Public | 5.4.0-70 | 3 | yes |
-| ngc2903 | 12m | 2018.1.01695.S | uid://A001/X133d/X4018 | Bigiel, Frank | NGC2903_a_03_TM2 | Pass | Public | 5.4.0-70 | 2 | yes |
-| ngc2903 | 12m | 2021.1.00740.S | uid://A001/X1590/X1ce8 | Barnes, Ashley | NGC2903_a_03_TM1 | Pass | Public | 6.2.1.7 | 10 | yes |
-| ngc2903 | 12m | 2021.1.00740.S | uid://A001/X1590/X1cea | Barnes, Ashley | NGC2903_a_03_TM2 | Pass | Public | 6.5.4.9 | 5 | yes |
+| ngc2903 | 12m_c4 | 2018.1.01695.S | uid://A001/X133d/X4016 | Bigiel, Frank | NGC2903_a_03_TM1 | Pass | Public | 5.4.0-70 | 3 | yes |
+| ngc2903 | 12m_c2 | 2018.1.01695.S | uid://A001/X133d/X4018 | Bigiel, Frank | NGC2903_a_03_TM2 | Pass | Public | 5.4.0-70 | 2 | yes |
+| ngc2903 | 12m_c4 | 2021.1.00740.S | uid://A001/X1590/X1ce8 | Barnes, Ashley | NGC2903_a_03_TM1 | Pass | Public | 6.2.1.7 | 10 | yes |
+| ngc2903 | 12m_c2 | 2021.1.00740.S | uid://A001/X1590/X1cea | Barnes, Ashley | NGC2903_a_03_TM2 | Pass | Public | 6.5.4.9 | 5 | yes |
 
 
 ## ngc4254_densegas
@@ -271,9 +279,9 @@ table lists only one or two sample EBs per member. Cycle 1/2 names: C32-N / C34-
 |---|---|---|---|---|---|---|---|---|---|---|
 | ngc4254 | TP | 2024.1.01512.S | uid://A001/X37c7/Xb9 | Neumann, Lukas | M99_a_03_TP | Pass | Public | 6.6.1.17 | 1 | yes |
 | ngc4254 | 7m | 2024.1.01512.S | uid://A001/X37c7/Xb7 | Neumann, Lukas | M99_a_03_7M | Pass | Proprietary | 6.7.4.8  | 35 | yes |
-| ngc4254 | 12m | 2013.1.00634.S | uid://A001/X144/X96 | Leroy, Adam | NGC_4254_a_03_TE | Pass | Public |  | 1 | no (commented out) |
-| ngc4254 | 12m | 2013.1.00634.S | uid://A001/X144/Xa6 | Leroy, Adam | NGC_4254_b_03_TE | Pass | Public |  | 1 | no (commented out) |
-| ngc4254 | 12m | 2024.1.01512.S | uid://A001/X37c7/Xb3 | Neumann, Lukas | M99_a_03_TM1 | Pass | Public | 6.6.1.17 | 12 | yes |
+| ngc4254 | 12m_c1 | 2013.1.00634.S | uid://A001/X144/X96 | Leroy, Adam | NGC_4254_a_03_TE | Pass | Public |  | 1 | no (commented out) |
+| ngc4254 | 12m_c1 | 2013.1.00634.S | uid://A001/X144/Xa6 | Leroy, Adam | NGC_4254_b_03_TE | Pass | Public |  | 1 | no (commented out) |
+| ngc4254 | 12m_c4 | 2024.1.01512.S | uid://A001/X37c7/Xb3 | Neumann, Lukas | M99_a_03_TM1 | Pass | Public | 6.6.1.17 | 12 | yes |
 
 
 ## ngc4321_densegas
