@@ -37,10 +37,10 @@ timer = StepTimer.for_script(__file__)
 master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/imaging_scripts/keys/master_key.txt"
 
 # Steps to run
-do_singledish = True  # run the PHANGS TP pipeline on the tp entry of ms_file_key
-do_staging = False
-do_imaging = False
-do_postprocess = False
+do_singledish = False
+do_staging = True
+do_imaging = True
+do_postprocess = True
 do_derived = False
 do_release = False
 
