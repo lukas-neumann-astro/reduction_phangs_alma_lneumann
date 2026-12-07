@@ -38,18 +38,18 @@ the wrong version). Each failed calibrated/ is renamed to calibrated.failed_<ver
 Versions that are not installed are skipped. Off by default.
 
 The output of each run goes to <member>/script/restore_scriptForPI.log. Each restored member
-also gets a line in bookkeeping/timing/restore_calibrated.csv (wall time, CASA version, size of
+also gets a line in bookkeeping/timing/run_scriptForPI.csv (wall time, CASA version, size of
 raw/; CPU time only with --cores 1), for the Timing tab of the progress workbook
 (tools/timing_to_xlsx.py). --no-timing switches this off.
 
 Examples:
   # what would run, with which CASA
-  python restore_calibrated.py 2018.1.01171.S --dest /path/to/calibration --dry-run
+  python run_scriptForPI.py 2018.1.01171.S --dest /path/to/calibration --dry-run
   # restore all ALMOND 7m data, two members at a time
-  python restore_calibrated.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \\
+  python run_scriptForPI.py 2017.1.00230.S 2017.1.00815.S 2018.1.01171.S 2019.2.00134.S \\
       --array 7m --dest /path/to/calibration --cores 2
   # one member with a CASA of your choice
-  python restore_calibrated.py 2018.1.01171.S --target NGC_1097 --dest /path/to/calibration \\
+  python run_scriptForPI.py 2018.1.01171.S --target NGC_1097 --dest /path/to/calibration \\
       --casa-exe /nfs/home/lneumann/software/casa/casa-pipeline-release-5.4.0-70.el7/bin/casa
 """
 
@@ -426,7 +426,7 @@ def main():
                    "whose reported CASA version is wrong" % " ".join(FALLBACK_CASA))
     p.add_argument("--dry-run", action="store_true", help="only show what would run")
     p.add_argument("--no-timing", action="store_true",
-                   help="do not log the restore times to bookkeeping/timing/restore_calibrated.csv")
+                   help="do not log the restore times to bookkeeping/timing/run_scriptForPI.csv")
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
     args = p.parse_args()
@@ -472,7 +472,7 @@ def main():
     if args.dry_run or not todo:
         sys.exit(1 if problems else 0)
 
-    args.timer = None if args.no_timing else StepTimer("restore_calibrated")
+    args.timer = None if args.no_timing else StepTimer("run_scriptForPI")
     print("\nRestoring (%d at a time):" % args.cores, flush=True)
     with ThreadPoolExecutor(max_workers=max(1, args.cores)) as pool:
         results = list(pool.map(lambda it: run_member(it, args), todo))
