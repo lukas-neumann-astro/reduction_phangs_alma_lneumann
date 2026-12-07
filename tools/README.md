@@ -90,8 +90,11 @@ python tools/download_from_keys.py --keys almond/imaging_scripts/keys --dest /pa
   incomplete tar is not extracted.
 - After extraction each member is checked for one `raw/*.asdm.sdm` per raw tar, plus `script/`
   and `calibration/`. Problems are listed at the end, and the script then exits with 1.
+- Proprietary data need `--username`. The password is asked once at the start of the run and kept
+  in memory for that run only. It is never stored, and the system keyring is not used, so there
+  are no keyring warnings.
 - Other options as in `download_alma_data.py`: `--mirror`, `--tar-dir` (default `<dest>/_tars`),
-  `--delete-tars`, `--no-extract`, `--username`/`--store-password`.
+  `--delete-tars`, `--no-extract`.
 
 ## `restore_calibrated.py`
 
