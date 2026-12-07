@@ -28,7 +28,7 @@ python download_alma_data.py 2013.1.00634.S --dest /nfs/home/lneumann/reduction/
 # download and unpack (public data)
 python download_alma_data.py 2013.1.00634.S --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration
 
-# proprietary data: astroquery asks for the password (or reads it from the keyring)
+# proprietary data: the password is asked once per run (not stored, no keyring)
 python download_alma_data.py 2025.1.01648.S --target NGC_4321 --array 12m 7m \
     --dest /nfs/home/lneumann/reduction/alma_data_reduction/calibration --username <ALMA user>
 ```

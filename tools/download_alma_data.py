@@ -23,13 +23,13 @@ Examples (run in the Python environment with astroquery, e.g. the phangs env):
   python download_alma_data.py 2025.1.01648.S --target NGC_4321 --array 12m 7m \\
       --dest /path/to/calibration --username <your ALMA user>
 
-Proprietary data need --username. astroquery then asks for the password itself
-(and can keep it in your system keyring with --store-password); this script never
-handles it.
+Proprietary data need --username. The password is asked once at the start of a run and kept
+in memory for that run only: it is not stored, and the system keyring is not used.
 """
 
 import argparse
 import csv
+import getpass
 import glob
 import os
 import re
@@ -209,6 +209,37 @@ def list_files(alma, member, with_products):
     return files
 
 
+def connect(mirror, username=None):
+    """astroquery ALMA query object, logged in if a username is given.
+
+    astroquery looks up the password in the system keyring at the login and again for every
+    download_files() call, and asks for it when there is no keyring (with warnings). Here the
+    password is asked once and kept in memory for this run only; the keyring is never used.
+    """
+    from astroquery.alma import AlmaClass
+
+    class _Alma(AlmaClass):
+        _password = None
+
+        def _get_auth_info(self, username, *, store_password=False, reenter_password=False):
+            if self._password is None:
+                self._password = getpass.getpass("ALMA archive password for %s: " % username)
+            return username, self._password
+
+    alma = _Alma()
+    try:
+        alma.archive_url = MIRRORS[mirror]
+    except Exception:
+        pass
+    if username:
+        try:
+            alma.login(username)
+        except Exception as exc:
+            sys.exit("ALMA login as %s failed: %s" % (username, exc))
+        print("Logged in to the ALMA archive as %s." % username)
+    return alma
+
+
 def human(nbytes):
     for unit in ["B", "kB", "MB", "GB", "TB"]:
         if nbytes < 1024 or unit == "TB":
@@ -247,8 +278,7 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="only list what would be downloaded")
     p.add_argument("--no-extract", action="store_true", help="download only, do not untar")
     p.add_argument("--delete-tars", action="store_true", help="delete each tar after a successful extraction")
-    p.add_argument("--username", help="ALMA archive user, needed for proprietary data")
-    p.add_argument("--store-password", action="store_true", help="let astroquery keep the password in the keyring")
+    p.add_argument("--username", help="ALMA archive user, needed for proprietary data (password asked once per run)")
     p.add_argument("--mirror", choices=sorted(MIRRORS), default="eso", help="archive mirror (default: eso)")
     p.add_argument("--bookkeeping", default=DEFAULT_BOOKKEEPING, help="bookkeeping .xlsx (or .csv)")
     p.add_argument("--keys", default=DEFAULT_KEYS, help="glob for the ms_file_key.txt files")
@@ -261,14 +291,7 @@ def main():
     if not chosen:
         return
 
-    from astroquery.alma import Alma
-    alma = Alma()
-    try:
-        alma.archive_url = MIRRORS[args.mirror]
-    except Exception:
-        pass
-    if args.username:
-        alma.login(args.username, store_password=args.store_password)
+    alma = connect(args.mirror, args.username)
 
     plan, total = [], 0
     for r, _ in chosen:
