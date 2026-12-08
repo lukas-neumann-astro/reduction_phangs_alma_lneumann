@@ -20,7 +20,7 @@ data for every array in the configuration.
 
 ## Data (archive status 2026-11-27, see `../../bookkeeping/densegas_imaging_bookkeeping.xlsx`)
 
-PIs: 2017.1.00815.S Molly Gallagher; 2013.1.00634.S Adam Leroy; 2025.1.01648.S Lukas Neumann.
+PIs: 2017.1.00815.S Molly Gallagher; 2025.1.01648.S Lukas Neumann.
 
 | Project | Array | Member OUS | QA2 | CASA | EBs | Used |
 |---|---|---|---|---|---|---|
@@ -28,8 +28,6 @@ PIs: 2017.1.00815.S Molly Gallagher; 2013.1.00634.S Adam Leroy; 2025.1.01648.S L
 | 2017.1.00815.S | 7m | uid://A001/X128e/X384 | Pass | 5.4.0-70 | 54 | yes (as ALMOND) |
 | 2017.1.00815.S | TP | uid://A001/X128e/X388 | Pass | 5.4.0-68 | – | yes (as ALMOND) |
 | 2017.1.00815.S | TP | uid://A001/X128e/X386 | – | – | – | no science data in the archive |
-| 2013.1.00634.S | 12m TE `_a_` | uid://A001/X144/X9a | Pass | manual (version not read) | 1 | yes; HCN/HCO+/CS, single pointing (~2') |
-| 2013.1.00634.S | 12m TE `_b_` | uid://A001/X144/Xaa | Pass | manual (version not read) | 1 | yes; CS only, single pointing (~2') |
 | 2025.1.01648.S | 12m TM2 / 7m / TP | X3833/X22c, X22e, X230 | Pass | – | – | not in these keys; own project, used in `bars_densegas/` |
 | 2025.1.01648.S | 12m TM1 | X3833/X22a | Not passed | – | – | no |
 
@@ -37,8 +35,6 @@ PIs: 2017.1.00815.S Molly Gallagher; 2013.1.00634.S Adam Leroy; 2025.1.01648.S L
   science-goal folder (`X128e_X380`) follow Ashley Barnes' NGC 4321 key, which ran on the
   restored data on alcina.
 - 7m and TP entries are copied from the ALMOND `ms_file_key.txt`.
-- 2013.1.00634.S (Cycle 2): science-goal folders inferred as group UID − 1 and `*.ms.split.cal`
-  file names assumed; same rows as in `bars_densegas/`.
 
 ## Default run
 

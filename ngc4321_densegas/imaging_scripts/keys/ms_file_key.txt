@@ -47,7 +47,6 @@
 ##########################################################################
 
 # Projects in this key (PI and title from the ALMA archive, 2026-11-27):
-#   2013.1.00634.S  PI Leroy, Adam: Does the Dense Gas Fraction Control SF/H2?
 #   2017.1.00815.S  PI Gallagher, Molly: A Wide, Deep Dense Gas Map of M100 to
 #       Connect Extragalactic and Galactic Dense Gas Results
 #   2025.1.01648.S  PI Neumann, Lukas: Dense gas and star formation in galactic bars
@@ -59,7 +58,6 @@
 #   7m       X128e/X384  QA2 Pass, public, CASA 5.4.0-70                               -> used (54 EBs, as ALMOND)
 #   TP       X128e/X388  QA2 Pass, public, CASA 5.4.0-68                               -> used (as ALMOND)
 #   TP       X128e/X386  'query_a_03_TP', no science data in the archive               -> not listed
-# Also used: 2013.1.00634.S 12m TE '_a_' (X144/X9a) and '_b_' (X144/Xaa), QA2 Pass, public.
 # Not included: 2025.1.01648.S [PI: Neumann] (TM2 X3833/X22c, 7m X22e, TP X230 pass;
 # TM1 X22a not passed). Same Band 3 setup; these data are used in ../../bars_densegas/.
 # 12m file names (*.ms.split.cal) as restored on alcina (Ashley Barnes' NGC 4321 key);
@@ -75,14 +73,6 @@ ngc4321		2017.1.00815.S	all	12m	6	2017.1.00815.S/science_goal.uid___A001_X128e_X
 ngc4321		2017.1.00815.S	all	12m	7	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X17ac.ms.split.cal
 ngc4321		2017.1.00815.S	all	12m	8	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_X2063.ms.split.cal
 ngc4321		2017.1.00815.S	all	12m	9	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xd845af_Xa7bd.ms.split.cal
-
-#### 12m 2013.1.00634.S (Cycle 2, single 12m pointings of ~2 arcmin, QA2 Pass, public; [PI: Leroy]
-#### *.ms.split.cal and science_goal = group - 1 assumed). '_a_' covers HCN/HCO+/CS (3.8 km/s),
-#### '_b_' CS only. Same rows as in ../../bars_densegas/.
-# NGC_4321_a_03_TE member uid://A001/X144/X9a
-ngc4321		2013.1.00634.S	NGC_4321	12m	1	2013.1.00634.S/science_goal.uid___A001_X144_X98/group.uid___A001_X144_X99/member.uid___A001_X144_X9a/calibrated/uid___A002_X9a03fb_X10ae.ms.split.cal
-# NGC_4321_b_03_TE member uid://A001/X144/Xaa
-ngc4321		2013.1.00634.S	NGC_4321	12m	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa8/group.uid___A001_X144_Xa9/member.uid___A001_X144_Xaa/calibrated/uid___A002_X9a3e71_X2b2c.ms.split.cal
 
 #### 7m 2017.1.00815.S (ALMOND) [PI: Gallagher]
 ngc4321		2017.1.00815.S	all	7m	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X384/calibrated/uid___A002_Xc5a30f_X35dd.ms
