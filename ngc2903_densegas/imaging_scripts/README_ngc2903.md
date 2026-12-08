@@ -63,7 +63,7 @@ one configuration; `12m` and `12m+7m` combine both (`'requires':['12m_c4|12m_c2'
 - Line products (10 km/s channels): `hcn`, `hcop`, `cs`, plus `hnco` (HNCO 4-3), `sio` (SiO 2-1),
   `h13cn`, `h13cop`, `cch` (CCH 1-0), `so` (SO 2_3-1_2, 99.3 GHz) and `halpha` (H40α). Continuum
   fitting flags all known lines in the same spectral window. `so` needs
-  `patches/utilsLines_add_so.patch` applied to phangsPipeline (SO is not in its line list).
+  the SO lines of phangsPipeline PR [PhangsTeam/phangs_imaging_scripts#442](https://github.com/PhangsTeam/phangs_imaging_scripts/pull/442) (see `../../README.md`).
 - Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged): staged, imaged and
   post-processed, but not used by the single-dish and derived steps.
 - `interf_configs = ["12m+7m"]`, `feather_configs = ["12m+7m+tp"]`. The keys also define `12m`, `12m_c4`, `12m_c2`,

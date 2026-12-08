@@ -38,7 +38,6 @@ own; `12m` and `12m+7m` combine both.
 tools/                     download, restore and spreadsheet tools (see tools/README.md)
 bookkeeping/               data bookkeeping and reduction progress (.xlsx + generated .md views),
                            timing/ step timing logs
-patches/                   patches for phangsPipeline
 ```
 
 The keys expect this layout on scicomp1. The imaging tree is a clone of this repository.
@@ -53,19 +52,19 @@ The keys expect this layout on scicomp1. The imaging tree is a clone of this rep
 
 ```bash
 conda create -n phangs python=3.12 && conda activate phangs
-git clone https://github.com/akleroy/phangs_imaging_scripts.git
+git clone https://github.com/PhangsTeam/phangs_imaging_scripts.git
 pip install -e "phangs_imaging_scripts[casa]"
 export ANALYSIS_SCRIPTS=/path/to/analysis_scripts   # contains analysisUtils.py, almahelpers_localcopy.py
 ```
 
-Apply the patches in `patches/` to the pipeline clone:
+The `so` line products need the SO lines (`so3sigma21`, `so3sigma32`) in the pipeline's line
+list, added in PR [PhangsTeam/phangs_imaging_scripts#442](https://github.com/PhangsTeam/phangs_imaging_scripts/pull/442). Until that PR is merged, install the pipeline from the PR
+branch instead:
 
 ```bash
-git -C phangs_imaging_scripts apply /path/to/this/repo/patches/utilsLines_add_so.patch
+git -C phangs_imaging_scripts fetch https://github.com/lukas-neumann-astro/phangs_imaging_scripts.git add-so-line
+git -C phangs_imaging_scripts switch -c add-so-line FETCH_HEAD
 ```
-
-The `so` line products need `utilsLines_add_so.patch`. `utilsSingleDish_numpy2_field_radec.patch`
-(TP pipeline under NumPy 2) is merged upstream; it is only needed for older pipeline clones.
 
 **2. Data.** Download the raw data with `tools/download_alma_data.py` (by project ID), or with
 `tools/download_from_keys.py --keys <project>/imaging_scripts/keys` (everything a project's

@@ -83,7 +83,7 @@ are the QA0-pass "progenitor" ASDMs from the archive).
   velocity windows are copied from the PHANGS-ALMA keys.
 - Line products (10 km/s channels): `hcn10`, `hcop10`, `cs21`, plus `hnco43`, `sio21`, `h13cn10`,
   `h13cop10`, `cch10` (CCH 1-0), `so32` (SO 2_3-1_2, 99.3 GHz) and `h40alpha`. Continuum fitting flags
-  all known lines in the same spectral window. `so32` needs `patches/utilsLines_add_so.patch`.
+  all known lines in the same spectral window. `so32` needs the SO lines of phangsPipeline PR [PhangsTeam/phangs_imaging_scripts#442](https://github.com/PhangsTeam/phangs_imaging_scripts/pull/442).
   `run_pipeline_almond.py` lists all lines; the extra ones start commented out.
 - Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged). Off by default
   (`no_cont_imaging = True` in the run script); never used by the single-dish and derived steps.

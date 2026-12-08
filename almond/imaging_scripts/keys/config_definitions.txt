@@ -149,7 +149,7 @@
 # Lines (product names follow the line tags, without '_'). Continuum fitting flags every known
 # line in the same spectral window: lower (~85-89 GHz) HCN, HCO+, HNCO, SiO, H13CN, H13CO+, HN13C,
 # CCH, SO 2_2-1_1; upper (~97-101 GHz) CS, H40alpha, SO 2_3-1_2. 'so' needs
-# patches/utilsLines_add_so.patch in phangsPipeline.
+# the SO lines of phangsPipeline PR PhangsTeam/phangs_imaging_scripts#442.
 
 line_product    hcn10     {'line_tag':'hcn10','channel_kms':10.0,'statwt_edge_kms':100.0}
 line_product    hcn10     {'fitorder':0,'combinespw':False,'lines_to_flag':['hcn','hcop','hnco','sio','h13cn','h13cop','hn13c','cch','so']}
