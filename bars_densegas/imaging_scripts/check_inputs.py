@@ -16,7 +16,18 @@ Exit code is 1 if anything required for staging/imaging/TP is missing.
 import os
 import sys
 
-import phangsPipeline as ppl
+# phangsPipeline imports almahelpers_localcopy and analysisUtils at start-up, so the ALMA
+# analysis_scripts folder must be on the Python path (as in the run script): set
+#   export ANALYSIS_SCRIPTS=/path/to/analysis_scripts
+au_path = os.environ.get("ANALYSIS_SCRIPTS", "")
+if not os.path.isfile(os.path.join(au_path, "almahelpers_localcopy.py")):
+    sys.exit(
+        "analysis_scripts not found (ANALYSIS_SCRIPTS=%r). Set ANALYSIS_SCRIPTS to the folder "
+        "that contains analysisUtils.py and almahelpers_localcopy.py." % au_path
+    )
+sys.path.append(au_path)
+
+import phangsPipeline as ppl  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 master_key = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "keys", "master_key.txt")
