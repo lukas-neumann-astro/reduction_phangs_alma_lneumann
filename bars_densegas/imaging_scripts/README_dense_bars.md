@@ -130,4 +130,12 @@ To run several targets at once, use `python ../../tools/run_parallel.py bars_den
 N separate processes, each with its own targets, and splits the available cores between them via
 `OMP_NUM_THREADS` (see `../../tools/README.md`). Start with `--cores 2`-`4`, since memory, not cores,
 is usually the limit. The run script also takes `--targets`, `--configs` and `--products` to
-override the lists at its top.
+override the lists at its top, and `--steps` (any of `singledish staging imaging postprocess
+derived release`) to override the `do_*` flags. This lets steps run side by side without editing
+the script, e.g. the 7m imaging while the TP pipeline runs:
+
+```bash
+python ../../tools/run_parallel.py bars_densegas --cores 3 -- --steps staging imaging --configs 7m
+```
+
+Post-processing of `7m` feathers with TP (`7m+tp`), so run it only once the TP cubes exist.
