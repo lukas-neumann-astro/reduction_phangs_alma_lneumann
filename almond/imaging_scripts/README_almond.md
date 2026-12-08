@@ -88,6 +88,10 @@ are the QA0-pass "progenitor" ASDMs from the archive).
 - Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged). Off by default
   (`no_cont_imaging = True` in the run script); never used by the single-dish and derived steps.
 - 7m multiscale clean scales [0, 15, 30] arcsec (~2.5x the PHANGS 1.3 mm 7m scales).
+- Imaging uses the PHANGS-ALMA CO(2-1) clean masks `<galaxy>_7m+tp_co21_strictmask.fits`
+  (`keys/cleanmask_key.txt`, all 25 galaxies, must be in `cleanmasks/`), with no single-scale
+  mask, as in Ashley Barnes' ALMOND run and the other dense-gas projects (switched on 2026-12-08;
+  before, the 7m imaging used no clean mask and the S/N-based single-scale mask).
 - Derived products for `7m` and `7m+tp` at 2.1 kpc and 23"; moments strictmom0, strictmom1,
   broadmom0, broadtpeak. Shuffling and flat maps are off until CO(2-1) velocity fields are
   available.
@@ -110,6 +114,7 @@ imaging/almond/
     check_inputs.py        pre-flight check, no CASA needed
   products/{imaging,postprocess,derived,release,singledish}/   created by the pipeline
 calibration/               ms_root: <project>/science_goal.*/group.*/member.*/ (7m calibrated MSs + raw TP members)
+cleanmasks/                cleanmask_root: <galaxy>_7m+tp_co21_strictmask.fits
 ```
 
 ## 1. Environment (current GitHub pipeline, Python 3.12, CASA >= 6.7.3 modular)

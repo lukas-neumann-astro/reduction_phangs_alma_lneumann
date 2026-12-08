@@ -309,10 +309,10 @@ if casa_enabled:
                             imaging_method=imaging_method,
                             do_dirty_image=True,
                             do_revert_to_dirty=True,
-                            do_read_clean_mask=False,  # ALMOND: no external clean masks
+                            do_read_clean_mask=True,  # PHANGS CO(2-1) 7m+TP mask from cleanmask_key (as in A. Barnes' ALMOND run)
                             do_multiscale_clean=True,
                             do_revert_to_multiscale=True,
-                            do_singlescale_mask=True,
+                            do_singlescale_mask=False,  # use the CO mask, as for the other dense-gas projects
                             singlescale_mask_absolute=absolute,
                             singlescale_mask_high_snr=high_snr,
                             singlescale_mask_low_snr=low_snr,

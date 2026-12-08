@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-08 10:20) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-08 14:03) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -12,10 +12,10 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 
 | Project | Stage cells | done | running | failed | todo | Done (%) |
 |---|---|---|---|---|---|---|
-| almond | 850 | 174 | 151 | 0 | 525 | 20.5% |
+| almond | 850 | 175 | 150 | 0 | 525 | 20.6% |
 | bars_densegas | 442 | 14 | 3 | 0 | 425 | 3.2% |
 | ngc2903_densegas | 102 | 17 | 0 | 0 | 85 | 16.7% |
-| ngc4254_densegas | 102 | 15 | 10 | 0 | 77 | 14.7% |
+| ngc4254_densegas | 102 | 14 | 11 | 0 | 77 | 13.7% |
 | ngc4321_densegas | 78 | 4 | 0 | 0 | 74 | 5.1% |
 
 **How to use**
@@ -115,7 +115,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | ngc4826 | 7m | 2019.2.00134.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 |  |
 | ngc4826 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc5248 | TP | 2019.2.00134.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
-| ngc5248 | 7m | 2019.2.00134.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | restore rerun with CASA 6.1.1.15 pipeline 2020.1.0.40 (first run failed: pipeline import, missing libssl.so.10/libcrypto.so.10, now in compat_libs) |
+| ngc5248 | 7m | 2019.2.00134.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | restored with CASA 6.1.1.15 pipeline 2020.1.0.40 (rerun; first run failed: pipeline import, missing libssl.so.10/libcrypto.so.10, now in compat_libs) |
 | ngc5248 | 7m+tp | 2019.2.00134.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc5643 | TP | 2018.1.01171.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-02 |  |
 | ngc5643 | 7m | 2018.1.01171.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-03 |  |
@@ -199,7 +199,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | Target | Config | Project ID(s) | Kind | Download | Calibration | HCN | HCO+ | CS | HNCO | SiO | H13CN | H13CO+ | CCH | SO | Halpha | cont | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ngc4254 | TP | 2024.1.01512.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – |  |  |
-| ngc4254 | 7m | 2024.1.01512.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ |  |  |
+| ngc4254 | 7m | 2024.1.01512.S | interferometer | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-08 | all 35 EBs downloaded; restore rerun with --redo (CASA 6.7.4.8, pipeline 2026.2.0.27); first restore had only 2 of 35 EBs (partial download) |
 | ngc4254 | 12m | 2024.1.01512.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | Dec 1: issue with postprocessing (SD needed) |
 | ngc4254 | 12m_c4 | 2024.1.01512.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
 | ngc4254 | 12m_c1 | 2024.1.01512.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM2 observed 2026-11-13, QA2 not passed yet (not in key) |

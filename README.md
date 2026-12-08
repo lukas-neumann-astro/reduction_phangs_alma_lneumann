@@ -45,7 +45,7 @@ The keys expect this layout on scicomp1. The imaging tree is a clone of this rep
 
 - **Imaging:** `/nfs/home/lneumann/reduction/alma_data_reduction/imaging/<project>/`
 - **Calibrated data (`ms_root`):** `/nfs/home/lneumann/reduction/alma_data_reduction/calibration/<project ID>/science_goal.*/group.*/member.*/`
-- **Clean masks (12m projects):** `/nfs/home/lneumann/reduction/alma_data_reduction/cleanmasks/`. These are the PHANGS-ALMA CO(2-1) masks.
+- **Clean masks (all projects, including ALMOND):** `/nfs/home/lneumann/reduction/alma_data_reduction/cleanmasks/`. These are the PHANGS-ALMA CO(2-1) masks, `<galaxy>_7m+tp_co21_strictmask.fits`.
 
 ## How to run
 

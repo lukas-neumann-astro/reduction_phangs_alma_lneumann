@@ -185,6 +185,7 @@
 # vfield_root is only needed once shuffling/flat maps are switched on.
 
 key_dir             /nfs/home/lneumann/reduction/alma_data_reduction/imaging/almond/imaging_scripts/keys/
+cleanmask_root      /nfs/home/lneumann/reduction/alma_data_reduction/cleanmasks/
 imaging_root        /nfs/home/lneumann/reduction/alma_data_reduction/imaging/almond/products/imaging/
 postprocess_root    /nfs/home/lneumann/reduction/alma_data_reduction/imaging/almond/products/postprocess/
 derived_root        /nfs/home/lneumann/reduction/alma_data_reduction/imaging/almond/products/derived/
@@ -199,7 +200,8 @@ ms_key              ms_file_key.txt
 singledish_key      singledish_key.txt
 distance_key        distance_key.txt
 window_key          window_key.txt
-# cleanmask_key     cleanmask_key.txt    (no clean masks used for ALMOND)
+# PHANGS-ALMA CO(2-1) 7m+TP strict masks (one per galaxy, in cleanmask_root)
+cleanmask_key       cleanmask_key.txt
 
 # Definitions and mapping
 
