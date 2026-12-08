@@ -67,14 +67,14 @@ line_products = [
     "halpha",
 ]
 interf_configs = [
-    "12m+7m",
+    # "12m+7m",
     # "12m",     # 12m only, both configurations
     # "12m_c5",  # 12m extended configuration only (2025.1.01648.S TM1, C-5)
     # "12m_c2",  # 12m compact configuration only (TM2, C-2, + older NGC 4321 12m)
     # "7m",      # reproduces ALMOND
 ]
 feather_configs = [
-    "12m+7m+tp",
+    # "12m+7m+tp",
     # "12m+tp",
     # "7m+tp",
 ]
