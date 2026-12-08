@@ -64,9 +64,11 @@
 # X3833/X21f NGC 4303 '_a_', X3873/X65d NGC 4303 '_b_', X3833/X229 NGC 4321). NGC 1097 has
 # not been observed in 2025.1.01648.S yet (2026-11-27); add its members once delivered.
 # Added for sensitivity: ALMOND 7m/TP (2017.1.00230.S, 2017.1.00815.S, 2018.1.01171.S,
-# 2019.2.00134.S), 2017.1.00815.S 12m and 2013.1.00634.S 12m (NGC 4321). [PI: Usero]
+# 2019.2.00134.S) and 2017.1.00815.S 12m (NGC 4321). [PI: Usero]
 # The Cycle 1 data 2012.1.00001.S (NGC 1097) are listed but commented out: their small
 # mosaics may not match the field of view of the other data.
+# The Cycle 2 data 2013.1.00634.S (NGC 4321) are listed but commented out for now
+# (skipped 2026-12-08; not restored yet).
 # EB lists = QA0-pass 'progenitor' ASDMs from the archive datalink service.
 # Also commented out ('# ngc...'): QA2 not passed / SemiPass data.
 # Not listed (no data delivered, QA2 not passed): 2025.1.01648.S NGC_1672_a_03_TM1
@@ -217,11 +219,11 @@ ngc4303	2025.1.01648.S	all	tp	3	2025.1.01648.S/science_goal.uid___A001_X3873_X65
 # NGC4321
 # ======================================================================
 
-# 2013.1.00634.S 12m, array tag 12m_c2 (compact, longest baseline ~350 m): NGC_4321_a_03_TE (Cycle 2), QA2 Pass, public; HCN/HCO+/CS (3.8 km/s) [uid://A001/X144/X9a] (1 EBs) [PI: Leroy]
-ngc4321	2013.1.00634.S	NGC_4321	12m_c2	1	2013.1.00634.S/science_goal.uid___A001_X144_X98/group.uid___A001_X144_X99/member.uid___A001_X144_X9a/calibrated/uid___A002_X9a03fb_X10ae.ms.split.cal
+# 2013.1.00634.S 12m, array tag 12m_c2 (compact, longest baseline ~350 m): NGC_4321_a_03_TE (Cycle 2), QA2 Pass, public; HCN/HCO+/CS (3.8 km/s) [uid://A001/X144/X9a] (1 EBs) [PI: Leroy] -- commented out for now
+# ngc4321	2013.1.00634.S	NGC_4321	12m_c2	1	2013.1.00634.S/science_goal.uid___A001_X144_X98/group.uid___A001_X144_X99/member.uid___A001_X144_X9a/calibrated/uid___A002_X9a03fb_X10ae.ms.split.cal
 
-# 2013.1.00634.S 12m, array tag 12m_c2 (compact, longest baseline ~350 m): NGC_4321_b_03_TE (Cycle 2), QA2 Pass, public; CS only [uid://A001/X144/Xaa] (1 EBs) [PI: Leroy]
-ngc4321	2013.1.00634.S	NGC_4321	12m_c2	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa8/group.uid___A001_X144_Xa9/member.uid___A001_X144_Xaa/calibrated/uid___A002_X9a3e71_X2b2c.ms.split.cal
+# 2013.1.00634.S 12m, array tag 12m_c2 (compact, longest baseline ~350 m): NGC_4321_b_03_TE (Cycle 2), QA2 Pass, public; CS only [uid://A001/X144/Xaa] (1 EBs) [PI: Leroy] -- commented out for now
+# ngc4321	2013.1.00634.S	NGC_4321	12m_c2	2	2013.1.00634.S/science_goal.uid___A001_X144_Xa8/group.uid___A001_X144_Xa9/member.uid___A001_X144_Xaa/calibrated/uid___A002_X9a3e71_X2b2c.ms.split.cal
 
 # 2017.1.00815.S 12m, array tag 12m_c2 (compact, longest baseline ~360 m): 2017.1.00815.S 12m TM1 (as ngc4321) (9 EBs) [PI: Gallagher]
 ngc4321	2017.1.00815.S	all	12m_c2	1	2017.1.00815.S/science_goal.uid___A001_X128e_X380/group.uid___A001_X128e_X381/member.uid___A001_X128e_X382/calibrated/uid___A002_Xce3de5_X454b.ms.split.cal

@@ -59,8 +59,8 @@ feather_config  7m+tp   {'interf_config':'7m'}
 # (ms_file_key.txt) name the configuration from the Observing Tool:
 #   12m_c5  extended: 2025.1.01648.S TM1 (C-5)
 #   12m_c2  compact:  2025.1.01648.S TM2 (C-2); also the older NGC 4321 12m data
-#           (2013.1.00634.S TE, 2017.1.00815.S TM1), observed in compact configurations
-#           (longest baselines ~350 m, from the archive pad lists).
+#           (2017.1.00815.S TM1; 2013.1.00634.S TE, commented out for now), observed in
+#           compact configurations (longest baselines ~350 m, from the archive pad lists).
 # 'requires' with '|' means either configuration is enough, so galaxies with only one
 # configuration delivered so far are still imaged in 12m and 12m+7m.
 interf_config   12m_c5    {'array_tags':['12m_c5']}
