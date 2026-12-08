@@ -38,10 +38,10 @@ timer = StepTimer.for_script(__file__)
 master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/bars_densegas/imaging_scripts/keys/master_key.txt"
 
 # Steps to run
-do_singledish = True  # run the PHANGS TP pipeline on the tp entries of ms_file_key
-do_staging = False
-do_imaging = False
-do_postprocess = False
+do_singledish = False  # run the PHANGS TP pipeline on the tp entries of ms_file_key
+do_staging = True
+do_imaging = True
+do_postprocess = True
 do_derived = False
 do_release = False
 
@@ -71,7 +71,7 @@ interf_configs = [
     # "12m",     # 12m only, both configurations
     # "12m_c5",  # 12m extended configuration only (2025.1.01648.S TM1, C-5)
     # "12m_c2",  # 12m compact configuration only (TM2, C-2, + older NGC 4321 12m)
-    # "7m",      # reproduces ALMOND
+    "7m",     
 ]
 feather_configs = [
     # "12m+7m+tp",
@@ -105,6 +105,7 @@ do_flatmaps = False  # requires flat masks
 # Command-line options (used by tools/run_parallel.py to give each process its own targets).
 # Without options the lists above apply. Example:
 #   python run_pipeline_dense_bars.py --targets ngc1097 ngc1365 --log-suffix p1
+#   python run_pipeline_dense_bars.py --steps staging imaging --configs 7m
 import argparse  # noqa: E402
 
 _cli = argparse.ArgumentParser(description="PHANGS pipeline run for bars_densegas; options override the lists at the top.")
@@ -113,7 +114,13 @@ _cli.add_argument("--configs", nargs="+", help="interferometric configs (default
 _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
 _cli.add_argument("--log-suffix", default="", help="added to the pipeline log name, one per parallel process")
+_STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
+_cli.add_argument("--steps", nargs="+", choices=_STEPS,
+                  help="run only these steps, overriding the do_* flags above (e.g. --steps staging imaging)")
 _args = _cli.parse_args()
+if _args.steps:
+    do_singledish, do_staging, do_imaging, do_postprocess, do_derived, do_release = (
+        s in _args.steps for s in _STEPS)
 targets = _args.targets or targets
 interf_configs = _args.configs or interf_configs
 feather_configs = _args.feather_configs or feather_configs
