@@ -64,7 +64,7 @@ line_products = [
 interf_configs = [
     # "12m+7m",
     # "12m",     # 12m only, both configurations
-    # "12m_c4",  # 12m extended configuration only (TM1, C-4)
+    "12m_c4",  # 12m extended configuration only (TM1, C-4); the only 12m data so far
     # "12m_c1",  # 12m compact configuration only (TM2, C-1; no data in the key yet)
     "7m",
 ]
@@ -97,8 +97,23 @@ do_flatmaps = False  # requires flat masks
 
 # You should not need to edit below here
 
-# Setup logger
-ppl.setup_logger(level="DEBUG", logfile=None)
+# Command-line options override the lists above, e.g. to run configs in separate processes:
+#   python run_pipeline_ngc4254.py --configs 7m --log-suffix 7m
+#   python run_pipeline_ngc4254.py --configs 12m_c4 --log-suffix 12m_c4
+import argparse  # noqa: E402
+
+_cli = argparse.ArgumentParser(description="PHANGS pipeline run for NGC 4254; options override the lists at the top.")
+_cli.add_argument("--configs", nargs="+", help="interferometric configs (default: interf_configs above)")
+_cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
+_cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
+_cli.add_argument("--log-suffix", default="", help="write the pipeline log to ngc4254_pipeline_<suffix>.log")
+_args = _cli.parse_args()
+interf_configs = _args.configs or interf_configs
+feather_configs = _args.feather_configs or feather_configs
+line_products = _args.products or line_products
+
+# Setup logger (console only, or one file per process with --log-suffix)
+ppl.setup_logger(level="DEBUG", logfile="ngc4254_pipeline_%s.log" % _args.log_suffix if _args.log_suffix else None)
 casalog.filter("INFO")
 casalog.showconsole(True)
 

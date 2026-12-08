@@ -95,6 +95,19 @@ python check_inputs.py            # missing MSs / TP dirs / clean mask; exit 1 i
 python run_pipeline_ngc4254.py
 ```
 
+The configs, products and steps at the top of the run script apply by default (currently
+staging, imaging and post-processing of `7m` and `12m_c4`, the only 12m data so far). `--configs`, `--feather-configs` and
+`--products` override the lists, so configs can run in separate processes at the same time, each
+with its own pipeline log:
+
+```bash
+python run_pipeline_ngc4254.py --configs 7m --log-suffix 7m     # -> ngc4254_pipeline_7m.log
+python run_pipeline_ngc4254.py --configs 12m_c4 --log-suffix 12m_c4   # -> ngc4254_pipeline_12m_c4.log
+```
+
+`12m_c4` has no feather config, so post-processing skips the feather with TP for it (the
+`12m+tp` feather belongs to `12m`, which combines both configurations once C-1 is delivered).
+
 The run script times every step (TP and derived products per target, staging per target and
 config, imaging per target, config and product, ...) and appends one line per step to
 `../../bookkeeping/timing/ngc4254_densegas.csv` (wall and CPU time, peak memory, result).
