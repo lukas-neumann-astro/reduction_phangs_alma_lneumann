@@ -1,6 +1,6 @@
 # densegas_imaging_bookkeeping
 
-Quick view generated from `densegas_imaging_bookkeeping.xlsx` (saved 2026-12-04 09:08) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_bookkeeping.xlsx` (saved 2026-12-08 09:04) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Tabs: [Summary](#summary) · [All data](#all-data) · [almond](#almond) · [bars_densegas](#bars_densegas) · [ngc2903_densegas](#ngc2903_densegas) · [ngc4254_densegas](#ngc4254_densegas) · [ngc4321_densegas](#ngc4321_densegas)
 
@@ -11,10 +11,10 @@ Tabs: [Summary](#summary) · [All data](#all-data) · [almond](#almond) · [bars
 | Imaging project | Galaxies | Project IDs | Data sets | In default run | 12m sets | 7m sets | TP sets | MSs / TP dirs in default run | 12m_c5 sets | 12m_c4 sets | 12m_c2 sets | 12m_c1 sets |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | almond | 26 | 5 | 57 | 53 | 0 | 27 | 26 | 223 | 0 | 0 | 0 | 0 |
-| bars_densegas | 5 | 7 | 32 | 26 | 7 | 10 | 9 | 132 | 1 | 0 | 6 | 0 |
+| bars_densegas | 5 | 7 | 32 | 24 | 5 | 10 | 9 | 130 | 1 | 0 | 4 | 0 |
 | ngc2903_densegas | 1 | 3 | 8 | 8 | 4 | 2 | 2 | 58 | 0 | 2 | 2 | 0 |
 | ngc4254_densegas | 1 | 2 | 5 | 3 | 1 | 1 | 1 | 48 | 0 | 1 | 0 | 0 |
-| ngc4321_densegas | 1 | 2 | 5 | 5 | 3 | 1 | 1 | 66 | 0 | 0 | 0 | 0 |
+| ngc4321_densegas | 1 | 1 | 3 | 3 | 1 | 1 | 1 | 64 | 0 | 0 | 0 | 0 |
 
 Note: "In default run" = the data set has active (not commented-out) rows in that project's ms_file_key.txt; the set counts include only those.
 
@@ -23,7 +23,7 @@ Note: "In default run" = the data set has active (not commented-out) rows in tha
 | Project ID | PI | Title | Members (All data) | Used in |
 |---|---|---|---|---|
 | 2012.1.00001.S | Sheth, Kartik | The Molecular Medium in the Prototypical Barred Spiral NGC 1097 | 2 | bars_densegas |
-| 2013.1.00634.S | Leroy, Adam | Does the Dense Gas Fraction Control SF/H2? | 4 | bars_densegas, ngc4254_densegas, ngc4321_densegas |
+| 2013.1.00634.S | Leroy, Adam | Does the Dense Gas Fraction Control SF/H2? | 4 | bars_densegas, ngc4254_densegas |
 | 2017.1.00230.S | Leroy, Adam | Dense Gas Tracers, Star Formation, Cloud Properties, and Galaxy Structure in Five Nearby Spiral Galaxies | 8 | almond, bars_densegas, ngc2903_densegas |
 | 2017.1.00815.S | Gallagher, Molly | A Wide, Deep Dense Gas Map of M100 to Connect Extragalactic and Galactic Dense Gas Results | 4 | almond, bars_densegas, ngc4321_densegas |
 | 2018.1.01171.S | Leroy, Adam | An ACA Survey of Dense Gas Across, the Nearest, Brightest Southern Galaxy Disks | 22 | almond, bars_densegas |
@@ -68,8 +68,8 @@ ngc2903_densegas 12m_c4 / 12m_c2, ngc4254_densegas 12m_c4 / 12m_c1; ngc4321_dens
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2012.1.00001.S | Sheth, Kartik | NGC1097 | 12m | uid://A002/X5a9a13/X7b7 | uid://A002/X5a9a13/X7b6 | uid://A002/X5a9a13/X7b5 |  | NGC1097_110_12m_C32-5 | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 3 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 1; CS at 0.8 km/s, 0.9". Listed commented out in bars_densegas (small FOV) |  | C34-3, Lmax 556-784 m (3 EBs in archive table) |
 | 2012.1.00001.S | Sheth, Kartik | NGC1097 | 12m | uid://A002/X5ce05d/X1d6 | uid://A002/X5ce05d/X1d5 | uid://A002/X5ce05d/X1d4 |  | NGC1097_89_12m_C32-5 | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 2 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 1; HCN/HCO+ at 0.8 km/s, 1.3". Listed commented out in bars_densegas (small FOV) |  | C34-3, Lmax 646 m (2 EBs in archive table) |
-| 2013.1.00634.S | Leroy, Adam | NGC_4321 | 12m | uid://A001/X144/X9a | uid://A001/X144/X99 | uid://A001/X144/X98 |  | NGC_4321_a_03_TE | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 1 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 2 TE; HCN/HCO+/CS at 3.8 km/s. Used in bars_densegas and ngc4321_densegas |  | C34-2, Lmax 349 m (1 EB in archive table) |
-| 2013.1.00634.S | Leroy, Adam | NGC_4321 | 12m | uid://A001/X144/Xaa | uid://A001/X144/Xa9 | uid://A001/X144/Xa8 |  | NGC_4321_b_03_TE | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 1 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 2 TE; CS only. Used in bars_densegas and ngc4321_densegas |  | C34-1, Lmax 349 m (1 EB in archive table) |
+| 2013.1.00634.S | Leroy, Adam | NGC_4321 | 12m | uid://A001/X144/X9a | uid://A001/X144/X99 | uid://A001/X144/X98 |  | NGC_4321_a_03_TE | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 1 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 2 TE; HCN/HCO+/CS at 3.8 km/s. Listed but commented out in bars_densegas (skipped for now, 2026-12-08) |  | C34-2, Lmax 349 m (1 EB in archive table) |
+| 2013.1.00634.S | Leroy, Adam | NGC_4321 | 12m | uid://A001/X144/Xaa | uid://A001/X144/Xa9 | uid://A001/X144/Xa8 |  | NGC_4321_b_03_TE | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 1 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 2 TE; CS only. Listed but commented out in bars_densegas (skipped for now, 2026-12-08) |  | C34-1, Lmax 349 m (1 EB in archive table) |
 | 2013.1.00634.S | Leroy, Adam | NGC_4254 | 12m | uid://A001/X144/X96 | uid://A001/X144/X95 | uid://A001/X144/X94 |  | NGC_4254_a_03_TE | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 1 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 2 TE, single pointing (~2'); HCN/HCO+/CS at 3.8 km/s. Listed but commented out in ngc4254_densegas (adds little to the imaging) |  | C34-2, Lmax 349 m (1 EB in archive table) |
 | 2013.1.00634.S | Leroy, Adam | NGC_4254 | 12m | uid://A001/X144/Xa6 | uid://A001/X144/Xa5 | uid://A001/X144/Xa4 |  | NGC_4254_b_03_TE | B3 | Pass | Public |  | manual calibration (no pipeline manifest) | 1 EBs | no pipeline manifest; CASA version only inside the auxiliary tar (not read) | Cycle 2 TE, single pointing (~2'); CS only. Listed but commented out in ngc4254_densegas (adds little to the imaging) |  | C34-1, Lmax 349 m (1 EB in archive table) |
 | 2017.1.00230.S | Leroy, Adam | NGC_0628 | 7m | uid://A001/X12ce/X70 | uid://A001/X12ce/X6f | uid://A001/X12ce/X6e | 5.4.0-70 | NGC_0628_a_03_7M | B3 | Pass | Public | 42254M (Pipeline-CASA54-P1-B) | PL calibration and imaging | 9.80 of 9 | QA2 report (HTML) |  |  |  |
@@ -253,8 +253,8 @@ ngc2903_densegas 12m_c4 / 12m_c2, ngc4254_densegas 12m_c4 / 12m_c1; ngc4321_dens
 | ngc4321 | TP | 2025.1.01648.S | uid://A001/X3833/X230 | Neumann, Lukas | NGC_4321_a_03_TP | Pass | Proprietary |  | 1 | yes |
 | ngc4321 | 7m | 2017.1.00815.S | uid://A001/X128e/X384 | Gallagher, Molly | NGC_4321_a_03_7M | Pass | Public | 5.4.0-70 | 54 | yes |
 | ngc4321 | 7m | 2025.1.01648.S | uid://A001/X3833/X22e | Neumann, Lukas | NGC_4321_a_03_7M | Pass | Proprietary |  | 5 | yes |
-| ngc4321 | 12m_c2 | 2013.1.00634.S | uid://A001/X144/X9a | Leroy, Adam | NGC_4321_a_03_TE | Pass | Public |  | 1 | yes |
-| ngc4321 | 12m_c2 | 2013.1.00634.S | uid://A001/X144/Xaa | Leroy, Adam | NGC_4321_b_03_TE | Pass | Public |  | 1 | yes |
+| ngc4321 | 12m_c2 | 2013.1.00634.S | uid://A001/X144/X9a | Leroy, Adam | NGC_4321_a_03_TE | Pass | Public |  | 1 | no (commented out) |
+| ngc4321 | 12m_c2 | 2013.1.00634.S | uid://A001/X144/Xaa | Leroy, Adam | NGC_4321_b_03_TE | Pass | Public |  | 1 | no (commented out) |
 | ngc4321 | 12m_c2 | 2017.1.00815.S | uid://A001/X128e/X382 | Gallagher, Molly | NGC_4321_a_03_TM1 | Pass | Public | 5.4.0-70 | 9 | yes |
 | ngc4321 | 12m_c2 | 2025.1.01648.S | uid://A001/X3833/X22c | Neumann, Lukas | NGC_4321_a_03_TM2 | Pass | Proprietary |  | 2 | yes |
 
@@ -290,6 +290,4 @@ ngc2903_densegas 12m_c4 / 12m_c2, ngc4254_densegas 12m_c4 / 12m_c1; ngc4321_dens
 |---|---|---|---|---|---|---|---|---|---|---|
 | ngc4321 | TP | 2017.1.00815.S | uid://A001/X128e/X388 | Gallagher, Molly | NGC_4321_a_03_TP | Pass | Public | 5.4.0-68 | 1 | yes |
 | ngc4321 | 7m | 2017.1.00815.S | uid://A001/X128e/X384 | Gallagher, Molly | NGC_4321_a_03_7M | Pass | Public | 5.4.0-70 | 54 | yes |
-| ngc4321 | 12m | 2013.1.00634.S | uid://A001/X144/X9a | Leroy, Adam | NGC_4321_a_03_TE | Pass | Public |  | 1 | yes |
-| ngc4321 | 12m | 2013.1.00634.S | uid://A001/X144/Xaa | Leroy, Adam | NGC_4321_b_03_TE | Pass | Public |  | 1 | yes |
 | ngc4321 | 12m | 2017.1.00815.S | uid://A001/X128e/X382 | Gallagher, Molly | NGC_4321_a_03_TM1 | Pass | Public | 5.4.0-70 | 9 | yes |

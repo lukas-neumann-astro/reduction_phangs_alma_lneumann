@@ -15,7 +15,7 @@ track the data and the reduction progress.
 | [`bars_densegas/`](bars_densegas/imaging_scripts/README_dense_bars.md) | NGC 1097, 1365, 1672, 4303, 4321 | 12m + 7m + TP | 2025.1.01648.S plus the ALMOND data and archival 12m data of NGC 4321 |
 | [`ngc2903_densegas/`](ngc2903_densegas/imaging_scripts/README_ngc2903.md) | NGC 2903 | 12m + 7m + TP | 2018.1.01695.S, 2021.1.00740.S, 2017.1.00230.S |
 | [`ngc4254_densegas/`](ngc4254_densegas/imaging_scripts/README_ngc4254.md) | NGC 4254 (M99) | 12m + 7m + TP | 2024.1.01512.S |
-| [`ngc4321_densegas/`](ngc4321_densegas/imaging_scripts/README_ngc4321.md) | NGC 4321 (M100) | 12m + 7m + TP | 2017.1.00815.S, 2013.1.00634.S |
+| [`ngc4321_densegas/`](ngc4321_densegas/imaging_scripts/README_ngc4321.md) | NGC 4321 (M100) | 12m + 7m + TP | 2017.1.00815.S |
 
 The project READMEs (linked above) list the data used, what is left out and why, and the
 settings of the default run. Main configs:
