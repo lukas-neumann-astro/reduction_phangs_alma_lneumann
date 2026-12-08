@@ -70,8 +70,9 @@
 # 12m array tags = configuration: 12m_c4 = TM1 (C-4), 12m_c2 = TM2 (C-2) in both projects, from the
 # antenna pads in the archive (longest baselines 0.78-0.98 km and 0.31-0.36 km; no Observing Tool
 # configuration on record). See configs.txt.
-# 12m file names as restored on alcina (Ashley Barnes' NGC 2903 key; TM2 of 2021 as
-# *.ms.split.cal). All 12m EB lists match the archive QA0-pass lists.
+# 12m file names as restored on alcina (Ashley Barnes' NGC 2903 key). TM2 of 2021 was listed
+# there as *.ms.split.cal, but our scriptForPI restore (CASA 6.5.4.9, selfcal recipe) writes
+# plain *.ms, which are used here. All 12m EB lists match the archive QA0-pass lists.
 
 #### 12m 2021.1.00740.S TM1, array tag 12m_c4 (C-4), member uid://A001/X1590/X1ce8 [PI: Barnes]
 ngc2903		2021.1.00740.S	all	12m_c4	1	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xf45cf6_X666a.ms
@@ -86,11 +87,11 @@ ngc2903		2021.1.00740.S	all	12m_c4	9	2021.1.00740.S/science_goal.uid___A001_X159
 ngc2903		2021.1.00740.S	all	12m_c4	10	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1ce8/calibrated/uid___A002_Xfda0c7_X59d6.ms
 
 #### 12m 2021.1.00740.S TM2, array tag 12m_c2 (C-2), member uid://A001/X1590/X1cea [PI: Barnes]
-ngc2903		2021.1.00740.S	all	12m_c2	11	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X1ff99.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m_c2	12	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X26dc8.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m_c2	13	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X17d.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m_c2	14	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X5e69.ms.split.cal
-ngc2903		2021.1.00740.S	all	12m_c2	15	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1149312_X3b6.ms.split.cal
+ngc2903		2021.1.00740.S	all	12m_c2	11	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X1ff99.ms
+ngc2903		2021.1.00740.S	all	12m_c2	12	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1142854_X26dc8.ms
+ngc2903		2021.1.00740.S	all	12m_c2	13	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X17d.ms
+ngc2903		2021.1.00740.S	all	12m_c2	14	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X11475c1_X5e69.ms
+ngc2903		2021.1.00740.S	all	12m_c2	15	2021.1.00740.S/science_goal.uid___A001_X1590_X1ce6/group.uid___A001_X1590_X1ce7/member.uid___A001_X1590_X1cea/calibrated/uid___A002_X1149312_X3b6.ms
 
 #### 12m 2018.1.01695.S TM1, array tag 12m_c4 (C-4), member uid://A001/X133d/X4016 [PI: Bigiel]
 ngc2903		2018.1.01695.S	all	12m_c4	1	2018.1.01695.S/science_goal.uid___A001_X133d_X4014/group.uid___A001_X133d_X4015/member.uid___A001_X133d_X4016/calibrated/uid___A002_Xdb136e_X199.ms
