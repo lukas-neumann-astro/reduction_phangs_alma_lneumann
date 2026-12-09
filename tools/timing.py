@@ -21,6 +21,7 @@ import csv
 import datetime
 import os
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -203,6 +204,43 @@ def run_tag(targets=None, configs=None, steps=None, products=None, no_cont=False
              part(products, "lines"), "nocont" if no_cont else ""]
     tag = "_".join(p for p in parts if p)
     return "".join(c if c.isalnum() or c in "+-._" else "-" for c in tag) or "run"
+
+
+# Set by tools/run_parallel.py for its processes, which it already logs to logs/<time>_<tag>_p<i>.log.
+PARALLEL_ENV = "PHANGS_RUN_PARALLEL"
+STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
+
+
+def log_run(script_file, targets=None, configs=None, steps=None, products=None, no_cont=False):
+    """Copy everything the run prints (pipeline and CASA messages) to
+    <imaging_scripts>/logs/<time>_<tag>.log, named as by tools/run_parallel.py, e.g.
+    logs/20261209_153000_ngc1365_12m_c2_stage-img_nocont.log. The output still goes to the
+    terminal (or to nohup's file) as before. Does nothing when started by run_parallel.py,
+    which writes its own log. Returns the log path or None."""
+    if os.environ.get(PARALLEL_ENV):
+        return None
+    log_dir = os.path.join(os.path.dirname(os.path.abspath(script_file)), "logs")
+    os.makedirs(log_dir, exist_ok=True)
+    tag = run_tag(targets, configs, steps, products, no_cont)
+    path = os.path.join(log_dir, "%s_%s.log" % (datetime.datetime.now().strftime("%Y%m%d_%H%M%S"), tag))
+    with open(path, "w") as fh:
+        fh.write("# %s\n# cwd: %s\n# OMP_NUM_THREADS=%s\n\n" % (
+            " ".join([sys.executable] + sys.argv), os.getcwd(), os.environ.get("OMP_NUM_THREADS", "not set")))
+    print("logging to %s" % path, flush=True)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    # tee on the process's own stdout/stderr file descriptors, so the output of CASA's C++ code
+    # is copied too; its own session keeps it alive on Ctrl-C until the last lines are written
+    tee = subprocess.Popen(["tee", "-a", path], stdin=subprocess.PIPE, start_new_session=True)
+    os.dup2(tee.stdin.fileno(), 1)
+    os.dup2(tee.stdin.fileno(), 2)
+    tee.stdin.close()
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(line_buffering=True)
+        except (AttributeError, ValueError):
+            pass
+    return path
 
 
 def split_per_target(key_handler):

@@ -28,7 +28,7 @@ casa_enabled = is_casa_installed()
 # Step timing (tools/timing.py): one line per step, target, config and product in
 # bookkeeping/timing/<project>.csv of this repository (see tools/README.md).
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from timing import StepTimer, products_for, select_product, split_per_target  # noqa: E402
+from timing import STEPS, StepTimer, log_run, products_for, select_product, split_per_target  # noqa: E402
 
 timer = StepTimer.for_script(__file__)
 
@@ -115,7 +115,7 @@ _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
 _cli.add_argument("--no-cont", action="store_true",
                   help="skip the continuum in staging, imaging and post-processing (lines only)")
-_cli.add_argument("--log-suffix", default="", help="added to the pipeline log name, one per parallel process")
+_cli.add_argument("--log-suffix", default="", help=argparse.SUPPRESS)  # passed by tools/run_parallel.py; not used
 _STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
 _cli.add_argument("--steps", nargs="+", choices=_STEPS,
                   help="run only these steps, overriding the do_* flags above (e.g. --steps staging imaging)")
@@ -129,6 +129,11 @@ feather_configs = _args.feather_configs or feather_configs
 line_products = _args.products or line_products
 if _args.no_cont:
     no_cont_imaging = True
+
+# Copy all output to logs/<time>_<targets>_<configs>_<steps>[_<lines>][_nocont].log
+# (not when started by tools/run_parallel.py, which writes that log itself)
+log_run(__file__, targets=targets, configs=interf_configs, steps=[s for s in STEPS if globals()["do_" + s]],
+        products=_args.products, no_cont=no_cont_imaging)
 
 # Setup logger
 ppl.setup_logger(level="DEBUG", logfile=None)

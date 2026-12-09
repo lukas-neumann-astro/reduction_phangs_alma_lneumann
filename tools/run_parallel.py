@@ -41,7 +41,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from timing import run_tag  # noqa: E402
+from timing import PARALLEL_ENV, STEPS, run_tag  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -71,9 +71,6 @@ def script_list(source, name):
     """The list assigned to `name` at the top level of the run script (e.g. targets)."""
     value = script_value(source, name)
     return list(value) if value is not None else None
-
-
-STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
 
 
 def run_settings(source, extra):
@@ -157,6 +154,7 @@ def main():
     env = dict(os.environ)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         env[var] = str(threads)
+    env[PARALLEL_ENV] = "1"   # the run scripts then leave the logging to this launcher
     running = []
 
     def stop_all(*_):

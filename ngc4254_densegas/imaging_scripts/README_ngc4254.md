@@ -100,12 +100,12 @@ python run_pipeline_ngc4254.py
 The configs, products and steps at the top of the run script apply by default (currently
 staging, imaging and post-processing of `7m` and `12m_c4`, the only 12m data so far). `--configs`, `--feather-configs` and
 `--products` override the lists, `--steps` picks steps and `--no-cont` leaves out the continuum,
-so configs can run in separate processes at the same time. Each run writes its pipeline log to
-`logs/` with a name saying what it does (`--log-suffix` to choose the end yourself):
+so configs can run in separate processes at the same time. Each run copies all its output to
+`logs/` with a name saying what it does:
 
 ```bash
-python run_pipeline_ngc4254.py --configs 7m --no-cont      # -> logs/ngc4254_<time>_7m_stage-img-pp_nocont.log
-python run_pipeline_ngc4254.py --configs 12m_c4            # -> logs/ngc4254_<time>_12m_c4_stage-img-pp.log
+python run_pipeline_ngc4254.py --configs 7m --no-cont      # -> logs/<time>_ngc4254_7m_stage-img-pp_nocont.log
+python run_pipeline_ngc4254.py --configs 12m_c4            # -> logs/<time>_ngc4254_12m_c4_stage-img-pp.log
 ```
 
 `12m_c4` has no feather config, so post-processing skips the feather with TP for it (the

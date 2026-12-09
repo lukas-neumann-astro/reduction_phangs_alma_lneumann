@@ -27,7 +27,7 @@ casa_enabled = is_casa_installed()
 # Step timing (tools/timing.py): one line per step, target, config and product in
 # bookkeeping/timing/<project>.csv of this repository (see tools/README.md).
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from timing import StepTimer, products_for, select_product, split_per_target  # noqa: E402
+from timing import STEPS, StepTimer, log_run, products_for, select_product, split_per_target  # noqa: E402
 
 timer = StepTimer.for_script(__file__)
 
@@ -94,6 +94,11 @@ do_flatmask = False  # needs vfields; also uncomment flat moments in derived_key
 do_flatmaps = False  # requires flat masks
 
 # You should not need to edit below here
+
+# Copy all output to logs/<time>_<targets>_<configs>_<steps>[_<lines>][_nocont].log
+# (not when started by tools/run_parallel.py, which writes that log itself)
+log_run(__file__, targets=targets, configs=interf_configs, steps=[s for s in STEPS if globals()["do_" + s]],
+        products=None, no_cont=no_cont_imaging)
 
 # Setup logger
 ppl.setup_logger(level="DEBUG", logfile=None)
