@@ -69,3 +69,10 @@
 # multiscale. The PSF peak is 8 px off the image centre and the 252 px PSF patch then runs
 # past the image edge (casacore::ArrayError, crash on 2026-12-09). 660" gives 276 px.
 ngc1672_7m_cont     deltadec    660
+
+# NGC 1365 7m continuum: same crash (2026-12-09). Auto image 200 x 144 px; the PSF peak is
+# about +12 px (RA) and -22 px (Dec) off the image centre, so the PSF patch runs past the edge.
+# A 252 px patch around that peak needs at least 276 x 296 px. 720" x 780" gives that for any
+# cell up to about 2.6" (about 360 x 390 px at 2.0").
+ngc1365_7m_cont     deltara     720
+ngc1365_7m_cont     deltadec    780
