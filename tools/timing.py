@@ -182,6 +182,29 @@ def select_product(handler, product, is_cont):
         handler.set_line_products(only=[product])
 
 
+_STEP_ABBREV = {"singledish": "sd", "staging": "stage", "imaging": "img", "postprocess": "pp",
+                "derived": "derived", "release": "release"}
+
+
+def run_tag(targets=None, configs=None, steps=None, products=None, no_cont=False, max_items=3):
+    """Short label of what a run does, for log file names, e.g.
+    'ngc1365-ngc1672_7m_img_nocont' or 'ngc4254_7m_stage-img-pp_hcn-hcop'.
+    Lists longer than max_items are counted ('5targets'); None or empty parts are left out
+    (steps in the order of the pipeline, products only when chosen on the command line)."""
+    def part(items, what):
+        items = [str(i) for i in (items or [])]
+        if not items:
+            return ""
+        return "-".join(items) if len(items) <= max_items else "%d%s" % (len(items), what)
+
+    order = list(_STEP_ABBREV)
+    step_list = [_STEP_ABBREV[s] for s in sorted(set(steps or []), key=order.index) if s in _STEP_ABBREV]
+    parts = [part(targets, "targets"), part(configs, "configs"), "-".join(step_list),
+             part(products, "lines"), "nocont" if no_cont else ""]
+    tag = "_".join(p for p in parts if p)
+    return "".join(c if c.isalnum() or c in "+-._" else "-" for c in tag) or "run"
+
+
 def split_per_target(key_handler):
     """Running steps one target at a time is safe unless linear mosaics are defined (the
     mosaic needs all its parts in the same call)."""

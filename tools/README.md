@@ -213,8 +213,16 @@ python tools/run_parallel.py almond --cores 3 -- --configs 7m --products hcn10 h
   options also work when running the script directly, e.g.
   `python run_pipeline_almond.py --targets ngc1097`).
 - Each process runs in `<project>/imaging_scripts/`, writes its output to
-  `logs/parallel_<time>_p<i>.log` there and gets `OMP_NUM_THREADS` = available cores / N
-  (`--threads` to change), so `--cores` sets how many targets run at once, not the total cores used. ALMOND's pipeline log gets a `_p<i>` suffix.
+  `logs/<time>_<tag>_p<i>.log` there and gets `OMP_NUM_THREADS` = available cores / N
+  (`--threads` to change), so `--cores` sets how many targets run at once, not the total cores used.
+  The tag says what the process runs: its targets, configs, steps (`sd`, `stage`, `img`, `pp`,
+  `derived`, `release`), the lines if chosen with `--products`, and `nocont` when the continuum is
+  skipped; lists of more than three are counted. Example:
+  `logs/20261209_143000_ngc1365_7m_img_nocont_p1.log`. Options not given after `--` are taken
+  from the top of the run script. ALMOND's pipeline log `almond_pipeline_<tag>_p<i>.log` gets the
+  same tag.
+- `run_pipeline_ngc4254.py` (no `--targets`, so run directly) writes its pipeline log to
+  `logs/ngc4254_<time>_<configs>_<steps>[_<lines>][_nocont].log` the same way.
 - Processes start 20 s apart (`--stagger`), so the first one creates the shared output folders.
   Each target writes to its own folders and the timing log is shared safely. The launcher
   refuses to run if the keys define linear mosaics (their parts must run in one process).

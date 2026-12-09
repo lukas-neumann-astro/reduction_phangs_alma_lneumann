@@ -5,11 +5,13 @@ The PHANGS pipeline processes targets one after another in one process. This lau
 the targets of a project over N processes (round-robin in the order of the run script's
 targets list) and starts
 
-    python run_pipeline_<name>.py --targets <its targets> --log-suffix p<i> [extra options]
+    python run_pipeline_<name>.py --targets <its targets> --log-suffix <tag>_p<i> [extra options]
 
 in <project>/imaging_scripts/, one process at a time with a pause in between (--stagger), so
 the first one can create the shared output folders. Each process writes its output to
-<project>/imaging_scripts/logs/parallel_<time>_p<i>.log, gets OMP_NUM_THREADS = available cores
+<project>/imaging_scripts/logs/<time>_<tag>_p<i>.log, where <tag> says what the process runs
+(targets, configs, steps, chosen lines, 'nocont'; see run_tag in tools/timing.py), e.g.
+logs/20261209_143000_ngc1365_7m_img_nocont_p1.log. It gets OMP_NUM_THREADS = available cores
 // N (change with --threads), and logs its step times as usual (tools/timing.py). The launcher
 waits for all processes and exits with 1 if any of them failed. Ctrl-C stops all of them.
 
@@ -38,6 +40,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from timing import run_tag  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -50,12 +55,40 @@ def run_script(project, script=None):
     return found[0]
 
 
-def script_list(source, name):
-    """The list assigned to `name` at the top level of the run script (e.g. targets)."""
+def script_value(source, name):
+    """The literal assigned to `name` at the top level of the run script (last assignment wins)."""
+    value = None
     for node in ast.parse(source).body:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
-            return list(ast.literal_eval(node.value))
-    return None
+            try:
+                value = ast.literal_eval(node.value)
+            except ValueError:
+                pass
+    return value
+
+
+def script_list(source, name):
+    """The list assigned to `name` at the top level of the run script (e.g. targets)."""
+    value = script_value(source, name)
+    return list(value) if value is not None else None
+
+
+STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
+
+
+def run_settings(source, extra):
+    """configs, steps, products and no_cont of a process: the options after '--' where given,
+    otherwise the defaults at the top of the run script (for the log name only)."""
+    p = argparse.ArgumentParser(add_help=False)
+    p.add_argument("--configs", nargs="+")
+    p.add_argument("--steps", nargs="+")
+    p.add_argument("--products", nargs="+")
+    p.add_argument("--no-cont", action="store_true")
+    opts, _ = p.parse_known_args(extra)
+    configs = opts.configs or script_list(source, "interf_configs")
+    steps = opts.steps or [s for s in STEPS if script_value(source, "do_" + s)]
+    no_cont = opts.no_cont or bool(script_value(source, "no_cont_imaging"))
+    return configs, steps, opts.products, no_cont
 
 
 def mosaics_defined(script_dir):
@@ -106,13 +139,15 @@ def main():
     threads = args.threads or max(1, n_cpus() // procs)
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     log_dir = os.path.join(script_dir, "logs")
+    configs, steps, products, no_cont = run_settings(source, extra)
 
     print("%s: %d target(s) in %d process(es), OMP_NUM_THREADS=%d each (%d cores available)" % (
         os.path.relpath(script, ROOT), len(targets), procs, threads, n_cpus()))
     plan = []
     for i, group in enumerate(groups, start=1):
-        cmd = [args.python, os.path.basename(script), "--targets"] + group + ["--log-suffix", "p%d" % i] + extra
-        log = os.path.join(log_dir, "parallel_%s_p%d.log" % (stamp, i))
+        tag = "%s_p%d" % (run_tag(group, configs, steps, products, no_cont), i)
+        cmd = [args.python, os.path.basename(script), "--targets"] + group + ["--log-suffix", tag] + extra
+        log = os.path.join(log_dir, "%s_%s.log" % (stamp, tag))
         plan.append((i, group, cmd, log))
         print("  p%d: %s\n      log: %s" % (i, " ".join(group), os.path.relpath(log, ROOT)))
     if args.dry_run:

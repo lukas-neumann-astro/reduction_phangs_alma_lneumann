@@ -1,6 +1,7 @@
 # NGC 4254 (12m+7m+TP; HCN, HCO+, CS; 2024.1.01512.S) version of run_pipeline_phangs-alma.py
 # for the current GitHub pipeline (Python 3.12, CASA >= 6.7.3). Replaces the
 # legacy run_casa_pipeline.py (old in-repo pipeline copy, CASA 6.7.2 on alcina).
+import datetime
 import os
 import sys
 
@@ -27,7 +28,7 @@ casa_enabled = is_casa_installed()
 # Step timing (tools/timing.py): one line per step, target, config and product in
 # bookkeeping/timing/<project>.csv of this repository (see tools/README.md).
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from timing import StepTimer, products_for, select_product, split_per_target  # noqa: E402
+from timing import StepTimer, products_for, run_tag, select_product, split_per_target  # noqa: E402
 
 timer = StepTimer.for_script(__file__)
 
@@ -98,9 +99,11 @@ do_flatmaps = False  # requires flat masks
 # You should not need to edit below here
 
 # Command-line options override the lists above, e.g. to run configs in separate processes:
-#   python run_pipeline_ngc4254.py --configs 7m --log-suffix 7m
-#   python run_pipeline_ngc4254.py --configs 12m_c4 --log-suffix 12m_c4
-#   python run_pipeline_ngc4254.py --configs 7m --feather-configs 7m+tp --steps staging imaging postprocess --log-suffix 7m
+#   python run_pipeline_ngc4254.py --configs 7m
+#   python run_pipeline_ngc4254.py --configs 12m_c4
+#   python run_pipeline_ngc4254.py --configs 7m --feather-configs 7m+tp --steps staging imaging postprocess --no-cont
+# The pipeline log is logs/ngc4254_<time>_<configs>_<steps>[_<lines>][_nocont].log
+# (or logs/ngc4254_<time>_<suffix>.log with --log-suffix).
 import argparse  # noqa: E402
 
 _cli = argparse.ArgumentParser(description="PHANGS pipeline run for NGC 4254; options override the lists at the top.")
@@ -109,7 +112,8 @@ _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
 _cli.add_argument("--no-cont", action="store_true",
                   help="skip the continuum in staging, imaging and post-processing (lines only)")
-_cli.add_argument("--log-suffix", default="", help="write the pipeline log to ngc4254_pipeline_<suffix>.log")
+_cli.add_argument("--log-suffix", default="", help="name the pipeline log logs/ngc4254_<time>_<suffix>.log "
+                  "(default: configs, steps, lines and nocont of the run)")
 _STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
 _cli.add_argument("--steps", nargs="+", choices=_STEPS,
                   help="run only these steps, overriding the do_* flags above (e.g. --steps staging imaging)")
@@ -123,8 +127,14 @@ line_products = _args.products or line_products
 if _args.no_cont:
     no_cont_imaging = True
 
-# Setup logger (console only, or one file per process with --log-suffix)
-ppl.setup_logger(level="DEBUG", logfile="ngc4254_pipeline_%s.log" % _args.log_suffix if _args.log_suffix else None)
+# Setup logger: console, plus a pipeline log in logs/ named after what this run does
+_run_steps = [s for s in _STEPS if globals()["do_" + s]]
+_log_tag = _args.log_suffix or run_tag(configs=interf_configs, steps=_run_steps, products=_args.products,
+                                       no_cont=no_cont_imaging)
+_log_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+os.makedirs(_log_dir, exist_ok=True)
+ppl.setup_logger(level="DEBUG", logfile=os.path.join(
+    _log_dir, "ngc4254_%s_%s.log" % (datetime.datetime.now().strftime("%Y%m%d_%H%M%S"), _log_tag)))
 casalog.filter("INFO")
 casalog.showconsole(True)
 

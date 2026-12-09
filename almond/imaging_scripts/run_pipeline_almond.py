@@ -141,7 +141,7 @@ line_products = _args.products or line_products
 
 # Setup logger
 # one log per process when run in parallel (tools/run_parallel.py passes --log-suffix)
-ppl.setup_logger(level="DEBUG", logfile="almond_pipeline_tp_run%s.log" % ("_" + _args.log_suffix if _args.log_suffix else ""))
+ppl.setup_logger(level="DEBUG", logfile="almond_pipeline%s.log" % ("_" + _args.log_suffix if _args.log_suffix else ""))
 casalog.filter("INFO")
 casalog.showconsole(True)
 
