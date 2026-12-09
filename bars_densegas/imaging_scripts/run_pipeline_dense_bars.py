@@ -113,6 +113,8 @@ _cli.add_argument("--targets", nargs="+", help="only these targets (default: tar
 _cli.add_argument("--configs", nargs="+", help="interferometric configs (default: interf_configs above)")
 _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
+_cli.add_argument("--no-cont", action="store_true",
+                  help="skip the continuum in staging, imaging and post-processing (lines only)")
 _cli.add_argument("--log-suffix", default="", help="added to the pipeline log name, one per parallel process")
 _STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
 _cli.add_argument("--steps", nargs="+", choices=_STEPS,
@@ -125,6 +127,8 @@ targets = _args.targets or targets
 interf_configs = _args.configs or interf_configs
 feather_configs = _args.feather_configs or feather_configs
 line_products = _args.products or line_products
+if _args.no_cont:
+    no_cont_imaging = True
 
 # Setup logger
 ppl.setup_logger(level="DEBUG", logfile=None)

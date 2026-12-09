@@ -60,7 +60,9 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
   `12m_c4` and `12m_c1` (one configuration each), and `7m` (clean scales 0, 15, 30 arcsec) / `7m+tp`.
 - Imaging uses the PHANGS-ALMA CO(2-1) clean mask `ngc4254_7m+tp_co21_strictmask.fits`
   (`keys/cleanmask_key.txt`, must be in `cleanmasks/`), with no single-scale mask, as in the
-  Dec 2025 run. `keys/cube_mosaic.clean` keeps the earlier tuning (pblimit 0.2, cyclefactor 1).
+  Dec 2025 run. `keys/cube_mosaic.clean` keeps the earlier cyclefactor 1. pblimit is 0.25 for cubes
+  and continuum since 2026-12-09 (all dense-gas projects, as in the original ALMOND delivery;
+  before: 0.2 cubes, 0.5 continuum).
 - Derived products for `12m+7m` and `12m+7m+tp` (also `12m`, `12m+tp`, `12m_c4`, `12m_c1`) at 150 pc, 1 kpc and 2.1 kpc
   (ALMOND comparison scale); `7m` and `7m+tp` at 2.1 kpc and 23"; moments strictmom0, strictmom1,
   broadmom0, broadtpeak.

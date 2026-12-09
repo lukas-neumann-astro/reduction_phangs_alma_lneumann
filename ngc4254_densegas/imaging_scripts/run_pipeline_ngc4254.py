@@ -71,7 +71,7 @@ interf_configs = [
 feather_configs = [
     # "12m+7m+tp",
     # "12m+tp",
-    # "7m+tp",
+    "7m+tp",  # TP cubes done; only used when the 7m config runs
 ]
 
 # Continuum product 'cont' (configs.txt): staged, imaged and post-processed, but not used by
@@ -100,17 +100,28 @@ do_flatmaps = False  # requires flat masks
 # Command-line options override the lists above, e.g. to run configs in separate processes:
 #   python run_pipeline_ngc4254.py --configs 7m --log-suffix 7m
 #   python run_pipeline_ngc4254.py --configs 12m_c4 --log-suffix 12m_c4
+#   python run_pipeline_ngc4254.py --configs 7m --feather-configs 7m+tp --steps staging imaging postprocess --log-suffix 7m
 import argparse  # noqa: E402
 
 _cli = argparse.ArgumentParser(description="PHANGS pipeline run for NGC 4254; options override the lists at the top.")
 _cli.add_argument("--configs", nargs="+", help="interferometric configs (default: interf_configs above)")
 _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
+_cli.add_argument("--no-cont", action="store_true",
+                  help="skip the continuum in staging, imaging and post-processing (lines only)")
 _cli.add_argument("--log-suffix", default="", help="write the pipeline log to ngc4254_pipeline_<suffix>.log")
+_STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
+_cli.add_argument("--steps", nargs="+", choices=_STEPS,
+                  help="run only these steps, overriding the do_* flags above (e.g. --steps staging imaging)")
 _args = _cli.parse_args()
+if _args.steps:
+    do_singledish, do_staging, do_imaging, do_postprocess, do_derived, do_release = (
+        s in _args.steps for s in _STEPS)
 interf_configs = _args.configs or interf_configs
 feather_configs = _args.feather_configs or feather_configs
 line_products = _args.products or line_products
+if _args.no_cont:
+    no_cont_imaging = True
 
 # Setup logger (console only, or one file per process with --log-suffix)
 ppl.setup_logger(level="DEBUG", logfile="ngc4254_pipeline_%s.log" % _args.log_suffix if _args.log_suffix else None)
