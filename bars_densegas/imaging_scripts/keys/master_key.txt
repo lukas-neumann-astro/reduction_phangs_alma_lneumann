@@ -33,8 +33,8 @@ target_key	    	targets.txt
 imaging_key		    imaging_recipes.txt
 moment_key		    moment_key.txt
 derived_key		    derived_key.txt
+override_key	    overrides.txt
 
 # Not used in this project right now
 #linmos_key		    linearmosaic_definitions.txt
-#override_key	    overrides.txt
 #dir_key		    dir_key.txt

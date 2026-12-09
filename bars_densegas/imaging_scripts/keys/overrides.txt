@@ -61,3 +61,11 @@
 # column 2: parameter to override
 # column 3: new value
 #
+# -----------------------------------------------------------
+# bars_densegas
+# -----------------------------------------------------------
+
+# NGC 1672 7m continuum: the auto image (360 x 160 px, 2.4") is too short in Dec for mtmfs
+# multiscale. The PSF peak is 8 px off the image centre and the 252 px PSF patch then runs
+# past the image edge (casacore::ArrayError, crash on 2026-12-09). 660" gives 276 px.
+ngc1672_7m_cont     deltadec    660
