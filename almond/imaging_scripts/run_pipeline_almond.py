@@ -118,6 +118,7 @@ do_flatmaps = False  # requires flat masks
 # Command-line options (used by tools/run_parallel.py to give each process its own targets).
 # Without options the lists above apply. Example:
 #   python run_pipeline_almond.py --targets ngc1097 ngc1365 --log-suffix p1
+#   python run_pipeline_almond.py --targets ngc3059 --steps staging imaging postprocess --products hcn10
 import argparse  # noqa: E402
 
 _cli = argparse.ArgumentParser(description="PHANGS pipeline run for ALMOND; options override the lists at the top.")
@@ -126,7 +127,13 @@ _cli.add_argument("--configs", nargs="+", help="interferometric configs (default
 _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
 _cli.add_argument("--log-suffix", default="", help="added to the pipeline log name, one per parallel process")
+_STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
+_cli.add_argument("--steps", nargs="+", choices=_STEPS,
+                  help="run only these steps, overriding the do_* flags above (e.g. --steps staging imaging)")
 _args = _cli.parse_args()
+if _args.steps:
+    do_singledish, do_staging, do_imaging, do_postprocess, do_derived, do_release = (
+        s in _args.steps for s in _STEPS)
 targets = _args.targets or targets
 interf_configs = _args.configs or interf_configs
 feather_configs = _args.feather_configs or feather_configs
