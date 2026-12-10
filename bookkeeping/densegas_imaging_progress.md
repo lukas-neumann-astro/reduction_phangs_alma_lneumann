@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-09 11:27) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-10 07:03) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -13,7 +13,7 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 | Project | Stage cells | done | running | failed | todo | Done (%) |
 |---|---|---|---|---|---|---|
 | almond | 850 | 295 | 50 | 0 | 505 | 34.7% |
-| bars_densegas | 442 | 17 | 64 | 0 | 361 | 3.8% |
+| bars_densegas | 442 | 37 | 122 | 0 | 283 | 8.4% |
 | ngc2903_densegas | 102 | 17 | 0 | 0 | 85 | 16.7% |
 | ngc4254_densegas | 102 | 15 | 21 | 0 | 66 | 14.7% |
 | ngc4321_densegas | 78 | 4 | 1 | 0 | 73 | 5.1% |
@@ -137,24 +137,24 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | ngc1097 | TP | 2018.1.01171.S | singledish | ✅ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 |  |
 | ngc1097 | 7m | 2018.1.01171.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | calibration of the ALMOND-project 7m data (2018.1.01171.S) done |
 | ngc1097 | 7m+tp | 2018.1.01171.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1365 | TP | 2019.2.00134.S, 2025.1.01648.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-08 | downloaded: 2019.2.00134.S, 2025.1.01648.S; TP imaging running (parallel, one process per galaxy) |
-| ngc1365 | 7m | 2019.2.00134.S, 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 2026-12-09 | calibration done; 7m imaging of lines finished; cont crashed 09.12. (PSF patch off image edge), rerun with deltara 720 / deltadec 780 override; post-processing after TP \| 09.12.: pblimit changed to 0.25 (cubes + cont, was 0.2/0.5); to be re-imaged |
+| ngc1365 | TP | 2019.2.00134.S, 2025.1.01648.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-10 | downloaded: 2019.2.00134.S, 2025.1.01648.S; TP imaging done (all 10 lines; confirmed 10.12.) |
+| ngc1365 | 7m | 2019.2.00134.S, 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-09 | 7m line imaging with pblimit 0.25 running (restarted 09.12.); cont postponed (weight outliers in the continuum MS) |
 | ngc1365 | 12m | 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
 | ngc1365 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 not in the archive yet |
-| ngc1365 | 12m_c2 | 2025.1.01648.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | downloaded: 2025.1.01648.S; calibration done |
-| ngc1365 | 12m+7m | 2019.2.00134.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1365 | 7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1365 | 12m_c2 | 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-09 | 12m_c2 line imaging running since 09.12. (pblimit 0.25, no cont) |
+| ngc1365 | 12m+7m | 2019.2.00134.S, 2025.1.01648.S | interferometer combination | – | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-09 | line imaging running since 09.12. with 12m_c2 + 7m only (12m_c5 not available yet: redo when it is); no cont |
+| ngc1365 | 7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-09 | feather of the 7m lines with TP running (09.12.) |
 | ngc1365 | 12m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1365 | 12m+7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1672 | TP | 2018.1.01171.S, 2025.1.01648.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-08 | downloaded: 2018.1.01171.S, 2025.1.01648.S; TP imaging running (parallel, one process per galaxy) |
-| ngc1672 | 7m | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 2026-12-09 | calibration done; 7m imaging of all lines + cont finished 09.12. (cont with deltadec 660 override); post-processing after TP \| 09.12.: pblimit changed to 0.25 (cubes + cont, was 0.2/0.5); to be re-imaged |
+| ngc1365 | 12m+7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-09 | feather of 12m+7m (C-2 + 7m only) with TP running (09.12.); redo with C-5 |
+| ngc1672 | TP | 2018.1.01171.S, 2025.1.01648.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-10 | downloaded: 2018.1.01171.S, 2025.1.01648.S; TP imaging done (all 10 lines; confirmed 10.12.) |
+| ngc1672 | 7m | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-09 | 7m line imaging with pblimit 0.25 running (restarted 09.12.); cont postponed (weight outliers in the continuum MS) |
 | ngc1672 | 12m | 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
 | ngc1672 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 observed, QA2 not passed yet (not in key) |
-| ngc1672 | 12m_c2 | 2025.1.01648.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | downloaded: 2025.1.01648.S; calibration done |
-| ngc1672 | 12m+7m | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
-| ngc1672 | 7m+tp | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1672 | 12m_c2 | 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-09 | 12m_c2 line imaging running since 09.12. (pblimit 0.25, no cont) |
+| ngc1672 | 12m+7m | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | interferometer combination | – | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | ⬜ | 2026-12-09 | line imaging running since 09.12. with 12m_c2 + 7m only (12m_c5 not available yet: redo when it is); no cont |
+| ngc1672 | 7m+tp | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | feather | – | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-09 | feather of the 7m lines with TP running (09.12.) |
 | ngc1672 | 12m+tp | 2018.1.01171.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc1672 | 12m+7m+tp | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
+| ngc1672 | 12m+7m+tp | 2017.1.00230.S, 2018.1.01171.S, 2025.1.01648.S | feather | – | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-09 | feather of 12m+7m (C-2 + 7m only) with TP running (09.12.); redo with C-5 |
 | ngc4303 | TP | 2019.2.00134.S, 2025.1.01648.S | singledish | ⬜ | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-02 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S |
 | ngc4303 | 7m | 2019.2.00134.S, 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | downloaded: 2019.2.00134.S; still needed: 2025.1.01648.S; calibration of the ALMOND-project 7m data (2019.2.00134.S) done |
 | ngc4303 | 12m | 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
