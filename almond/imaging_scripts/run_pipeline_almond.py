@@ -39,8 +39,8 @@ master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/almo
 # Steps to run
 do_singledish = False  # ALMOND: run the PHANGS TP pipeline on the tp entries of ms_file_key
 do_staging = False
-do_imaging = True
-do_postprocess = False
+do_imaging = False
+do_postprocess = True
 do_derived = False
 do_release = False
 
@@ -74,13 +74,13 @@ targets = [
 ]
 
 line_products = [
-    # "hcn10",
-    # "hcop10",
-    # "cs21",
-    # "hnco43",
-    # "sio21",
-    # "h13cn10",
-    # "h13cop10",
+    "hcn10",
+    "hcop10",
+    "cs21",
+    "hnco43",
+    "sio21",
+    "h13cn10",
+    "h13cop10",
     "cch10",
     "so32",
     "h40alpha",
