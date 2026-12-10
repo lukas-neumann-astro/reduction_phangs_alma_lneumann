@@ -37,9 +37,9 @@ timer = StepTimer.for_script(__file__)
 master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/almond/imaging_scripts/keys/master_key.txt"
 
 # Steps to run
-do_singledish = True  # ALMOND: run the PHANGS TP pipeline on the tp entries of ms_file_key
+do_singledish = False  # ALMOND: run the PHANGS TP pipeline on the tp entries of ms_file_key
 do_staging = False
-do_imaging = False
+do_imaging = True
 do_postprocess = False
 do_derived = False
 do_release = False
@@ -47,40 +47,40 @@ do_release = False
 # Targets to process
 targets = [
     "ngc0628",
-    "ngc1097",
-    "ngc1365",
-    "ngc1385",
-    "ngc1511",
-    "ngc1546",
-    "ngc1566",
-    "ngc1672",
-    "ngc1792",
-    "ngc2566",
-    "ngc2903",
-    "ngc2997",
-    "ngc3059",
-    "ngc3521",
-    "ngc3621",
-    "ngc4303",
-    "ngc4321",
-    "ngc4535",
-    "ngc4536",
-    "ngc4569",
-    "ngc4826",
-    "ngc5248",
-    "ngc5643",
-    "ngc6300",
-    "ngc7496",
+    # "ngc1097",
+    # "ngc1365",
+    # "ngc1385",
+    # "ngc1511",
+    # "ngc1546",
+    # "ngc1566",
+    # "ngc1672",
+    # "ngc1792",
+    # "ngc2566",
+    # "ngc2903",
+    # "ngc2997",
+    # "ngc3059",
+    # "ngc3521",
+    # "ngc3621",
+    # "ngc4303",
+    # "ngc4321",
+    # "ngc4535",
+    # "ngc4536",
+    # "ngc4569",
+    # "ngc4826",
+    # "ngc5248",
+    # "ngc5643",
+    # "ngc6300",
+    # "ngc7496",
 ]
 
 line_products = [
-    "hcn10",
-    "hcop10",
-    "cs21",
-    "hnco43",
-    "sio21",
-    "h13cn10",
-    "h13cop10",
+    # "hcn10",
+    # "hcop10",
+    # "cs21",
+    # "hnco43",
+    # "sio21",
+    # "h13cn10",
+    # "h13cop10",
     "cch10",
     "so32",
     "h40alpha",
