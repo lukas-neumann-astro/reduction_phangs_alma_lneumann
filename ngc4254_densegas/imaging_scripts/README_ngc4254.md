@@ -55,7 +55,7 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
   6 EBs in the key since 2026-12-10). The commented-out 2013.1.00634.S rows are also tagged
   `12m_c1` (compact, 0.35 km); give them their own tag if they are ever re-enabled. `12m` and
   `12m+7m` combine both, with `'requires':['12m_c4|12m_c1']`; they include C-1 once it is restored.
-- Interferometric config `12m+7m` (clean scales 0, 2.5, 5, 10 arcsec); feather config `12m+7m+tp`.
+- Interferometric config `12m+7m` (automatic clean scales, about 0, 1, 2, 4, 8 beams); feather config `12m+7m+tp`.
   Also defined for optional runs (`run_pipeline_ngc4254.py`): `12m` / `12m+tp` (the earlier run),
   `12m_c4` and `12m_c1` (one configuration each), and `7m` (clean scales 0, 15, 30 arcsec) / `7m+tp`.
 - Imaging uses the PHANGS-ALMA CO(2-1) clean mask `ngc4254_7m+tp_co21_strictmask.fits`
@@ -67,7 +67,9 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
   (ALMOND comparison scale); `7m` and `7m+tp` at 2.1 kpc and 23"; moments strictmom0, strictmom1,
   broadmom0, broadtpeak.
 
-Still to tune: clean scales, derived resolutions.
+Clean scales (since 2026-12-11): 12m configs set them automatically (`clean_scales_auto`, factor 2.0, up to 0.5 x the largest recoverable scale): 0, the beam, then x2 per step, about 0, 1, 2, 4 beams for 12m alone and 0, 1, 2, 4, 8 beams combined with 7m (PHANGS-ALMA in beam units; before: 0, 2.5, 5, 10 arcsec); 7m 0, 15, 30 arcsec.
+
+Still to tune: derived resolutions.
 
 ## Layout on scicomp1
 

@@ -73,8 +73,9 @@ one configuration; `12m` and `12m+7m` combine both (`'requires':['12m_c4|12m_c2'
   single-scale mask, as for NGC 4254.
 - Derived products: 150 pc, 1 kpc, 2.1 kpc for 12m+7m(+tp), 12m_c4 and 12m_c2; 2.1 kpc and 23" for 7m(+tp).
 
-Still to tune: clean scales (12m+7m uses [0, 2.5, 5, 10] arcsec as NGC 4254; Ashley used
-[0, 1, 2.5, 5, 10]), derived resolutions.
+Clean scales (since 2026-12-11): 12m configs set them automatically (`clean_scales_auto`, factor 2.0, up to 0.5 x the largest recoverable scale): 0, the beam, then x2 per step, about 0, 1, 2, 4 beams for 12m alone and 0, 1, 2, 4, 8 beams combined with 7m (PHANGS-ALMA in beam units; before: 0, 2.5, 5, 10 arcsec); 7m 0, 15, 30 arcsec.
+
+Still to tune: derived resolutions.
 
 ## Layout on scicomp1 and run
 

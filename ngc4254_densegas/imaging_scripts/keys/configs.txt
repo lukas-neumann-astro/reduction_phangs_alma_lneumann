@@ -49,6 +49,13 @@ cont_product    cont    {'freq_ranges_ghz':[[85.0,89.4],[96.9,101.3]],'lines_to_
 
 ######
 
+# Clean scales (changed 2026-12-11): 12m configs set them automatically ('clean_scales_auto'):
+# 0, then the beam of the dirty image, then x2 per step while below 0.5 x the largest
+# recoverable scale of the data (5th-percentile baseline, per observation, largest one).
+# At 3 mm this gives about 0, 1, 2, 4 beams for 12m alone and 0, 1, 2, 4, 8 beams with 7m,
+# as PHANGS-ALMA in beam units. Before: 0, 2.5, 5, 10 arcsec.
+# 7m keeps 0, 15, 30 arcsec (PHANGS-ALMA 0, 5, 10 arcsec scaled to 3 mm; auto would give
+# about the same, 0, 1, 2 beams).
 interf_config   7m      {'array_tags':['7m']}
 interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
 
@@ -62,18 +69,18 @@ feather_config  7m+tp   {'interf_config':'7m'}
 # 'requires' with '|' means either configuration is enough, so 12m and 12m+7m run with
 # the C-4 data alone until the C-1 data are added.
 interf_config   12m_c4    {'array_tags':['12m_c4']}
-interf_config   12m_c4    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m_c4    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 
 interf_config   12m_c1    {'array_tags':['12m_c1']}
-interf_config   12m_c1    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m_c1    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 
-interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 interf_config   12m    {'array_tags':['12m_c4','12m_c1']}
 interf_config   12m    {'requires':['12m_c4|12m_c1']}
 
 interf_config   12m+7m    {'array_tags':['12m_c4','12m_c1','7m']}
 interf_config   12m+7m    {'requires':['12m_c4|12m_c1','7m']}
-interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m+7m    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 
 feather_config  12m+7m+tp   {'interf_config':'12m+7m'}
 
