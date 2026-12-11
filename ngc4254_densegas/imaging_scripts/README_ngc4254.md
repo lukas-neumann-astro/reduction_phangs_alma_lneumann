@@ -27,7 +27,7 @@ Listed but commented out: 2013.1.00634.S, PI Adam Leroy ("Does the Dense Gas Fra
 | Array | Member OUS | QA2 | Data rights | CASA / pipeline | Used |
 |---|---|---|---|---|---|
 | 12m TM1, C4 (`12m_c4`) | uid://A001/X37c7/Xb3 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, 12 EBs |
-| 12m TM2, C1 (`12m_c1`) | uid://A001/X37c7/Xb5 | Not passed | Proprietary | – | no, observed 2026-11-13, nothing delivered yet |
+| 12m TM2, C1 (`12m_c1`) | uid://A001/X37c7/Xb5 | delivered (archive 2026-12-10) | Proprietary | pipeline (version not read yet) | yes, 6 EBs (QA0-pass; X1430c9d_X38f07 is not QA0-pass, commented out) |
 | 7m | uid://A001/X37c7/Xb7 | Pass | Proprietary until 2026-12-02 | not read yet (pipeline manifest needs the archive login) | yes, 35 EBs (all QA0-pass EBs) |
 | TP | uid://A001/X37c7/Xb9 | Pass | Public | 6.6.1.17 / 2024.1.0.8 | yes, re-reduced with the PHANGS TP pipeline |
 | 12m TE `_a_` (2013.1.00634.S) | uid://A001/X144/X96 | Pass | Public | manual (version not read) | no (commented out: adds little to the imaging), 1 EB; HCN/HCO+/CS, single pointing (~2') |
@@ -52,9 +52,9 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
 - 12m configurations: TM1 and TM2 are delivered and reducible independently, so they have their
   own array tags named after the Observing Tool configuration: `12m_c4` (TM1, C-4; longest
   baselines 0.78 km in the archive) and `12m_c1` (TM2, C-1; observed with 0.31 km baselines,
-  not in the key until it passes QA2). The commented-out 2013.1.00634.S rows are tagged
-  `12m_c1` (compact, 0.35 km). `12m` and `12m+7m` combine both, with
-  `'requires':['12m_c4|12m_c1']`, so they run with the C4 data alone for now.
+  6 EBs in the key since 2026-12-10). The commented-out 2013.1.00634.S rows are also tagged
+  `12m_c1` (compact, 0.35 km); give them their own tag if they are ever re-enabled. `12m` and
+  `12m+7m` combine both, with `'requires':['12m_c4|12m_c1']`; they include C-1 once it is restored.
 - Interferometric config `12m+7m` (clean scales 0, 2.5, 5, 10 arcsec); feather config `12m+7m+tp`.
   Also defined for optional runs (`run_pipeline_ngc4254.py`): `12m` / `12m+tp` (the earlier run),
   `12m_c4` and `12m_c1` (one configuration each), and `7m` (clean scales 0, 15, 30 arcsec) / `7m+tp`.

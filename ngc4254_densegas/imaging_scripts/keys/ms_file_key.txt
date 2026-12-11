@@ -53,7 +53,7 @@
 # NGC 4254 (M99): project 2024.1.01512.S [PI: Neumann], group uid://A001/X37c7/Xb2, Band 3.
 # Members (archive status on 2026-11-27, 7m updated 2026-12-01, see ../../../bookkeeping/densegas_imaging_bookkeeping.xlsx):
 #   12m TM1  X37c7/Xb3  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used, array tag 12m_c4 (C-4)
-#   12m TM2  X37c7/Xb5  QA2 not passed, no products delivered yet            -> not listed; add as 12m_c1 (C-1)
+#   12m TM2  X37c7/Xb5  delivered (archive 2026-12-10), proprietary           -> used, array tag 12m_c1 (C-1; 6 QA0-pass EBs)
 #   7m       X37c7/Xb7  QA2 Pass, proprietary until 2026-12-02              -> used (35 QA0-pass EBs)
 #   TP       X37c7/Xb9  QA2 Pass, public, CASA 6.6.1.17 (pipeline 2024.1.0.8)  -> used
 # Listed but commented out: 2013.1.00634.S 12m TE '_a_' (X144/X96) and '_b_' (X144/Xa6), QA2 Pass,
@@ -74,6 +74,19 @@ ngc4254		2024.1.01512.S	all	12m_c4	10	2024.1.01512.S/science_goal.uid___A001_X37
 ngc4254		2024.1.01512.S	all	12m_c4	11	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_Xa399.ms
 ngc4254		2024.1.01512.S	all	12m_c4	12	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb3/calibrated/uid___A002_X1255740_Xaef9.ms
 
+#### 12m data for ngc4254, array tag 12m_c1 = TM2, configuration C-1 (Observing Tool), member X37c7/Xb5
+# Added 2026-12-10 from the archive file list. 7 EBs observed; uid___A002_X1430c9d_X38f07 is listed
+# as '#package' (not QA0 Pass, so not downloaded) and is commented out below.
+ngc4254		2024.1.01512.S	all	12m_c1	1	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X1430c9d_X36caa.ms
+ngc4254		2024.1.01512.S	all	12m_c1	2	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X1430c9d_X37660.ms
+ngc4254		2024.1.01512.S	all	12m_c1	3	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X1430c9d_X37dd3.ms
+ngc4254		2024.1.01512.S	all	12m_c1	4	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X1430c9d_X386e7.ms
+ngc4254		2024.1.01512.S	all	12m_c1	5	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X143f15d_X1deb0.ms
+ngc4254		2024.1.01512.S	all	12m_c1	6	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X143f15d_X1e67d.ms
+# ngc4254		2024.1.01512.S	all	12m_c1	7	2024.1.01512.S/science_goal.uid___A001_X37c7_Xb1/group.uid___A001_X37c7_Xb2/member.uid___A001_X37c7_Xb5/calibrated/uid___A002_X1430c9d_X38f07.ms
+
+# Note: if these 2013 EBs are ever re-enabled, give them their own array tag (e.g. 12m_te) and obs
+# numbers, since 12m_c1 / obs 1-2 are now taken by the 2024.1.01512.S C-1 data above.
 #### 12m 2013.1.00634.S (tagged 12m_c1: compact Cycle 2 configuration, longest baseline ~350 m; single 12m pointings of ~2 arcmin, QA2 Pass, public; [PI: Leroy]
 #### *.ms.split.cal and science_goal = group - 1 assumed). '_a_' covers HCN/HCO+/CS (3.8 km/s),
 #### '_b_' CS only. Commented out: these single pointings add little to the imaging.
