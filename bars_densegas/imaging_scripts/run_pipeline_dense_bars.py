@@ -49,9 +49,9 @@ do_release = False
 targets = [
     # "ngc1097",
     "ngc1365",
-    "ngc1672",
+    # "ngc1672",
     # "ngc4303",
-    "ngc4321",
+    # "ngc4321",
 ]
 
 line_products = [
@@ -71,18 +71,20 @@ interf_configs = [
     # "12m",     # 12m only, both configurations
     # "12m_c5",  # 12m extended configuration only (2025.1.01648.S TM1, C-5)
     # "12m_c2",  # 12m compact configuration only (TM2, C-2, + older NGC 4321 12m)
-    "7m",     
+    "12m_c2+7m",  # C-2 + 7m only, fixed (12m+7m also takes C-5 once delivered)
+    # "7m",     
 ]
 feather_configs = [
     # "12m+7m+tp",
     # "12m+tp",
+    "12m_c2+7m+tp",
     # "7m+tp",
 ]
 
 # Continuum product 'cont' (configs.txt): staged, imaged and post-processed, but not used by
 # the single-dish step (TP cubes are lines only) or the derived/release steps (moment maps).
 no_cont = True  # single-dish, derived and release handlers
-no_cont_imaging = False  # staging, imaging and post-processing handlers
+no_cont_imaging = True  # staging, imaging and post-processing handlers
 
 imaging_method = "tclean"
 

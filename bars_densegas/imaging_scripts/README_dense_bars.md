@@ -105,8 +105,9 @@ TM1 (`12m_c5`) and NGC 4303 TM2 (`12m_c2`).
   must be in `cleanmasks/`) and no single-scale mask, as for NGC 4254 and NGC 4321.
 - Derived products: 150 pc, 1 kpc, 2.1 kpc for 12m+7m(+tp), 12m_c5 and 12m_c2; 2.1 kpc and 23" for 7m(+tp).
 
-Still to tune: clean scales (all 12m configs use [0, 2.5, 5, 10] arcsec; `12m_c5` alone may want
-smaller scales), derived resolutions. Until
+Clean scales (since 2026-12-11): 12m configs set them automatically (`clean_scales_auto`, factor 2.0, up to 0.5 x the largest recoverable scale): 0, the beam, then x2 per step, about 0, 1, 2, 4 beams for 12m alone and 0, 1, 2, 4, 8 beams combined with 7m (PHANGS-ALMA in beam units; before: 0, 2.5, 5, 10 arcsec); 7m 0, 15, 30 arcsec.
+
+Still to tune: derived resolutions. Until
 2025.1.01648.S observes NGC 1097, its `12m+7m` products contain 7m data only.
 
 ## Layout on scicomp1 and run

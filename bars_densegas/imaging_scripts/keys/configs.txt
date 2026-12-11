@@ -50,6 +50,13 @@ cont_product    cont    {'freq_ranges_ghz':[[85.0,89.4],[96.9,101.3]],'lines_to_
 
 ######
 
+# Clean scales (changed 2026-12-11): 12m configs set them automatically ('clean_scales_auto'):
+# 0, then the beam of the dirty image, then x2 per step while below 0.5 x the largest
+# recoverable scale of the data (5th-percentile baseline, per observation, largest one).
+# At 3 mm this gives about 0, 1, 2, 4 beams for 12m alone and 0, 1, 2, 4, 8 beams with 7m,
+# as PHANGS-ALMA in beam units. Before: 0, 2.5, 5, 10 arcsec.
+# 7m keeps 0, 15, 30 arcsec (PHANGS-ALMA 0, 5, 10 arcsec scaled to 3 mm; auto would give
+# about the same, 0, 1, 2 beams).
 interf_config   7m      {'array_tags':['7m']}
 interf_config   7m      {'clean_scales_arcsec':[0,15.0,30.0]}
 
@@ -64,20 +71,28 @@ feather_config  7m+tp   {'interf_config':'7m'}
 # 'requires' with '|' means either configuration is enough, so galaxies with only one
 # configuration delivered so far are still imaged in 12m and 12m+7m.
 interf_config   12m_c5    {'array_tags':['12m_c5']}
-interf_config   12m_c5    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m_c5    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 
 interf_config   12m_c2    {'array_tags':['12m_c2']}
-interf_config   12m_c2    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m_c2    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 
-interf_config   12m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 interf_config   12m    {'array_tags':['12m_c5','12m_c2']}
 interf_config   12m    {'requires':['12m_c5|12m_c2']}
 
 interf_config   12m+7m    {'array_tags':['12m_c5','12m_c2','7m']}
 interf_config   12m+7m    {'requires':['12m_c5|12m_c2','7m']}
-interf_config   12m+7m    {'clean_scales_arcsec':[0,2.5,5.0,10.0]}
+interf_config   12m+7m    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
 
 feather_config  12m+7m+tp   {'interf_config':'12m+7m'}
+
+# C-2 + 7m only (added 2026-12-11): a fixed combination of the compact 12m configuration with
+# the 7m, kept separate from 12m+7m (which picks up C-5 once delivered), so it can be compared
+# with the full combination later.
+interf_config   12m_c2+7m    {'array_tags':['12m_c2','7m']}
+interf_config   12m_c2+7m    {'clean_scales_auto':True,'clean_scales_auto_factor':2.0,'clean_scales_max_las_fraction':0.5}
+
+feather_config  12m_c2+7m+tp   {'interf_config':'12m_c2+7m'}
 
 # 12m-only feather, for comparison.
 feather_config  12m+tp   {'interf_config':'12m'}
