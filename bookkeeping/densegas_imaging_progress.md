@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-21 10:55) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-21 11:23) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -13,7 +13,7 @@ Tabs: [Summary](#summary) · [almond](#almond) · [bars_densegas](#bars_densegas
 | Project | Stage cells | done | running | failed | todo | Done (%) |
 |---|---|---|---|---|---|---|
 | almond | 850 | 366 | 0 | 0 | 484 | 43.1% |
-| bars_densegas | 484 | 137 | 22 | 0 | 325 | 28.3% |
+| bars_densegas | 484 | 148 | 0 | 0 | 336 | 30.6% |
 | ngc2903_densegas | 102 | 17 | 0 | 0 | 85 | 16.7% |
 | ngc4254_densegas | 102 | 41 | 11 | 0 | 50 | 40.2% |
 | ngc4321_densegas | 78 | 4 | 1 | 0 | 73 | 5.1% |
@@ -164,11 +164,11 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | ngc4303 | 7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc4303 | 12m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc4303 | 12m+7m+tp | 2019.2.00134.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4321 | TP | 2017.1.00815.S, 2025.1.01648.S | singledish | ✅ | – | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | – | 2026-12-08 | downloaded: 2017.1.00815.S, 2025.1.01648.S; TP imaging running (parallel, one process per galaxy) |
-| ngc4321 | 7m | 2017.1.00815.S, 2025.1.01648.S | interferometer | ✅ | ✅ | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 🔄 | 2026-12-08 | downloaded: 2017.1.00815.S, 2025.1.01648.S; calibration done; imaging running (staging + imaging, all lines + cont; post-processing after TP) \| 09.12.: pblimit changed to 0.25 (cubes + cont, was 0.2/0.5); to be re-imaged |
+| ngc4321 | TP | 2017.1.00815.S, 2025.1.01648.S | singledish | ✅ | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-21 | downloaded: 2017.1.00815.S, 2025.1.01648.S; TP imaging done (all 10 lines; 08.-16.12., 183 h; cubes confirmed on the server 21.12.) |
+| ngc4321 | 7m | 2017.1.00815.S, 2025.1.01648.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-21 | downloaded: 2017.1.00815.S, 2025.1.01648.S; calibration done (all 59 MS confirmed 21.12.); 7m imaging of 08./09.12. stopped after a few lines (pblimit change); to be re-imaged with the NGC 4321 run (7m, 12m_c2, 12m_c2+7m + feathers) |
 | ngc4321 | 12m | 2017.1.00815.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
 | ngc4321 | 12m_c5 | 2025.1.01648.S | interferometer | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  | TM1 observed, QA2 not passed yet (not in key) |
-| ngc4321 | 12m_c2 | 2017.1.00815.S, 2025.1.01648.S | interferometer | ✅ | 🔄 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-08 | downloaded: 2017.1.00815.S, 2025.1.01648.S; calibration of 2025.1.01648.S done, 2017.1.00815.S 12m (X128e/X382) restore running (CASA 5.4.0-70 pipeline); 2013.1.00634.S commented out for now (downloaded, not restored) |
+| ngc4321 | 12m_c2 | 2017.1.00815.S, 2025.1.01648.S | interferometer | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-21 | downloaded: 2017.1.00815.S, 2025.1.01648.S; calibration done (2017.1.00815.S X128e/X382 restored with CASA 5.4.0-70 pipeline 08.-09.12.; all 11 MS confirmed 21.12.); 2013.1.00634.S commented out; imaging next (12m_c2, 12m_c2+7m, auto clean scales) |
 | ngc4321 | 12m+7m | 2017.1.00815.S, 2025.1.01648.S | interferometer combination | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |  |  |
 | ngc4321 | 7m+tp | 2017.1.00815.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
 | ngc4321 | 12m+tp | 2017.1.00815.S, 2025.1.01648.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
