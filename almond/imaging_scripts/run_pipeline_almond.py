@@ -119,6 +119,7 @@ do_flatmaps = False  # requires flat masks
 # Without options the lists above apply. Example:
 #   python run_pipeline_almond.py --targets ngc1097 ngc1365 --log-suffix p1
 #   python run_pipeline_almond.py --targets ngc3059 --steps staging imaging postprocess --products hcn10
+#   python run_pipeline_almond.py --targets ngc1672 --steps staging imaging postprocess --cont-only
 import argparse  # noqa: E402
 
 _cli = argparse.ArgumentParser(description="PHANGS pipeline run for ALMOND; options override the lists at the top.")
@@ -126,6 +127,11 @@ _cli.add_argument("--targets", nargs="+", help="only these targets (default: tar
 _cli.add_argument("--configs", nargs="+", help="interferometric configs (default: interf_configs above)")
 _cli.add_argument("--feather-configs", nargs="+", help="feather configs (default: feather_configs above)")
 _cli.add_argument("--products", nargs="+", help="line products (default: line_products above)")
+_cont = _cli.add_mutually_exclusive_group()
+_cont.add_argument("--with-cont", action="store_true",
+                   help="also stage, image and post-process the continuum (cont_product in the keys)")
+_cont.add_argument("--cont-only", action="store_true",
+                   help="only the continuum, no lines (staging, imaging, post-processing)")
 _cli.add_argument("--log-suffix", default="", help=argparse.SUPPRESS)  # passed by tools/run_parallel.py; not used
 _STEPS = ["singledish", "staging", "imaging", "postprocess", "derived", "release"]
 _cli.add_argument("--steps", nargs="+", choices=_STEPS,
@@ -138,11 +144,15 @@ targets = _args.targets or targets
 interf_configs = _args.configs or interf_configs
 feather_configs = _args.feather_configs or feather_configs
 line_products = _args.products or line_products
+if _args.with_cont or _args.cont_only:
+    no_cont_imaging = False
+if _args.cont_only:
+    line_products = []  # handlers below get set_no_line_products(True)
 
 # Copy all output to logs/<time>_<targets>_<configs>_<steps>[_<lines>][_nocont].log
 # (not when started by tools/run_parallel.py, which writes that log itself)
 log_run(__file__, targets=targets, configs=interf_configs, steps=[s for s in STEPS if globals()["do_" + s]],
-        products=_args.products, no_cont=no_cont_imaging)
+        products=["cont"] if _args.cont_only else _args.products, no_cont=no_cont_imaging)
 
 # Setup logger
 ppl.setup_logger(level="DEBUG", logfile=None)
@@ -178,12 +188,14 @@ if casa_enabled:
         uv_handler.set_interf_configs(only=interf_configs)
         uv_handler.set_line_products(only=line_products)
         uv_handler.set_no_cont_products(no_cont_imaging)
+        uv_handler.set_no_line_products(not line_products)
     if do_imaging:
         im_handler = ppl.ImagingHandler(key_handler=key_handler)
         im_handler.set_targets(only=targets)
         im_handler.set_interf_configs(only=interf_configs)
         im_handler.set_line_products(only=line_products)
         im_handler.set_no_cont_products(no_cont_imaging)
+        im_handler.set_no_line_products(not line_products)
     if do_postprocess:
         pp_handler = ppl.PostProcessHandler(key_handler=key_handler)
         pp_handler.set_targets(only=targets)
@@ -191,6 +203,7 @@ if casa_enabled:
         pp_handler.set_line_products(only=line_products)
         pp_handler.set_feather_configs(only=feather_configs)
         pp_handler.set_no_cont_products(no_cont_imaging)
+        pp_handler.set_no_line_products(not line_products)
 if do_derived:
     derived_handler = ppl.DerivedHandler(key_handler=key_handler)
     derived_handler.set_targets(only=targets)

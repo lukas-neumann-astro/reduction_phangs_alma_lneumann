@@ -86,7 +86,9 @@ are the QA0-pass "progenitor" ASDMs from the archive).
   all known lines in the same spectral window. `so32` needs the SO lines of phangsPipeline PR [PhangsTeam/phangs_imaging_scripts#442](https://github.com/PhangsTeam/phangs_imaging_scripts/pull/442).
   `run_pipeline_almond.py` lists all lines; the extra ones start commented out.
 - Continuum product `cont` (85.0-89.4 and 96.9-101.3 GHz, all lines flagged). Off by default
-  (`no_cont_imaging = True` in the run script); never used by the single-dish and derived steps.
+  (`no_cont_imaging = True` in the run script); `--with-cont` adds it to a run, `--cont-only` runs
+  it alone (e.g. `python run_pipeline_almond.py --targets ngc1672 --steps staging imaging postprocess --cont-only`).
+  There is no TP continuum, so the 7m+tp feather skips it. Never used by the single-dish and derived steps.
 - 7m multiscale clean scales [0, 15, 30] arcsec (~2.5x the PHANGS 1.3 mm 7m scales).
 - Imaging uses the PHANGS-ALMA CO(2-1) clean masks `<galaxy>_7m+tp_co21_strictmask.fits`
   (`keys/cleanmask_key.txt`, all 25 galaxies, must be in `cleanmasks/`), with no single-scale

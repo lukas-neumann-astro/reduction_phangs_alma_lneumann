@@ -52,32 +52,32 @@ targets = [
 line_products = [
     "hcn",
     "hcop",
-    "cs",
-    "hnco",
-    "sio",
-    "h13cn",
-    "h13cop",
-    "cch",
-    "so",
-    "halpha",
+    # "cs",
+    # "hnco",
+    # "sio",
+    # "h13cn",
+    # "h13cop",
+    # "cch",
+    # "so",
+    # "halpha",
 ]
 interf_configs = [
-    # "12m+7m",
+    "12m+7m",
     # "12m",     # 12m only, both configurations
-    "12m_c4",  # 12m extended configuration only (TM1, C-4); the only 12m data so far
-    # "12m_c1",  # 12m compact configuration only (TM2, C-1; 6 EBs in the key since 2026-12-10, restore pending)
-    "7m",
+    # "12m_c4",  # 12m extended configuration only (TM1, C-4)
+    # "12m_c1",  # 12m compact configuration only (TM2, C-1; 6 EBs, restored 2026-12-13)
+    # "7m",
 ]
 feather_configs = [
-    # "12m+7m+tp",
+    "12m+7m+tp",
     # "12m+tp",
-    "7m+tp",  # TP cubes done; only used when the 7m config runs
+    # "7m+tp",  # TP cubes done; only used when the 7m config runs
 ]
 
 # Continuum product 'cont' (configs.txt): staged, imaged and post-processed, but not used by
 # the single-dish step (TP cubes are lines only) or the derived/release steps (moment maps).
 no_cont = True  # single-dish, derived and release handlers
-no_cont_imaging = False  # staging, imaging and post-processing handlers
+no_cont_imaging = True  # staging, imaging and post-processing handlers
 
 imaging_method = "tclean"
 

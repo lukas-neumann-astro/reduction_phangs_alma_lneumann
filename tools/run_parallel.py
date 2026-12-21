@@ -81,11 +81,16 @@ def run_settings(source, extra):
     p.add_argument("--steps", nargs="+")
     p.add_argument("--products", nargs="+")
     p.add_argument("--no-cont", action="store_true")
+    p.add_argument("--with-cont", action="store_true")
+    p.add_argument("--cont-only", action="store_true")
     opts, _ = p.parse_known_args(extra)
     configs = opts.configs or script_list(source, "interf_configs")
     steps = opts.steps or [s for s in STEPS if script_value(source, "do_" + s)]
     no_cont = opts.no_cont or bool(script_value(source, "no_cont_imaging"))
-    return configs, steps, opts.products, no_cont
+    if opts.with_cont or opts.cont_only:
+        no_cont = False
+    products = ["cont"] if opts.cont_only else opts.products
+    return configs, steps, products, no_cont
 
 
 def mosaics_defined(script_dir):

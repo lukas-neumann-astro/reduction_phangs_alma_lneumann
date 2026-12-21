@@ -209,15 +209,16 @@ python tools/run_parallel.py almond --cores 3 -- --configs 7m --products hcn10 h
 ```
 
 - Steps and settings come from the top of the run script, as for a normal run. Options after
-  `--` go to every process: `--targets`, `--configs`, `--feather-configs`, `--products` (these
-  options also work when running the script directly, e.g.
+  `--` go to every process: `--targets`, `--configs`, `--feather-configs`, `--products`, and the
+  continuum switches (`--no-cont` in bars / NGC 4254, `--with-cont` / `--cont-only` in ALMOND)
+  (these options also work when running the script directly, e.g.
   `python run_pipeline_almond.py --targets ngc1097`).
 - Each process runs in `<project>/imaging_scripts/`, writes its output to
   `logs/<time>_<tag>_p<i>.log` there and gets `OMP_NUM_THREADS` = available cores / N
   (`--threads` to change), so `--cores` sets how many targets run at once, not the total cores used.
   The tag says what the process runs: its targets, configs, steps (`sd`, `stage`, `img`, `pp`,
-  `derived`, `release`), the lines if chosen with `--products`, and `nocont` when the continuum is
-  skipped; lists of more than three are counted. Example:
+  `derived`, `release`), the lines if chosen with `--products` (`cont` with `--cont-only`), and `nocont` when the
+  continuum is skipped; lists of more than three are counted. Example:
   `logs/20261209_143000_ngc1365_7m_img_nocont_p1.log`. Options not given after `--` are taken
   from the top of the run script.
 - A run script started on its own (`python run_pipeline_<name>.py ...`, also under `nohup`) writes
