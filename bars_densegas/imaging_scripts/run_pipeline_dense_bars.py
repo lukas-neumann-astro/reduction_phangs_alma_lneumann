@@ -48,10 +48,10 @@ do_release = False
 # Targets to process
 targets = [
     # "ngc1097",
-    "ngc1365",
+    # "ngc1365",
     # "ngc1672",
     # "ngc4303",
-    # "ngc4321",
+    "ngc4321",
 ]
 
 line_products = [
@@ -70,15 +70,15 @@ interf_configs = [
     # "12m+7m",
     # "12m",     # 12m only, both configurations
     # "12m_c5",  # 12m extended configuration only (2025.1.01648.S TM1, C-5)
-    # "12m_c2",  # 12m compact configuration only (TM2, C-2, + older NGC 4321 12m)
+    "12m_c2",  # 12m compact configuration only (TM2, C-2, + older NGC 4321 12m)
     "12m_c2+7m",  # C-2 + 7m only, fixed (12m+7m also takes C-5 once delivered)
-    # "7m",     
+    "7m",
 ]
 feather_configs = [
     # "12m+7m+tp",
     # "12m+tp",
     "12m_c2+7m+tp",
-    # "7m+tp",
+    "7m+tp",
 ]
 
 # Continuum product 'cont' (configs.txt): staged, imaged and post-processed, but not used by

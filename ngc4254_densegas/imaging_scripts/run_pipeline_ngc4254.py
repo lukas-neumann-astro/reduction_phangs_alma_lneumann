@@ -50,9 +50,9 @@ targets = [
 ]
 
 line_products = [
-    "hcn",
-    "hcop",
-    # "cs",
+    # "hcn",   # 12m+7m done 16.12.
+    # "hcop",  # 12m+7m done 16.12.
+    "cs",
     # "hnco",
     # "sio",
     # "h13cn",
