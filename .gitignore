@@ -10,3 +10,8 @@ __pycache__/
 # local plots and QA output
 /plots/
 /qa/
+
+# server-side output: all logs (CASA, pipeline, run_parallel), pipeline products, editor settings
+*.log
+*/products/
+.vscode/
