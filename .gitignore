@@ -5,3 +5,8 @@ __pycache__/
 # per-process logs of tools/run_parallel.py and pipeline logs of the run scripts
 */imaging_scripts/logs/
 */imaging_scripts/*_pipeline_*run*.log
+*/parallel_*_p*.log
+
+# local plots and QA output
+/plots/
+/qa/
