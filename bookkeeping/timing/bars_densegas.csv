@@ -158,3 +158,5 @@ run_id,project,step,target,config,product,member,start,end,wall_h,cpu_h,peak_mem
 20261214_092026_scicomp3_461091,bars_densegas,postprocess,ngc1672,all,cch,,2026-12-19T03:38:26,2026-12-19T03:39:18,0.0142,0.0968,1.10,scicomp3,112,ok,
 20261214_092026_scicomp3_461091,bars_densegas,postprocess,ngc1672,all,so,,2026-12-19T03:39:18,2026-12-19T03:40:45,0.0242,0.2754,0.76,scicomp3,112,ok,
 20261214_092026_scicomp3_461091,bars_densegas,postprocess,ngc1672,all,halpha,,2026-12-19T03:40:45,2026-12-19T03:42:10,0.0237,0.2722,0.79,scicomp3,112,ok,
+20261221_112949_scicomp3_3881985,bars_densegas,staging,ngc4321,12m_c2,,,2026-12-21T11:29:49,2026-12-22T14:27:35,26.9628,98.7447,1.27,scicomp3,112,ok,
+20261221_112949_scicomp3_3881985,bars_densegas,staging,ngc4321,12m_c2+7m,,,2026-12-22T14:27:36,2026-12-24T07:00:53,40.5548,324.1478,1.48,scicomp3,112,ok,
