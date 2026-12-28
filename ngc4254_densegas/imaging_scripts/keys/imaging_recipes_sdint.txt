@@ -1,0 +1,25 @@
+# Imaging recipes for sdintimaging tests (used by master_key_sdint.txt); see imaging_recipes.txt for the format.
+# The pipeline reads the files of all three stages in order for every clean call, so the singlescale row only
+# adds the parameters of cube_sdint_extra.clean on top of cube_mosaic.clean, for all stages.
+
+all      hcn         all           cube_mosaic.clean
+all      hcn         singlescale   cube_sdint_extra.clean
+all      hcop        all           cube_mosaic.clean
+all      hcop        singlescale   cube_sdint_extra.clean
+all      cs          all           cube_mosaic.clean
+all      cs          singlescale   cube_sdint_extra.clean
+all      hnco        all           cube_mosaic.clean
+all      hnco        singlescale   cube_sdint_extra.clean
+all      sio         all           cube_mosaic.clean
+all      sio         singlescale   cube_sdint_extra.clean
+all      h13cn       all           cube_mosaic.clean
+all      h13cn       singlescale   cube_sdint_extra.clean
+all      h13cop      all           cube_mosaic.clean
+all      h13cop      singlescale   cube_sdint_extra.clean
+all      cch         all           cube_mosaic.clean
+all      cch         singlescale   cube_sdint_extra.clean
+all      so          all           cube_mosaic.clean
+all      so          singlescale   cube_sdint_extra.clean
+all      halpha      all           cube_mosaic.clean
+all      halpha      singlescale   cube_sdint_extra.clean
+all      cont        all           continuum_mosaic.clean

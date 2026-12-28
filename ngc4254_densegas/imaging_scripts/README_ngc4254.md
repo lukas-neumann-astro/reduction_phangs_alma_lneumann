@@ -69,6 +69,12 @@ Cycle 2 data (2013.1.00634.S) are assumed to restore as `*.ms.split.cal`.
 
 Clean scales (since 2026-12-11): 12m configs set them automatically (`clean_scales_auto`, factor 2.0, up to 0.5 x the largest recoverable scale): 0, the beam, then x2 per step, about 0, 1, 2, 4 beams for 12m alone and 0, 1, 2, 4, 8 beams combined with 7m (PHANGS-ALMA in beam units; before: 0, 2.5, 5, 10 arcsec); 7m 0, 15, 30 arcsec.
 
+sdintimaging test (prepared 2026-12-28, not run yet): with `imaging_method = "sdintimaging"` the run script switches to
+`keys/master_key_sdint.txt`, which writes to `products/sdint/` so that the tclean + feather cubes are kept. The extra
+parameters it needs are in `keys/cube_sdint_extra.clean` (`sdgain` = TP weight, 1.0), added by
+`keys/imaging_recipes_sdint.txt`. Staging is off: link the staged `ngc4254_12m+7m_hcn.ms` from `products/imaging/ngc4254/`
+into `products/sdint/imaging/ngc4254/` first. For normal runs set `imaging_method = "tclean"` and `do_staging = True`.
+
 Still to tune: derived resolutions.
 
 ## Layout on scicomp1

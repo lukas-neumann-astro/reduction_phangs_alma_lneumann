@@ -38,7 +38,7 @@ master_key_file = "/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4
 
 # Steps to run
 do_singledish = False
-do_staging = True
+do_staging = False  # sdintimaging test: uses the HCN data staged for the tclean run
 do_imaging = True
 do_postprocess = True
 do_derived = False
@@ -50,10 +50,10 @@ targets = [
 ]
 
 line_products = [
-    # "hcn",   # 12m+7m done 16.12.
-    # "hcop",  # 12m+7m done 16.12.
+    "hcn",
+    # "hcop",
     # "cs",
-    "hnco",
+    # "hnco",
     # "sio",
     # "h13cn",
     # "h13cop",
@@ -63,15 +63,19 @@ line_products = [
 ]
 interf_configs = [
     "12m+7m",
+    # "12m_c1+7m",
+    # "12m_c4+7m",
     # "12m",     # 12m only, both configurations
     # "12m_c4",  # 12m extended configuration only (TM1, C-4)
-    # "12m_c1",  # 12m compact configuration only (TM2, C-1; 6 EBs, restored 2026-12-13)
+    # "12m_c1",  # 12m compact configuration only (TM2, C-1)
     # "7m",
 ]
 feather_configs = [
     "12m+7m+tp",
+    # "12m_c1+7m+tp",
+    # "12m_c4+7m+tp",
     # "12m+tp",
-    # "7m+tp",  # TP cubes done; only used when the 7m config runs
+    # "7m+tp",
 ]
 
 # Continuum product 'cont' (configs.txt): staged, imaged and post-processed, but not used by
@@ -79,7 +83,11 @@ feather_configs = [
 no_cont = True  # single-dish, derived and release handlers
 no_cont_imaging = True  # staging, imaging and post-processing handlers
 
-imaging_method = "tclean"
+# "tclean" (then feathered with TP) or "sdintimaging" (joint TP + interferometer clean, lines only)
+imaging_method = "sdintimaging"
+if imaging_method == "sdintimaging":
+    # Separate output in products/sdint/: the pipeline would otherwise overwrite the tclean products
+    master_key_file = master_key_file.replace("master_key.txt", "master_key_sdint.txt")
 
 # Switches for derived products
 do_convolve = True
@@ -295,7 +303,8 @@ if casa_enabled:
                     select_target(im_handler, target)
                     im_handler.set_interf_configs(only=[config])
                     select_product(im_handler, product, is_cont)
-                    with timer.step("imaging", target=target or "all", config=config, product=product):
+                    with timer.step("imaging", target=target or "all", config=config, product=product,
+                                    note="" if imaging_method == "tclean" else imaging_method):
                         im_handler.loop_imaging(
                             imaging_method=imaging_method,
                             do_dirty_image=True,
@@ -330,7 +339,8 @@ if casa_enabled:
             for product, is_cont in products_for(key_handler, line_products, no_cont_imaging):
                 select_target(pp_handler, target)
                 select_product(pp_handler, product, is_cont)
-                with timer.step("postprocess", target=target or "all", config="all", product=product):
+                with timer.step("postprocess", target=target or "all", config="all", product=product,
+                                note="" if imaging_method == "tclean" else imaging_method):
                     pp_handler.loop_postprocess(
                         do_prep=True,
                         do_feather=True,

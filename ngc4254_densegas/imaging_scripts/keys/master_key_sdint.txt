@@ -1,0 +1,43 @@
+# Master key for sdintimaging tests (run_pipeline_ngc4254.py picks it when imaging_method = "sdintimaging").
+# Same as master_key.txt, but all output goes to products/sdint/, so that the tclean + feather products are
+# not overwritten, and the imaging key is imaging_recipes_sdint.txt.
+
+##########################################################################
+# MASTER KEY
+##########################################################################
+
+# Locations on scicomp1. singledish_root is where the PHANGS TP pipeline
+# writes its cubes; cleanmask_root must hold ngc4254_7m+tp_co21_strictmask.fits
+# (PHANGS-ALMA CO(2-1) mask, see cleanmask_key.txt).
+
+key_dir        	    /nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/imaging_scripts/keys/
+cleanmask_root		/nfs/home/lneumann/reduction/alma_data_reduction/cleanmasks/
+imaging_root		/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/products/sdint/imaging/
+postprocess_root	/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/products/sdint/postprocess/
+derived_root		/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/products/sdint/derived/
+release_root		/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/products/sdint/release/
+ms_root		        /nfs/home/lneumann/reduction/alma_data_reduction/calibration/
+singledish_root		/nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/products/singledish/
+vfield_root		    /nfs/home/lneumann/reduction/alma_data_reduction/imaging/ngc4254_densegas/vfields/
+
+# Data files
+
+ms_key			    ms_file_key.txt
+distance_key		distance_key.txt
+cleanmask_key		cleanmask_key.txt
+
+singledish_key		singledish_key.txt
+window_key		    window_key.txt
+
+# Definitions and mapping
+
+config_key		    configs.txt
+target_key	    	targets.txt
+imaging_key		    imaging_recipes_sdint.txt
+moment_key		    moment_key.txt
+derived_key		    derived_key.txt
+
+# Not used in this project right now
+#linmos_key		    linearmosaic_definitions.txt
+#override_key	    overrides.txt
+#dir_key		    dir_key.txt
