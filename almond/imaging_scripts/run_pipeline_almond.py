@@ -75,8 +75,8 @@ targets = [
 
 line_products = [
     # "hcn10",
-    "hcop10",
-    # "cs21",
+    # "hcop10",
+    "cs21",
     # "hnco43",
     # "sio21",
     # "h13cn10",
