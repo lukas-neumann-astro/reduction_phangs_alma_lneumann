@@ -1,6 +1,8 @@
 # Extra parameters that sdintimaging needs on top of cube_mosaic.clean. No blank lines: the reader stops there.
 # usedata, sdimage, sdpsf and dishdia are filled in by the pipeline, but must exist here.
 # sdgain is the weight of the TP data relative to the interferometer data (1 = pipeline default).
+# pointingoffsetsigdev must be a list here (cube_mosaic.clean has 0.0, which crashes sdintimaging).
+pointingoffsetsigdev = []
 usedata            =  "sdint"
 sdimage            =  ""
 sdpsf              =  ""
