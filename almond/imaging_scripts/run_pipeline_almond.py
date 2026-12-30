@@ -46,14 +46,14 @@ do_release = False
 
 # Targets to process
 targets = [
-    "ngc0628",
+    # "ngc0628",  # all lines done
     "ngc1097",
     "ngc1365",
     "ngc1385",
     "ngc1511",
     "ngc1546",
     "ngc1566",
-    "ngc1672",
+    # "ngc1672",  # all lines done
     "ngc1792",
     "ngc2566",
     "ngc2903",
@@ -76,14 +76,14 @@ targets = [
 line_products = [
     # "hcn10",
     # "hcop10",
-    "cs21",
-    # "hnco43",
-    # "sio21",
-    # "h13cn10",
-    # "h13cop10",
-    # "cch10",
-    # "so32",
-    # "h40alpha",
+    # "cs21",
+    "hnco43",
+    "sio21",
+    "h13cn10",
+    "h13cop10",
+    "cch10",
+    "so32",
+    "h40alpha",
 ]
 interf_configs = [
     "7m",
