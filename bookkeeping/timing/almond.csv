@@ -282,3 +282,4 @@ run_id,project,step,target,config,product,member,start,end,wall_h,cpu_h,peak_mem
 20261228_152400_scicomp1_1520514,almond,postprocess,ngc5643,all,cs21,,2026-12-30T07:50:06,2026-12-30T07:50:16,0.0030,0.0154,2.19,scicomp1,112,ok,
 20261228_152400_scicomp1_1520514,almond,postprocess,ngc6300,all,cs21,,2026-12-30T07:50:16,2026-12-30T07:50:35,0.0051,0.0232,2.19,scicomp1,112,ok,
 20261228_152400_scicomp1_1520514,almond,postprocess,ngc7496,all,cs21,,2026-12-30T07:50:35,2026-12-30T07:50:50,0.0044,0.0210,2.19,scicomp1,112,ok,
+20261230_100852_scicomp1_3821940,almond,staging,ngc0628,7m,,,2026-12-30T10:08:52,2026-12-30T11:56:26,1.7927,25.2991,0.81,scicomp1,112,ok,

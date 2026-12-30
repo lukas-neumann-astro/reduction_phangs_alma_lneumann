@@ -74,16 +74,16 @@ targets = [
 ]
 
 line_products = [
-    # "hcn10",
-    # "hcop10",
+    "hcn10",
+    "hcop10",
     # "cs21",
-    "hnco43",
-    "sio21",
-    "h13cn10",
-    "h13cop10",
-    "cch10",
-    "so32",
-    "h40alpha",
+    # "hnco43",
+    # "sio21",
+    # "h13cn10",
+    # "h13cop10",
+    # "cch10",
+    # "so32",
+    # "h40alpha",
 ]
 interf_configs = [
     "7m",
