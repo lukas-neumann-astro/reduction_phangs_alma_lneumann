@@ -1,6 +1,6 @@
 # densegas_imaging_progress
 
-Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-30 12:43) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
+Quick view generated from `densegas_imaging_progress.xlsx` (saved 2026-12-31 09:30) by `tools/xlsx_to_markdown.py`. Edit the spreadsheet, not this file; the GitHub Action regenerates this view on every push.
 
 Status: ✅ done · 🔄 running · ❌ failed · ⬜ todo · – not applicable
 
@@ -212,7 +212,7 @@ _Imaging: HCN, HCO+, CS, HNCO, SiO, H13CN, H13CO+, CCH, SO, Halpha, cont_
 | ngc4254 | 12m+7m | 2024.1.01512.S | interferometer combination | – | – | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | 2026-12-28 | HCN and HCO+ done (16.12.); CS done (21.-24.12., imaging 64 h); HNCO done (confirmed 28.12.) (C-4 + C-1 + 7m; staging, imaging, postprocess; pblimit 0.25, auto clean scales); other lines and cont not started |
 | ngc4254 | 7m+tp | 2024.1.01512.S | feather | – | – | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | – | 2026-12-11 | all 10 lines feathered with TP (7m run, 11.12.) |
 | ngc4254 | 12m+tp | 2024.1.01512.S | feather | – | – | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – |  |  |
-| ngc4254 | 12m+7m+tp | 2024.1.01512.S | feather | – | – | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-28 | HCN and HCO+ feather with TP done (16.12.); CS done (24.12.); HNCO done (confirmed 28.12.); other lines not started \| HCN sdintimaging test running (started 28.12., output in products/sdint/); the status columns refer to tclean + feather |
+| ngc4254 | 12m+7m+tp | 2024.1.01512.S | feather | – | – | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | – | 2026-12-31 | HCN and HCO+ feather with TP done (16.12.); CS done (24.12.); HNCO done (confirmed 28.12.); other lines not started \| HCN sdintimaging test done (started 28.12., confirmed 31.12., output in products/sdint/; comparison with tclean + feather pending); the status columns refer to tclean + feather |
 
 
 ## ngc4321_densegas
